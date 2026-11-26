@@ -179,15 +179,19 @@
 }
 
 @media (min-width: 600px) {
- .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding: 0 6vw 48px 55%; background: #080808 url('../../assets/desktop/onboarding-growth.webp') center / cover; }
+ .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding: 0 6vw calc(115 * var(--raya-wide-unit)) 55%; background: #080808 url('../../assets/desktop/onboarding-growth.webp') center / cover; }
  .screen[data-slide='2'] { background-image: url('../../assets/desktop/onboarding-conversation.webp'); }
  .screen[data-slide='3'] { background-image: url('../../assets/desktop/onboarding-future.webp'); }
  .hero { display: none; }
- .intro { padding-block-start: clamp(100px, 23vh, 220px); }
- .title { font-size: clamp(28px, 2.8vw, 48px); line-height: 1.6; }
- .copy { font-size: clamp(16px, 1.45vw, 24px); line-height: 1.8; }
+ .intro { padding-block-start: calc(136 * var(--raya-wide-unit)); }
+ .mark { inline-size: calc(68 * var(--raya-wide-unit)); block-size: auto; }
+ .title { font-size: clamp(28px, 4vw, calc(64 * var(--raya-wide-unit))); line-height: 1.42; }
+ .copy { font-size: max(16px, calc(26 * var(--raya-wide-unit))); line-height: 1.55; }
  .referenceBreak { display: none; }
- .footer { margin-block-start: auto; padding-block-start: 40px; }
- .skip { inset-block-start: 24px; inset-inline-end: 40px; font-size: 16px; }
+ .footer { margin-block-start: auto; padding-block-start: calc(35 * var(--raya-wide-unit)); }
+ .progress button { inline-size: calc(40 * var(--raya-wide-unit)); }
+ .progress [aria-current=step] { inline-size: calc(44 * var(--raya-wide-unit)); }
+ .next { font-size: max(16px, calc(24 * var(--raya-wide-unit))); }
+ .skip { inset-block-start: calc(51 * var(--raya-wide-unit)); inset-inline-end: 6vw; font-size: max(14px, calc(23 * var(--raya-wide-unit))); }
 }
-@media (600px <= width < 1000px) { .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding-inline: 8vw; background-position: 35% center; } .intro { margin-inline-start: 30%; padding: 100px 24px 24px; border-radius: 24px; background: #080808b0; } }
+@media (600px <= width < 1000px) { .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding-inline: 8vw; background-position: 35% center; } .intro { margin-inline-start: 30%; padding: calc(120 * var(--raya-wide-unit)) 12px 12px; border-radius: 24px; background: #080808b0; } }

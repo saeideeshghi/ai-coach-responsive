@@ -1,6 +1,6 @@
 # Responsive presentation coverage
 
-One app, one route model and one service/demo-data layer. User instruction: local only; no GitHub/Pages upload until explicit approval.
+One app, one route model and one service/demo-data layer. The responsive release is published to the separate `ai-coach-responsive` repository and its Pages site.
 
 | Family | Routes | Wide presentation |
 | --- | --- | --- |
@@ -14,10 +14,12 @@ One app, one route model and one service/demo-data layer. User instruction: loca
 | Learning/actions/records | /courses/*, /followup/*, /actions/*, /history, /sessions/*, /notes/*, /notifications, /account/*, /reports/* | Interim responsive presentation with the same route/state contracts; exact desktop-specific designs can replace presentation later |
 | Coach room | /coach/session/:id | Deferred on wide layouts; initial wide visit does not mount media. An existing mobile room survives rotation and pauses media while deferred. No fake completion is recorded. |
 
-Desktop reference: Doc/Desktop/Page, mostly1672x941. Independent tablet frames were not supplied. Tablet layout is an adaptive interpretation, not a separately approved design. Workspace starts at600 CSSpx with compact navigation below1200, full224px sidebar at1200+. Mobile density normalization remains restricted below600.
+Desktop reference: `Doc/Desktop/Page`, mostly 1672×941. Desktop components use a shared height-based unit for type and spacing, with readable minimum sizes and page-specific column layouts. Independent tablet frames were not supplied. Workspace starts at 600 CSS px with compact navigation below 1200 px and a full 224 px sidebar at 1200 px and above. Mobile density normalization remains restricted below 600 px.
+
+The sign-up, access, profile, home, summary, and package screens keep their closed-flow content in the first view at the tested sizes. The industry picker keeps its result list independently scrollable. Catalogs, chats, notes, reports, and other data-driven views may scroll within the app when the content exceeds the available height. Error messages and browser zoom can also require scrolling so that content remains reachable.
 
 Extracted images live in src/assets/desktop; sources.json identifies the original SVG and embedded-image ID. Text, forms and navigation remain live components; full-page reference screenshots are not used as the UI.
 
-Tests: npm.cmd run test:wide; npm.cmd run test:browser; npm.cmd run test:display; npm.cmd run lint. Coverage includes shared form state on resize, industry search/selection, workspace routes, short-height dialogs, summary home return and mobile room draft retention through390→844→390 rotation. Chromium and Firefox automated checks are not substitutes for final real-device acceptance.
+Tests: `npm.cmd run test:wide`, `npm.cmd run test:responsive`, `npm.cmd run test:browser`, `npm.cmd run test:display`, and `npm.cmd run lint`. The responsive sweep checks 63 routes and states at eight sizes (including 1280×595) in both Chromium and Firefox. Other tests cover form state on resize, industry search and selection, short-height dialogs, summary return, and mobile room draft retention during rotation.
 
 Backend remains the pre-existing demo/service boundary. Desktop adds no duplicate APIs, payment state, authentication store or session identity. Settings navigation remains disabled until its destination is designed.

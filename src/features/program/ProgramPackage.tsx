@@ -15,7 +15,7 @@ export function ProgramPackage({ contents, onBack, onContents, onSystem, onCheck
   useEffect(() => { title.current?.focus() }, [contents])
 
   return (
-    <section className={styles.screen} data-contents={contents || undefined} aria-labelledby="program-package-title">
+    <section className={styles.screen} data-package data-contents={contents || undefined} aria-labelledby="program-package-title">
       <button type="button" className={styles.back} aria-label="بازگشت" onClick={onBack}>
         <ProgramChevron direction="right" />
       </button>

@@ -70,12 +70,13 @@
 }
 
 
-@media (min-width: 600px) { .field { min-block-size: 180px; } .field label, .field textarea { font-size: 18px; line-height: 1.7; } .actions button, .saved button { font-size: 18px; min-block-size: 56px; } }
 @media (min-width: 600px) {
  .form { margin: 0; }
- .field { margin-inline: 0; min-block-size: 190px; padding: 16px 24px; }
- .actions { margin: 24px 0 0; gap: 24px; }
- .actions button { min-block-size: 84px; border-radius: 20px; font-size: 24px; }
+ .field { margin-inline: 0; min-block-size: calc(190 * var(--raya-wide-unit)); padding: calc(16 * var(--raya-wide-unit)) 24px; }
+ .field label, .field textarea { font-size: max(14px, calc(18 * var(--raya-wide-unit))); line-height: 1.7; }
+ .field textarea { min-block-size: max(60px, calc(105 * var(--raya-wide-unit))); }
+ .actions { margin: calc(24 * var(--raya-wide-unit)) 0 0; gap: 16px; }
+ .actions button, .saved button { min-block-size: max(40px, calc(68 * var(--raya-wide-unit))); border-radius: 16px; font-size: max(15px, calc(22 * var(--raya-wide-unit))); }
 }
 @media (min-width: 1000px) {
  .saved { inline-size: 100%; margin: 0; grid-template-columns: 1.3fr 1fr; gap: 18px; }

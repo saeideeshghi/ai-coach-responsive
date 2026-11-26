@@ -221,9 +221,13 @@
 }
 
 @media (min-width: 600px) {
- .screen, .chatScreen { font-size: 17px; line-height: 1.7; }
- .trackingCards, .detailCards { inline-size: min(calc(100% - 64px),1000px); margin-inline: auto; gap: 20px; }
- .screen h1, .chatScreen h1 { font-size: 32px; line-height: 1.6; }
- .screen h2, .chatScreen h2 { font-size: 24px; line-height: 1.6; }
- .screen h3 { font-size: 22px; line-height: 1.6; }
+ .screen, .chatScreen { font-size: max(14px, calc(17 * var(--raya-wide-unit))); line-height: 1.6; }
+ .trackingCards, .detailCards { inline-size: min(94%, 1000px); margin-inline: auto; gap: calc(18 * var(--raya-wide-unit)); }
+ .screen h1, .chatScreen h1 { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.45; }
+ .screen h2, .chatScreen h2 { font-size: max(17px, calc(24 * var(--raya-wide-unit))); line-height: 1.45; }
+ .screen h3 { font-size: max(16px, calc(22 * var(--raya-wide-unit))); line-height: 1.45; }
+ .trackingHeader { block-size: max(110px, calc(164 * var(--raya-wide-unit))); padding-block-start: max(34px, calc(69 * var(--raya-wide-unit))); }
+ .trackingCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .trackingCards > :not(.system, .current) { grid-column: 1 / -1; }
+ .system, .current { min-block-size: 0; }
 }

@@ -252,25 +252,25 @@
 
 @media (min-width: 600px) {
  .catalog { max-inline-size: 1100px; margin-inline: auto; }
- .courseHero { block-size: 260px; padding: 0 56px 24px 24px; }
+ .courseHero { block-size: max(145px, calc(240 * var(--raya-wide-unit))); padding: 0 56px 24px 24px; }
  .courseHero img, .courseHero::after { block-size: 420px; }
- .courseHero h1 { font-size: 32px; line-height: 1.6; }
- .courseHero p { font-size: 18px; line-height: 1.7; }
- .featured { margin-inline: 24px; padding: 24px; }
+ .courseHero h1 { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.6; }
+ .courseHero p { font-size: max(14px, calc(18 * var(--raya-wide-unit))); line-height: 1.7; }
+ .featured { margin-inline: 24px; padding: clamp(12px, calc(22 * var(--raya-wide-unit)), 24px); }
  .featureSummary { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
  .featureCopy h2 { font-size: 22px; line-height: 1.7; }
- .featureCopy p { font-size: 18px; }
+ .featureCopy p { font-size: max(14px, calc(18 * var(--raya-wide-unit))); }
  .instructor { font-size: 34px; line-height: 44px; }
  .metadata { max-inline-size: none; font-size: 16px; }
- .pill { min-block-size: 44px; font-size: 18px; }
- .courses { margin: 24px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
- .courseCard { min-block-size: 130px; }
- .courseCard img { block-size: 130px; }
- .cardCopy { font-size: 18px; line-height: 1.7; }
+ .pill { min-block-size: 44px; font-size: max(14px, calc(18 * var(--raya-wide-unit))); }
+ .courses { margin: calc(24 * var(--raya-wide-unit)); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+ .courseCard { min-block-size: max(78px, calc(114 * var(--raya-wide-unit))); }
+ .courseCard img { block-size: max(78px, calc(114 * var(--raya-wide-unit))); }
+ .cardCopy { font-size: max(14px, calc(18 * var(--raya-wide-unit))); line-height: 1.7; }
  .filters { min-block-size: 48px; }
- .filters button { font-size: 18px; }
+ .filters button { font-size: max(14px, calc(18 * var(--raya-wide-unit))); }
  .lessonHero { block-size: clamp(300px,40vw,540px); }
- .syllabus li button { min-block-size: 48px; font-size: 18px; }
+ .syllabus li button { min-block-size: max(32px, calc(44 * var(--raya-wide-unit))); font-size: max(14px, calc(18 * var(--raya-wide-unit))); }
 }
 @media (600px <= width < 1000px) { .courses { grid-template-columns: 1fr; } }
 

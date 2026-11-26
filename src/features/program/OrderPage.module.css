@@ -84,3 +84,13 @@
   .card li { padding-block: 4px; line-height: 20px; }
   .actions { inline-size: calc(100% - 40px); }
 }
+
+@media (min-width: 600px) {
+  .receiptHeader h1 { font-size: max(24px, calc(38 * var(--raya-wide-unit))); line-height: 1.4; }
+  .receiptHeader p { font-size: max(14px, calc(19 * var(--raya-wide-unit))); }
+  .success { min-block-size: max(54px, calc(100 * var(--raya-wide-unit))); margin-block-start: calc(24 * var(--raya-wide-unit)); }
+  .success h2, .card h2 { font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
+  .card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .card li { font-size: max(13px, calc(17 * var(--raya-wide-unit))); }
+  .actions { inline-size: min(460px, 100%); }
+}

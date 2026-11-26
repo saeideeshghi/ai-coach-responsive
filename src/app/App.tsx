@@ -63,7 +63,9 @@ export function App() {
     : undefined
   const action = selectedAction ?? trackingAction
   const review = demoActions.read(action.id)
-  const completed = canWatch || isDemoSessionComplete() || (wide && demoPresentation.freeSessionCompletedOnWideLayout)
+  const sessionCompleted = canWatch || isDemoSessionComplete()
+  const explicitlyStarting = route.page === 'home' && route.starting
+  const completed = sessionCompleted || (!explicitlyStarting && wide && demoPresentation.freeSessionCompletedOnWideLayout)
 
   useEffect(() => {
     if (preparationMotion || program.status !== 'preparing' || program.readyAt === undefined) return

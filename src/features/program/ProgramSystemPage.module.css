@@ -58,3 +58,19 @@
   .list small { font-size: 10px; }
   .subtitle + h2 { font-size: 18px; line-height: 27px; }
 }
+
+@media (min-width: 600px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-start: calc(24 * var(--raya-wide-unit));
+    padding: 0 10px;
+  }
+  .list li {
+    min-block-size: max(42px, calc(60 * var(--raya-wide-unit)));
+    border-block-end: 1px solid #28292c;
+    font-size: max(13px, calc(17 * var(--raya-wide-unit)));
+  }
+  .list li:nth-last-child(-n+2) { border: 0; }
+  .list small svg { max-block-size: calc(21 * var(--raya-wide-unit)); }
+}

@@ -121,9 +121,12 @@
 }
 
 @media (min-width: 600px) {
- .page { font-size: 17px; }
- .content { inline-size: min(100%,1000px); margin-inline: auto; box-sizing: border-box; gap: 20px; padding: 0 32px 32px; }
- .heading h1 { font-size: 32px; line-height: 1.6; }
- .heading p { font-size: 17px; }
+ .page { font-size: max(14px, calc(17 * var(--raya-wide-unit))); }
+ .content { inline-size: min(100%,1000px); margin-inline: auto; box-sizing: border-box; gap: calc(18 * var(--raya-wide-unit)); padding: 0 clamp(16px, 3%, 32px) calc(22 * var(--raya-wide-unit)); }
+  .page[data-view] .heading:not([data-history]) { padding-block-start: max(16px, calc(32 * var(--raya-wide-unit))); }
+ .heading[data-history] { min-block-size: max(136px, calc(210 * var(--raya-wide-unit))); }
+ .heading h1 { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.45; }
+ .recording { max-block-size: min(260px, 36dvh); }
+ .heading p { font-size: max(14px, calc(17 * var(--raya-wide-unit))); }
  .footer { inline-size: min(100%,1000px); margin-inline: auto; box-sizing: border-box; padding-inline: 32px; }
 }
