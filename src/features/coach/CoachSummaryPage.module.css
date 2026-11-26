@@ -148,3 +148,35 @@
   .actions button svg { left: 7px; }
 }
 
+
+@media (min-width: 600px) {
+ .screen { padding: 60px clamp(32px,5.5vw,92px); background: radial-gradient(ellipse at top right,#392219,transparent 40%),#0b0c10; }
+ .header { text-align: start; margin: 0 0 32px; }
+ .header h1 { font-size: 40px; line-height: 1.6; }
+ .header p { font-size: 22px; line-height: 1.7; }
+ .cards { margin: 0; gap: 24px; }
+ .identity { min-block-size: 108px; padding: 16px 32px; }
+ .person img { inline-size: 76px; block-size: 76px; }
+ .person strong, .subject strong { font-size: 26px; line-height: 1.6; }
+ .identity small { font-size: 20px; line-height: 1.6; }
+ .card { padding: 24px 32px; }
+ .card h2 { font-size: 26px; line-height: 1.6; }
+ .card p, .highlight p, .highlight .footnote, .concerns ul { font-size: 22px; line-height: 1.8; }
+ .card:not(.highlight) p { max-inline-size: none; }
+ .highlight > strong { font-size: 36px; line-height: 1.7; }
+ .actions { margin: 24px 0 0; }
+ .actions button { font-size: 22px; min-block-size: 64px; }
+}
+@media (min-width: 1200px) {
+ .screen { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-content: start; }
+ .cards { display: contents; }
+ .header { grid-column: 1 / -1; margin: 0; }
+ .identity { grid-column: 1 / -1; grid-row: 2; }
+ .card:not(.highlight) { grid-column: 2; grid-row: 3; }
+ .card.concerns { grid-row: 4; }
+ .highlight { grid-column: 1; grid-row: 3 / span 2; padding-block-end: 130px; }
+ .actions { grid-column: 1; grid-row: 4; align-self: end; margin: 0 32px 32px; z-index: 1; }
+}
+
+.wideHome { display: none; }
+@media (min-width: 600px) { .wideHome { display: block; margin-inline-start: auto; margin-block-end: 12px; padding: 8px 16px; border: 1px solid #ffffff38; border-radius: 10px; background: #171617; color: #f4eee7; font: inherit; cursor: pointer; } }

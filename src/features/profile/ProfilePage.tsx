@@ -8,6 +8,7 @@ import { ProgramChevron } from '../../components/ProgramChevron'
 import { useSheetMotion } from '../../components/ProgramSheet/useSheetMotion'
 import motion from '../../components/ProgramSheet/sheetMotion.module.css'
 import styles from './ProfilePage.module.css'
+import { useWideLayout } from '../../app/useWideLayout'
 
 const digits = new Intl.NumberFormat('fa-IR')
 
@@ -32,12 +33,12 @@ function Options({ label, items, selected, multiple = false, onChange }: {
   return (
     <fieldset className={styles.options} data-multiple={multiple}>
       <legend className={styles.hidden}>{label}</legend>
-      {items.map(({ id, label: item, icon, description }) => {
+      {items.map(({ id, label: item, icon, description, wideDescription }) => {
         const checked = selected.includes(id)
         return (
           <label className={styles.option} data-described={Boolean(description)} key={id}>
-            {icon && <svg aria-hidden="true" width="24" height="24"><use href={icons + '#' + icon} width="24" height="24" /></svg>}
-            <span>{item}{description && <small id={group + id}>{description}</small>}</span>
+            {icon && <svg aria-hidden="true" width="24" height="24"><use href={icons + '#' + icon} width="100%" height="100%" /></svg>}
+            <span><span>{item}</span>{description && <small id={group + id}>{description}</small>}{wideDescription && <small className={styles.wideDescription}>{wideDescription}</small>}</span>
             <input
               type={multiple ? 'checkbox' : 'radio'}
               name={multiple ? undefined : group}
@@ -62,6 +63,7 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
   onClose: () => void
 }) {
   const search = useRef<HTMLInputElement>(null)
+  const wide = useWideLayout()
   const heading = useRef<HTMLHeadingElement>(null)
   const [picked, setPicked] = useState(selection)
   const options = searchIndustries(query)
@@ -72,10 +74,10 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
   }, [])
 
   return (
-    <div className={styles.pickerOverlay + ' ' + motion.overlay} data-motion={closing ? 'closing' : undefined}>
-      <div className={motion.backdrop} ref={backdrop} aria-hidden="true" />
+    <div className={styles.pickerOverlay + (wide ? '' : ' ' + motion.overlay)} data-motion={closing ? 'closing' : undefined}>
+      {!wide && <div className={motion.backdrop} ref={backdrop} aria-hidden="true" />}
       <section ref={panel} className={styles.picker + ' ' + motion.panel} inert={closing}
-        role="dialog" aria-modal="true" aria-labelledby="industry-title" onKeyDown={(event) => {
+        role={wide ? 'region' : 'dialog'} aria-modal={wide ? undefined : true} aria-labelledby="industry-title" onKeyDown={(event) => {
           if (event.key === 'Escape') {
             event.preventDefault()
             exit(onClose)
@@ -117,6 +119,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
   onClosePicker: () => void
   onQuery: (query: string) => void
 }) {
+  const wide = useWideLayout()
   const [draft, setDraft] = useState(loadDraft)
   const heading = useRef<HTMLHeadingElement>(null)
   const more = useRef<HTMLButtonElement>(null)
@@ -155,7 +158,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
 
   return (
     <section className={styles.screen} data-picker={picker} data-step={step}>
-      <div className={styles.top} inert={picker}>
+      <div className={styles.top} inert={picker && !wide}>
         <button type="button" className={styles.back} onClick={picker ? onClosePicker : onBack} aria-label="بازگشت">
           <img src={back} alt="" width="10" height="16" />
         </button>
@@ -165,7 +168,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
         </div>
         <span className={styles.count}>سؤال {digits.format(step)} از {digits.format(questions.length)}</span>
       </div>
-      <div className={styles.form} inert={picker}>
+      <div className={styles.form} inert={picker && !wide}>
         <header className={styles.question}>
           <small>{current.group}</small>
           <h1 ref={heading} tabIndex={-1}><CopyLines lines={current.lines} /></h1>

@@ -419,3 +419,37 @@
     margin-block-start: 28px;
   }
 }
+
+@media (min-width: 600px) {
+ .screen, .screen[data-mode='recovery'], .screen[data-mode='reset'] {
+  --frame-unit: 1px; --raya-field-height: 54px; --raya-field-font: 20px;
+  padding: clamp(64px, 9vh, 100px) clamp(32px, 7.2vw, 120px) 40px 50%;
+  background: #0b0c10 url('../../assets/desktop/auth-background.webp') center / cover fixed;
+ }
+ .header { text-align: start; }
+ .header h1 { font-size: clamp(28px, 2.85vw, 48px); line-height: 1.5; }
+ .header p { font-size: 20px; line-height: 1.7; margin-block: 8px 24px; }
+ .back { inset-block-start: 7vh; inset-inline-start: 4vw; }
+ .form { margin-block-start: 16px; }
+ .primary { min-block-size: 64px; font-size: 24px; }
+ .providers button { min-block-size: 50px; font-size: 18px; }
+ .sheet { inline-size: min(580px, calc(100% - 48px)); border-radius: 20px; padding: 24px 36px 36px; background-color: #151414; }
+ .handle { display: none; }
+ .overlay { place-items: center; }
+}
+@media (600px <= width < 1000px) {
+ .screen, .screen[data-mode='recovery'], .screen[data-mode='reset'] { padding: 80px 8vw 40px; background-image: linear-gradient(#080909b8,#080909b8), url('../../assets/desktop/auth-background.webp'); }
+ .header h1 { font-size: 32px; }
+}
+
+@media (min-width: 600px) {
+ .sheet { inline-size: min(816.5px,100%); min-block-size: min(489px,calc(var(--raya-surface-height) - 48px)); padding: 32px 60px; border-radius: 28px; border: 1px solid #ffffff40; align-content: center; }
+ .badge { inline-size: 92px; block-size: 92px; margin: 0; }
+ .sheet h1, .sheet[data-sent='true'] h1 { margin: 20px 0 0; font-size: 32px; line-height: 48px; }
+ .sheet p, .sheet[data-sent='true'] p { margin: 12px 0 0; font-size: 18px; line-height: 28px; max-inline-size: none; }
+ .sheetActions, .sheet[data-sent='true'] .sheetActions { margin-block-start: 24px; inline-size: 100%; gap: 12px; }
+ .sheetActions .primary { min-block-size: 72px; font-size: 24px; border-radius: 20px; }
+ .sheetActions .outline { min-block-size: 60px; font-size: 22px; border-radius: 20px; }
+ .sheet[data-sent='true'] { min-block-size: min(562px,calc(var(--raya-surface-height) - 48px)); }
+}
+@media (600px <= width < 900px) { .sheet { padding-inline: 32px; } .sheet h1 { font-size: 28px; } }

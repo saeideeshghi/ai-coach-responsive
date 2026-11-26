@@ -119,3 +119,26 @@
 @media (prefers-reduced-motion: reduce) {
   .sheet[data-sheet^='action-'] [data-sheet-copy] { animation: none; }
 }
+
+@media (min-width: 600px) { .sheet[data-billing], .sheet[data-sheet^="action-"] { min-block-size: min(432px, calc(var(--raya-surface-height) - 48px)); } }
+.wideClose { display: none; }
+@media (min-width: 600px) {
+ .sheet { border-radius: 28px; border: 1px solid #ffffff40; }
+ .handle { display: none; }
+ .wideClose { display: grid; place-items: center; position: absolute; inset: 20px 24px auto auto; inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: transparent; color: #f4eee7; cursor: pointer; }
+ .wideClose:focus-visible { outline: 2px solid #ff9b65; outline-offset: 2px; }
+ .sheet[data-sheet='correction'] { inline-size: min(1040px,100%); padding: 40px 48px; gap: 16px; }
+ .sheet[data-sheet='correction'] .badge { inline-size: 106px; block-size: 106px; margin: 0; }
+ .sheet[data-sheet='correction'] .badge img { inline-size: 106px; block-size: 106px; }
+ .sheet[data-sheet='correction'] h2 { margin: 0; font-size: 40px; line-height: 64px; }
+ .sheet[data-sheet='correction'] > p { margin: 0; font-size: 22px; line-height: 36px; }
+}
+@media (min-width: 1000px) {
+ .sheet[data-sheet='saved'] { inline-size: min(1114px,100%); min-block-size: min(358px, calc(var(--raya-surface-height) - 48px)); display: grid; grid-template-columns: minmax(0,1fr) 226px; gap: 16px 48px; padding: 56px 70px; text-align: start; background: radial-gradient(ellipse at left,#70361099,transparent 45%),linear-gradient(110deg,#211c18,#171719 55%,#39251c); }
+ .sheet[data-sheet='saved'] .badge { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; inline-size: 154px; block-size: 154px; border: 2px solid #cb741f; border-radius: 40px; background: radial-gradient(ellipse at center,#392b1c,#6e3519); box-shadow: 0 0 38px #ff7b2155,inset 0 0 18px #f99a3a66; }
+ .sheet[data-sheet='saved'] .badge img { display: none; }
+ .sheet[data-sheet='saved'] .badge::after { content: ''; inline-size: 64px; block-size: 36px; border-inline-start: 10px solid white; border-block-end: 10px solid white; transform: rotate(-45deg); direction: ltr; border-radius: 5px; margin-block-start: -12px; }
+ .sheet[data-sheet='saved'] h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: 40px; line-height: 1.6; justify-self: stretch; }
+ .sheet[data-sheet='saved'] > p { grid-column: 1; grid-row: 2; margin: 0; font-size: 24px; line-height: 1.6; }
+ .sheet[data-sheet='saved'] > :last-child { grid-column: 1; grid-row: 3; }
+}

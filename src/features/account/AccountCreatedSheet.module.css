@@ -110,3 +110,19 @@
   outline: 2px solid #ff9a65;
   outline-offset: 3px;
 }
+
+@media (min-width: 600px) {
+ .overlay { place-items: center; }
+ .sheet { inline-size: min(580px, calc(100% - 48px)); padding: 24px 36px 36px; border-radius: 20px; background-color: #151414; }
+ .handle { display: none; }
+}
+
+@media (min-width: 600px) {
+ .sheet { inline-size: min(816.5px,100%); min-block-size: min(487px,calc(var(--raya-surface-height) - 48px)); padding: 32px 60px; border-radius: 28px; border: 1px solid #ffffff40; align-content: center; }
+ .badge { inline-size: 92px; block-size: 92px; margin: 0; }
+ .title { inset: auto; margin: 20px 0 0; font-size: 32px; line-height: 48px; }
+ .copy { inset: auto; margin: 12px 0 0; font-size: 18px; line-height: 28px; }
+ .referenceBreak { display: none; }
+ .action { margin-block-start: 24px; min-block-size: 72px; font-size: 24px; border-radius: 20px; }
+}
+@media (600px <= width < 900px) { .sheet { padding-inline: 32px; } .title { font-size: 28px; } }

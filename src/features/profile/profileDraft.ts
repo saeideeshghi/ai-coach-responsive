@@ -1,4 +1,4 @@
-export type Option = { id: string; label: string; description?: string; icon?: string }
+export type Option = { id: string; label: string; description?: string; wideDescription?: string; icon?: string }
 type Question = { group: string; lines: readonly string[]; hint?: readonly string[]; options?: readonly Option[] }
 
 const option = (id: string, label: string, icon?: string): Option => ({ id, label, icon })
@@ -6,12 +6,12 @@ const make = (prefix: string, labels: string[]) =>
   labels.map((label, index) => option(`${prefix}-${index}`, label, `${prefix}-${index}`))
 
 export const featured = [
-  option('retail', 'فروشگاه و خرده‌فروشی', 'retail'),
-  option('tech', 'فناوری و نرم‌افزار', 'tech'),
-  option('education', 'آموزش', 'education'),
-  option('services', 'مشاوره و خدمات حرفه‌ای', 'services'),
-  option('construction', 'ساختمان و املاک', 'construction'),
-  option('health', 'سلامت و زیبایی', 'health'),
+  { ...option('retail', 'فروشگاه و خرده‌فروشی', 'retail'), wideDescription: 'مدیریت فروش، موجودی و مشتری' },
+  { ...option('tech', 'فناوری و نرم‌افزار', 'tech'), wideDescription: 'توسعه، ارائه و پشتیبانی نرم‌افزار' },
+  { ...option('education', 'آموزش', 'education'), wideDescription: 'آموزش، یادگیری و توسعه مهارت' },
+  { ...option('services', 'مشاوره و خدمات حرفه‌ای', 'services'), wideDescription: 'ارائه خدمات تخصصی و مشاوره' },
+  { ...option('construction', 'ساختمان و املاک', 'construction'), wideDescription: 'ساخت‌وساز، مدیریت املاک و پروژه‌ها' },
+  { ...option('health', 'سلامت و زیبایی', 'health'), wideDescription: 'خدمات سلامت، درمان و مراقبت' },
 ]
 
 export const industryCatalogue = [

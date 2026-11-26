@@ -69,6 +69,7 @@ export function CoachSummaryPage({ sessionId, service, view, onView, onHome, onE
     <>
       <section className={styles.screen} aria-labelledby="coach-summary-title" inert={modalOpen} aria-hidden={modalOpen || undefined}>
         <header className={styles.header}>
+          <button className={styles.wideHome} type="button" onClick={onHome}>بازگشت به خانه</button>
           <h1 id="coach-summary-title" ref={title} tabIndex={-1}>جمع‌بندی جلسهٔ رایگان</h1>
           <p>دغدغه‌های ثبت‌شده و پیشنهاد کوچ برای شروع برنامه</p>
         </header>

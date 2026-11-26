@@ -1,7 +1,7 @@
 {
   "name": "raya-app",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:browser": "npm run build && node tests/opening.browser.mjs",
-    "test:display": "npm run build && node tests/display-browser.mjs && node tests/mobile-density.browser.mjs"
+    "test:display": "npm run build && node tests/display-browser.mjs && node tests/mobile-density.browser.mjs",
+    "test:wide": "npm run build && node tests/wide-layout.browser.mjs && node tests/workspace.browser.mjs && node tests/wide-session-default.browser.mjs && node tests/wide-correction.browser.mjs && node tests/wide-confirmations.browser.mjs",
+    "test:media": "npm run build && node tests/lesson-media.browser.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

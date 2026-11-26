@@ -4,6 +4,7 @@ import type { ExitSheet } from './useSheetMotion'
 import { useSheetMotion } from './useSheetMotion'
 import motion from './sheetMotion.module.css'
 import styles from './ProgramSheet.module.css'
+import { useWideLayout } from '../../app/useWideLayout'
 
 export function ProgramSheet({ badge, title, description, variant, billing = false, entrance = 'slide', exitMotion, covered = false, onClose, children }: {
   badge: ReactNode
@@ -17,6 +18,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
   onClose: () => void
   children: ReactNode | ((exit: ExitSheet, swap: ExitSheet) => ReactNode)
 }) {
+  const wide = useWideLayout()
   const [entry] = useState(entrance)
   const { backdrop, panel, closing, exit, swap } = useSheetMotion(
     exitMotion ?? entry, exitMotion === 'fade' ? { panel: 200, backdrop: 200 } : undefined,
@@ -39,7 +41,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
             exit(onClose)
           }
           if (event.key !== 'Tab') return
-          const focusable = event.currentTarget.querySelectorAll('button:enabled, textarea:enabled')
+          const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:enabled, textarea:enabled')).filter(element => element.getClientRects().length > 0)
           const first = focusable[0]
           const last = focusable[focusable.length - 1]
           if (event.target === titleRef.current || event.target === (event.shiftKey ? first : last)) {
@@ -49,6 +51,9 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
           }
         }}>
         <span className={styles.handle} aria-hidden="true" />
+        {wide && <button type="button" className={styles.wideClose} aria-label="بستن پنجره" onClick={() => exit(onClose)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>}
         <div key={variant + '-badge'} className={styles.badge} data-sheet-copy="" aria-hidden="true">
           {typeof badge === 'string' ? <img src={badge} alt="" width="68" height="68" /> : badge}
         </div>

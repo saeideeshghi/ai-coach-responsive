@@ -81,3 +81,5 @@
   .nav button.home img { inline-size: 26px; block-size: 26px; }
   .nav :is(.coaching, .followup, .learning, .history)[aria-current]::after { inset-block-end: -1px; }
 }
+
+@media (min-width: 600px) { .nav { display: none; } }

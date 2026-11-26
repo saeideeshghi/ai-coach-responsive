@@ -30,12 +30,17 @@ import { demoAuth } from '../fixtures/auth'
 import { PhonePreview } from './PhonePreview/PhonePreview'
 import { actionAddress, appPathname, coachAddress, courseAddress, industryAddress, navigationOrigin, onboardingAddress, orderAddress, pathOf, paths, profileAddress, systemAddress, useAppNavigation } from './navigation'
 import styles from './App.module.css'
+import { WorkspaceShell } from './WorkspaceShell'
+import { ResponsiveCoachBoundary } from './ResponsiveCoachBoundary'
 import { useMobileViewport } from './useMobileViewport'
+import { useWideLayout } from './useWideLayout'
+import { demoPresentation } from '../fixtures/demoPresentation'
 
 const DemoCoachRoute = lazy(() => import('../features/coach/DemoCoachRoute'))
 
 export function App() {
   const appRef = useMobileViewport()
+  const wide = useWideLayout()
   const { route, navigate, backTo } = useAppNavigation()
   const routeFade = useRef<ViewTransition | null>(null)
   const [, refreshProgram] = useReducer((revision: number) => revision + 1, 0)
@@ -58,7 +63,7 @@ export function App() {
     : undefined
   const action = selectedAction ?? trackingAction
   const review = demoActions.read(action.id)
-  const completed = canWatch || isDemoSessionComplete()
+  const completed = canWatch || isDemoSessionComplete() || (wide && demoPresentation.freeSessionCompletedOnWideLayout)
 
   useEffect(() => {
     if (preparationMotion || program.status !== 'preparing' || program.readyAt === undefined) return
@@ -177,13 +182,13 @@ export function App() {
     else fadeScreen(go)
   }
 
+  const workspace = ['home', 'package', 'system', 'checkout', 'order', 'courses', 'action', 'followup', 'progress', 'records'].includes(route.page)
+  const workspaceSection = route.page === 'courses' ? 'learning' : ['action', 'followup', 'progress'].includes(route.page) ? 'followup' : route.page === 'records' ? 'history' : 'home'
+
   return (
     <main className={styles.app} ref={appRef}>
-      <section className={styles.desktopNotice} aria-labelledby="desktop-notice-title">
-        <h2 id="desktop-notice-title">نسخهٔ دسکتاپ هنوز آماده نیست</h2>
-        <p>برای مشاهدهٔ <bdi>Ai Coach</bdi>، این صفحه را روی موبایل باز کنید.</p>
-      </section>
       <div className={styles.stage}>
+        <WorkspaceShell active={workspace} current={workspaceSection} go={navigate} onCoaching={openCoaching}>
         <PhonePreview variant={variant}>
           {route.page === 'opening' && (
             <OpeningSplash onComplete={() => navigate(paths.onboarding, 'replace')} />
@@ -227,6 +232,7 @@ export function App() {
               }} />
           )}
           {route.page === 'coach' && (
+            <ResponsiveCoachBoundary room={route.view === 'room'} onHome={() => backTo(paths.home)}>
             <Suspense fallback={<p className={styles.coachLoading} role="status">در حال آماده‌سازی اتاق کوچ…</p>}>
               <DemoCoachRoute
                 sessionId={route.sessionId}
@@ -242,6 +248,7 @@ export function App() {
                 onFollowup={() => navigate(paths.followup)} onLearning={openLearning} onHistory={openHistory}
               />
             </Suspense>
+            </ResponsiveCoachBoundary>
           )}
           {route.page === 'home' && (
             <ProgramHome completed={completed} preparing={program.status === 'preparing'}
@@ -341,6 +348,7 @@ export function App() {
               onQuery={(query) => navigate(industryAddress(query), 'replace')} />
           )}
         </PhonePreview>
+        </WorkspaceShell>
       </div>
     </main>
   )

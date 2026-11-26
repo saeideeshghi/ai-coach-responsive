@@ -1,0 +1,65 @@
+[
+  {
+    "asset": "auth-background.webp",
+    "reference": "Doc/Desktop/Page/07 · Sign up.svg",
+    "embeddedImageId": "image0_1725_5320",
+    "dimensions": [
+      1669,
+      942
+    ]
+  },
+  {
+    "asset": "onboarding-growth.webp",
+    "reference": "Doc/Desktop/Page/03 · Onboarding · 2.svg",
+    "embeddedImageId": "image0_1725_5625",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "onboarding-conversation.webp",
+    "reference": "Doc/Desktop/Page/04 · Onboarding · 3.svg",
+    "embeddedImageId": "image0_1725_5656",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "onboarding-future.webp",
+    "reference": "Doc/Desktop/Page/05 · Onboarding · 4.svg",
+    "embeddedImageId": "image0_1725_5687",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "home-banner.webp",
+    "reference": "Doc/Desktop/Page/26 · Home · Before first session.svg",
+    "embeddedImageId": "image1_1725_4586",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "asset": "splash-background.webp",
+    "reference": "Doc/Desktop/Page/01 · Splash.svg",
+    "embeddedImageId": "image0_1725_5561",
+    "dimensions": [
+      1679,
+      937
+    ]
+  },
+  {
+    "asset": "brand-mark.webp",
+    "reference": "Doc/Desktop/Page/26 · Home · Before first session.svg",
+    "embeddedImageId": "image2_1725_4586",
+    "dimensions": [
+      249,
+      255
+    ]
+  }
+]

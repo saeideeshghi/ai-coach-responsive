@@ -106,3 +106,11 @@
   outline: 2px solid #ff9a65;
   outline-offset: 3px;
 }
+
+@media (min-width: 600px) {
+ .screen { --frame-unit: 1px; padding: clamp(100px, 19vh, 180px) 8vw 48px 52%; background: #0b0c10 url('../../assets/desktop/auth-background.webp') center / cover; }
+ .title { font-size: 32px; }
+ .actions { inline-size: 100%; max-inline-size: 520px; margin-block-start: 32px; }
+ .copy { font-size: 18px; line-height: 1.7; }
+}
+@media (600px <= width < 1000px) { .screen { padding-inline: 12vw; background-image: linear-gradient(#08090980,#08090980), url('../../assets/desktop/auth-background.webp'); } }

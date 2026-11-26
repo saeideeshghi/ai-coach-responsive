@@ -27,8 +27,8 @@ try {
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await desktop.goto(origin)
-  await desktop.getByRole('heading', { name: 'نسخهٔ دسکتاپ هنوز آماده نیست' }).waitFor()
-  await desktop.locator('[data-variant=opening]').waitFor({ state: 'hidden' })
+  await desktop.getByRole('region', { name: 'شروع Ai Coach' }).waitFor()
+  assert.equal(await desktop.getByRole('heading', { name: 'نسخهٔ دسکتاپ هنوز آماده نیست' }).isVisible(), false)
   await desktop.close()
 
   const shortMobile = await browser.newPage({ viewport: { width: 430, height: 740 }, reducedMotion: 'reduce' })

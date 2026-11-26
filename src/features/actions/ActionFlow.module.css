@@ -219,3 +219,11 @@
   .badgeRing[data-action-ring='accent'] { display: none; }
   .notes summary svg { transition: none; }
 }
+
+@media (min-width: 600px) {
+ .screen, .chatScreen { font-size: 17px; line-height: 1.7; }
+ .trackingCards, .detailCards { inline-size: min(calc(100% - 64px),1000px); margin-inline: auto; gap: 20px; }
+ .screen h1, .chatScreen h1 { font-size: 32px; line-height: 1.6; }
+ .screen h2, .chatScreen h2 { font-size: 24px; line-height: 1.6; }
+ .screen h3 { font-size: 22px; line-height: 1.6; }
+}

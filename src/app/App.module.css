@@ -24,33 +24,8 @@
   block-size: 100%;
 }
 
-.desktopNotice {
-  display: none;
-  padding: 24px;
-  color: var(--raya-splash-text);
-  font-family: var(--raya-font-family);
-  text-align: center;
-}
-
-.desktopNotice h2 {
-  margin: 0 0 8px;
-  font-size: 24px;
-}
-
-.desktopNotice p {
-  margin: 0;
-  color: #c8c0bd;
-}
-
 @media (min-width: 600px) {
-  /* Fullscreen media may resize the viewport beyond the mobile breakpoint. */
-  .app:not(:has(:fullscreen)) .stage {
-    display: none;
-  }
-
-  .app:not(:has(:fullscreen)) .desktopNotice {
-    display: block;
-  }
+  .app { block-size: var(--raya-app-height); min-block-size: 0; }
 }
 
 @supports (height: 100dvh) {
@@ -75,3 +50,6 @@
   color: #f4eee7;
   font: 400 14px / 1.5 var(--raya-font-family);
 }
+
+.deferredRoom { display: grid; place-content: center; justify-items: center; block-size: 100%; padding: 32px; box-sizing: border-box; text-align: center; color: #f4eee7; font-family: var(--raya-font-family); }
+.deferredRoom button { padding: 12px 32px; border: 0; border-radius: 12px; background: #ff641f; font: inherit; color: white; cursor: pointer; }

@@ -89,6 +89,7 @@
 }
 
 .roadmap h2 { margin: 0 15px 0 0; font: 400 8.5px / 16px var(--raya-font-family); }
+.roadmap h2 svg { display: none; }
 .roadmap ol {
   position: relative;
   display: grid;
@@ -268,3 +269,69 @@
 .activeCards .completedBanner h2 { display: flex; align-items: center; gap: 8px; color: #f4eee7; font-size: 14px; }
 .activeCards .completedBanner h2 svg { flex: none; }
 .activeCards .completedBanner p { margin-block-start: 7px; }
+
+@media (min-width: 600px) {
+ .screen { --raya-program-nav-clearance: 0px; }
+ .homeBackground { padding: 20px 28px; }
+ .homeBackground::before { display: none; }
+ .hero { padding: 48px; min-block-size: 348px; box-sizing: border-box; border: 1px solid #665044; border-radius: 28px; background: linear-gradient(to left,#000b,transparent),url('../../assets/desktop/home-banner.webp') center / cover; }
+ .tools { display: none; }
+ .hero h1 { font-size: clamp(28px,3vw,52px); line-height: 1.5; margin-block-start: 8px; }
+ .hero p { font-size: 22px; line-height: 1.7; }
+ .coach, .screen:is([data-preparing],[data-active]) .coach { inline-size: min(415px,100%); min-block-size: 72px; font-size: 24px; margin-block-start: 32px; }
+ .hero .coach {
+   position: static;
+   gap: 12px;
+   padding: 2px 3px 2px 24px;
+   border: 1px solid #af5a1d;
+   border-radius: 999px;
+   background: linear-gradient(180deg, #302116, #1d140e);
+   box-shadow: 0 0 18px #ff780648, inset 0 0 0 1px #ff9a2529;
+ }
+ .coachIcon {
+   inline-size: 68px;
+   block-size: 68px;
+   box-sizing: border-box;
+   border-color: #ff8a2c;
+   background: linear-gradient(90deg, #ff6909, #ff8412);
+   box-shadow: 0 0 12px #ff770450;
+ }
+ .coachIcon:has(img) { box-shadow: none; }
+ .coachIcon svg { inline-size: 30px; block-size: 30px; }
+ .hero .coach > svg { inline-size: 18px; block-size: 18px; }
+ .roadmap {
+   margin: 24px 0 0;
+   padding: 12px 32px;
+   border-color: #514949;
+   background: linear-gradient(180deg, #232224, #131315 56%, #1b191a);
+   box-shadow: inset 0 0 18px #dac1b82e;
+ }
+ .roadmap h2 { display: flex; align-items: center; gap: 24px; font-weight: 700; }
+ .roadmap h2 svg { display: block; color: #ff7b12; flex: none; }
+ .roadmap li { grid-template-rows: 26px auto; gap: 2px; }
+ .roadmap .marker { margin: 0; }
+ .roadmap ol::before { inset-block-start: 12.5px; background: #aaa; }
+ .roadmap h2 { font-size: 20px; line-height: 1.6; }
+ .roadmap li { font-size: 16px; line-height: 1.6; }
+ .activities { margin-inline: 0; }
+ .activities table { font-size: 18px; }
+ .activities th { font-size: 16px; }
+ .activeCards, .preparingCards { margin-inline: 0; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (600px <= width < 1000px) { .hero { padding: 28px; } .roadmap { overflow: auto; } .activeCards, .preparingCards { grid-template-columns: 1fr; } }
+
+@media (min-width: 1200px) {
+ .hero { block-size: 348px; min-block-size: 348px; padding: 48px; }
+ .hero h1 span { display: inline; }
+ .hero h1 br { display: none; }
+ .hero h1 { white-space: nowrap; font-size: 48px; }
+ .coach { margin-inline-start: 0; margin-inline-end: auto; }
+ .roadmap { display: flex; align-items: center; min-block-size: 84px; padding: 10px 38px 10px 46px; gap: 12px; }
+ .roadmap h2 { flex: none; margin: 0; font-size: 24px; }
+ .roadmap ol { flex: 1; margin: 0; }
+ .roadmap li { font-size: 20px; line-height: 1.6; }
+ .marker { inline-size: 20px; block-size: 20px; border-width: 2px; }
+ .roadmap [aria-current] .marker { inline-size: 24px; block-size: 24px; }
+}
+
+@media (min-width: 1200px) { .hero h1 span { margin-inline-start: 12px; } }

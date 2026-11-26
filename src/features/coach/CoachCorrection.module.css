@@ -69,3 +69,15 @@
   .saved { inline-size: calc(100% - 40px); margin-block-start: 23px; }
 }
 
+
+@media (min-width: 600px) { .field { min-block-size: 180px; } .field label, .field textarea { font-size: 18px; line-height: 1.7; } .actions button, .saved button { font-size: 18px; min-block-size: 56px; } }
+@media (min-width: 600px) {
+ .form { margin: 0; }
+ .field { margin-inline: 0; min-block-size: 190px; padding: 16px 24px; }
+ .actions { margin: 24px 0 0; gap: 24px; }
+ .actions button { min-block-size: 84px; border-radius: 20px; font-size: 24px; }
+}
+@media (min-width: 1000px) {
+ .saved { inline-size: 100%; margin: 0; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+ .saved button, .saved button:last-child { min-block-size: 74px; border-radius: 24px; font-size: 24px; line-height: 1.6; padding-inline: 16px; }
+}

@@ -110,7 +110,13 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
             </button>
           </header>
           <section className={styles.roadmap} data-finished={programComplete || undefined} aria-label="راهنمای مسیر شما">
-            <h2>راهنمای مسیر شما</h2>
+            <h2>
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15" stroke="currentColor"
+                  strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              راهنمای مسیر شما
+            </h2>
             <ol>
               {milestones.map((milestone, index) => <li key={milestone}
                 aria-current={!programComplete && index === (active ? 1 : 0) ? 'step' : undefined}>

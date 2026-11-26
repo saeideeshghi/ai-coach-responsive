@@ -138,9 +138,9 @@ try {
       await checkShortSheet(submitted)
       await short.close()
       const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } })
-      await desktop.goto(origin)
-      await desktop.getByRole('heading', { name: 'نسخهٔ دسکتاپ هنوز آماده نیست' }).waitFor()
-      await desktop.locator('[data-variant]').waitFor({ state: 'hidden' })
+      await desktop.goto(origin + '/home')
+      await desktop.getByRole('navigation', { name: 'منوی فضای کاری' }).waitFor()
+      await desktop.locator('[data-variant]').waitFor({ state: 'visible' })
       await desktop.close()
       console.log(`${name}: supplied phone densities, viewport fill and scrollbar verified`)
     } finally { await browser.close() }

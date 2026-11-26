@@ -50,3 +50,5 @@
 @media (prefers-reduced-motion: reduce) {
   .backdrop, .panel, .overlay[data-entrance='fade'] :is(.backdrop, .panel) { animation: none; }
 }
+
+@media (min-width: 600px) { .overlay { place-items: center; padding: 24px; box-sizing: border-box; } .panel { inline-size: min(700px,100%); border-radius: 20px; } }

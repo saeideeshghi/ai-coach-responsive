@@ -228,3 +228,13 @@
 
   .loading { display: none; }
 }
+
+@media (min-width: 600px) {
+ .splash { background-image: url('../../assets/desktop/splash-background.webp'); background-size: cover; }
+ .brand { inset-block-start: 16%; }
+ .mark { inline-size: min(250px,24vh); }
+ .name { inline-size: 220px; margin-block-start: 24px; }
+ .tagline { inline-size: 280px; margin-block-start: 32px; }
+ .credit { inline-size: 150px; }
+ .loading { inline-size: 320px; }
+}

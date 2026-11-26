@@ -177,3 +177,17 @@
     padding-block-start: 16px;
   }
 }
+
+@media (min-width: 600px) {
+ .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding: 0 6vw 48px 55%; background: #080808 url('../../assets/desktop/onboarding-growth.webp') center / cover; }
+ .screen[data-slide='2'] { background-image: url('../../assets/desktop/onboarding-conversation.webp'); }
+ .screen[data-slide='3'] { background-image: url('../../assets/desktop/onboarding-future.webp'); }
+ .hero { display: none; }
+ .intro { padding-block-start: clamp(100px, 23vh, 220px); }
+ .title { font-size: clamp(28px, 2.8vw, 48px); line-height: 1.6; }
+ .copy { font-size: clamp(16px, 1.45vw, 24px); line-height: 1.8; }
+ .referenceBreak { display: none; }
+ .footer { margin-block-start: auto; padding-block-start: 40px; }
+ .skip { inset-block-start: 24px; inset-inline-end: 40px; font-size: 16px; }
+}
+@media (600px <= width < 1000px) { .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding-inline: 8vw; background-position: 35% center; } .intro { margin-inline-start: 30%; padding: 100px 24px 24px; border-radius: 24px; background: #080808b0; } }
