@@ -180,10 +180,13 @@
 @media (600px <= width < 760px) {
  .screen { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 16px; }
  .card { padding-inline: 10px; }
- .highlight { padding-block-end: 112px; }
+ .highlight { padding-block-end: 99px; }
  .actions { grid-template-columns: 1fr; gap: 6px; margin: 0 8px 8px; }
  .actions button { padding-inline: 5px 16px; }
  .actions button svg { left: 5px; }
+}
+@media (min-width: 600px) and (max-height: 570px) {
+ .screen { padding-block: 12px; }
 }
 
 .wideHome { display: none; }

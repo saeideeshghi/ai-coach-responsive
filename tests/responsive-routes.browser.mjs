@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { chromium, firefox } from 'playwright'
+import { chromium, firefox, webkit } from 'playwright'
 import { preview } from 'vite'
 
 const profileRoutes = Array.from({ length: 7 }, (_, index) => '/profile/' + (index + 1))
@@ -21,6 +21,8 @@ const routes = [
   '/notes', '/notes/new', '/notifications', '/account', '/account/edit', '/reports/final', '/reports/final/details',
 ]
 const sizes = [[320, 693], [390, 844], [600, 640], [768, 600], [1024, 600], [1280, 595], [1672, 941], [1920, 1080]]
+const compactSizes = [[600, 540], [768, 540], [1024, 500], [1199, 570], [1200, 570], [1280, 540], [1440, 520]]
+const engines = process.argv.includes('--webkit') ? [chromium, firefox, webkit] : [chromium, firefox]
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`
 
@@ -37,7 +39,7 @@ async function checkLayout(page, route, width, height) {
     })
     const horizontal = scrollers.filter(element => element.scrollWidth - element.clientWidth > 2)
       .map(element => (element.getAttribute('class') || element.tagName).split(' ')[0])
-    const vertical = [surface, ...surface.querySelectorAll('[class*="_viewport_"]')]
+    const vertical = [surface, ...surface.querySelectorAll('[data-raya-scroll]')]
       .map(element => element.scrollHeight - element.clientHeight)
     const dialogs = [...surface.querySelectorAll('[aria-modal=true]')].map(element => {
       const { top, bottom } = element.getBoundingClientRect()
@@ -58,11 +60,13 @@ async function checkLayout(page, route, width, height) {
 }
 
 try {
-  for (const engine of [chromium, firefox]) {
+  for (const engine of engines) {
     const browser = await engine.launch(engine === chromium ? { channel: 'msedge' } : {})
     try {
-      for (const [width, height] of sizes) {
+      for (const [width, height] of [...sizes, ...compactSizes]) {
         const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
+        const pageErrors = []
+        page.on('pageerror', error => pageErrors.push(error.message))
         await page.addInitScript(() => {
           if (location.pathname.startsWith('/orders') || location.pathname.includes('/lessons/')) {
             sessionStorage.setItem('raya-demo-package-order', JSON.stringify({
@@ -72,8 +76,12 @@ try {
             sessionStorage.removeItem('raya-demo-package-order')
           }
         })
-        for (const route of routes) await checkLayout(page, route, width, height)
-        console.log(engine.name(), width, height, routes.length, 'responsive routes checked')
+        const viewportRoutes = height <= 570 ? noVerticalOverflow : routes
+        for (const route of viewportRoutes) {
+          await checkLayout(page, route, width, height)
+          assert.deepEqual(pageErrors, [], route + ' has no uncaught browser errors')
+        }
+        console.log(engine.name(), width, height, [...viewportRoutes].length, 'responsive routes checked')
         await page.close()
       }
     } finally { await browser.close() }

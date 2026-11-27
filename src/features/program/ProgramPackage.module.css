@@ -145,3 +145,10 @@
   .systems :is(ol, ul) { grid-template-rows: repeat(4, minmax(calc(63 * var(--raya-wide-unit)), auto)); }
   .screen[data-package] { gap: calc(31 * var(--raya-wide-unit)); }
 }
+@media (600px <= width < 1000px) and (max-height: 570px) {
+  .contents li { padding-block: 0; }
+  .contents small { min-block-size: 12px; }
+  .contents .systemLink { padding-block: 0; line-height: 1.25; }
+  .contents .count { line-height: 1.35; }
+  .screen[data-package][data-contents] .footer { grid-column: 1 / -1; }
+}

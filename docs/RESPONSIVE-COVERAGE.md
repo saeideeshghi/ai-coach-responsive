@@ -20,6 +20,6 @@ The sign-up, access, profile, home, summary, and package screens keep their clos
 
 Extracted images live in src/assets/desktop; sources.json identifies the original SVG and embedded-image ID. Text, forms and navigation remain live components; full-page reference screenshots are not used as the UI.
 
-Tests: `npm.cmd run test:wide`, `npm.cmd run test:responsive`, `npm.cmd run test:browser`, `npm.cmd run test:display`, and `npm.cmd run lint`. The responsive sweep checks 63 routes and states at eight sizes (including 1280×595) in both Chromium and Firefox. Other tests cover form state on resize, industry search and selection, short-height dialogs, summary return, and mobile room draft retention during rotation.
+Tests: `npm.cmd run test:wide`, `npm.cmd run test:responsive`, `npm.cmd run test:browser`, `npm.cmd run test:display`, and `npm.cmd run lint`. The responsive sweep checks 63 routes and states at eight sizes in Chromium and Firefox, plus 24 first-view routes at seven compact desktop and tablet sizes. Add WebKit with `npx.cmd playwright install webkit` and `npm.cmd run test:responsive -- --webkit`. Other tests cover form state on resize, industry search and selection, short-height dialogs, summary return, and mobile room draft retention during rotation.
 
 Backend remains the pre-existing demo/service boundary. Desktop adds no duplicate APIs, payment state, authentication store or session identity. Settings navigation remains disabled until its destination is designed.

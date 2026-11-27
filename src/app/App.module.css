@@ -27,7 +27,7 @@
 @media (min-width: 600px) {
   .app {
     /* The desktop design was drawn on a 941px-tall canvas. */
-    --raya-wide-unit: clamp(0.60px, calc(var(--raya-app-height) / 941), 1px);
+    --raya-wide-unit: clamp(0.52px, calc(var(--raya-app-height) / 941), 1px);
     block-size: var(--raya-app-height);
     min-block-size: 0;
   }

@@ -44,6 +44,8 @@ export function LessonPlayer({ sample, initial, onProgress, playing, onPlayingCh
     <video src={sample.source} poster={sample.poster} preload="metadata" playsInline ref={video} muted
       onLoadedMetadata={event => {
         const media = event.currentTarget
+        const captions = media.querySelector('track[kind="captions"]')
+        if (captions instanceof HTMLTrackElement) captions.track.mode = 'showing'
         setDuration(media.duration)
         if (!initial.completed && initial.seconds > 0) media.currentTime = Math.min(initial.seconds, Math.max(0, media.duration - 0.15))
       }}
@@ -64,8 +66,7 @@ export function LessonPlayer({ sample, initial, onProgress, playing, onPlayingCh
         onProgress(event.currentTarget.duration, true)
       }}
       onError={() => setError(true)}>
-      {sample.captions && <track kind="captions" src={sample.captions} srcLang="fa" label="فارسی" default
-        onLoad={event => { event.currentTarget.track.mode = 'showing' }} />}
+      {sample.captions && <track kind="captions" src={sample.captions} srcLang="fa" label="فارسی" default />}
     </video>
     {!playing && <button className={styles.playOverlay} type="button" aria-label="پخش ویدیو" onClick={toggle}>
       <span className={styles.playIcon} aria-hidden="true" />
