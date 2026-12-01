@@ -67,6 +67,11 @@ export function ActionFeedback({ action, nav, onBack, onSubmit }: {
             }} />
           </label>
           {attachmentError && <p role="alert">یک فایل PDF انتخاب کنید.</p>}
+          <div className={feedback.inlineSubmit}>
+            <button type="submit" className={styles.primary} disabled={!summary.trim() || attachmentError}>
+              ارسال اصلاحیه<ProgramChevron />
+            </button>
+          </div>
         </form>
       </div>
     </ScrollArea>

@@ -21,3 +21,13 @@
   .heading { margin-block-start: 7px; margin-block-end: 12px; }
   .card, .method { margin-block-start: 12px; }
 }
+
+@media (min-width: 600px) {
+ .heading h1 { font-size: max(24px, calc(36 * var(--raya-wide-unit))); line-height: 1.5; }
+ .heading p, .card p, .package p, .method p { font-size: max(14px, calc(19 * var(--raya-wide-unit))); line-height: 1.7; }
+ .package, .card, .method > div { padding: max(14px, calc(22 * var(--raya-wide-unit))) 24px; }
+ .package strong { font-size: max(20px, calc(30 * var(--raya-wide-unit))); }
+ .card h2, .package h2, .method h2 { font-size: max(17px, calc(23 * var(--raya-wide-unit))); }
+ .costs div { font-size: max(15px, calc(20 * var(--raya-wide-unit))); }
+ .step { font-size: 15px; }
+}

@@ -164,6 +164,7 @@
 .message { display: flex; flex-direction: row-reverse; gap: 10px; margin-block-end: 14px; animation: message-enter 200ms ease-out both; }
 .message > div { flex: 1; min-inline-size: 0; }
 .message p { margin: 0; padding: 12px 14px; border: 1px solid #3c3b3b; border-radius: 18px; background: linear-gradient(#1a1a1b, #121315); color: #f4eee7; font-size: 14px; line-height: 23px; overflow-wrap: anywhere; }
+.messageTime { display: block; margin-block-start: 5px; color: #b4aaa3; font-size: 10px; text-align: start; }
 .message[data-author='user'] { margin-inline-start: 0; margin-inline-end: 56px; }
 .message[data-author='user'] p { border-color: #70432c; background: linear-gradient(#382416, #1d1614); }
 .avatar { display: grid; flex: none; place-items: center; inline-size: 37px; block-size: 37px; margin-block-start: 8px; border: 1px solid #753d28; border-radius: 50%; background: #211711; }
@@ -222,12 +223,140 @@
 
 @media (min-width: 600px) {
  .screen, .chatScreen { font-size: max(14px, calc(17 * var(--raya-wide-unit))); line-height: 1.6; }
- .trackingCards, .detailCards { inline-size: min(94%, 1000px); margin-inline: auto; gap: calc(18 * var(--raya-wide-unit)); }
- .screen h1, .chatScreen h1 { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.45; }
- .screen h2, .chatScreen h2 { font-size: max(17px, calc(24 * var(--raya-wide-unit))); line-height: 1.45; }
+ .trackingCards, .detailCards { inline-size: min(94%, 1320px); margin-inline: auto; gap: max(10px, calc(22 * var(--raya-wide-unit))); }
+ .screen h1, .chatScreen h1 { font-size: max(26px, calc(46 * var(--raya-wide-unit))); line-height: 1.45; }
+ .screen h2, .chatScreen h2 { font-size: max(18px, calc(28 * var(--raya-wide-unit))); line-height: 1.45; }
  .screen h3 { font-size: max(16px, calc(22 * var(--raya-wide-unit))); line-height: 1.45; }
- .trackingHeader { block-size: max(110px, calc(164 * var(--raya-wide-unit))); padding-block-start: max(34px, calc(69 * var(--raya-wide-unit))); }
- .trackingCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .trackingHeader { block-size: max(125px, calc(220 * var(--raya-wide-unit))); padding: max(34px, calc(69 * var(--raya-wide-unit))) 4% 20px; background: linear-gradient(to left, #0b0c10b8, transparent), linear-gradient(transparent 65%, #0b0c10), url('../../assets/desktop/tracking-hero.webp') center 40% / cover; }
+ .trackingCards { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
  .trackingCards > :not(.system, .current) { grid-column: 1 / -1; }
  .system, .current { min-block-size: 0; }
+ .system, .current, .actionList, .identity { padding: max(12px, calc(22 * var(--raya-wide-unit))); border-radius: 18px; }
+ .system p, .current p { font-size: max(13px, calc(18 * var(--raya-wide-unit))); line-height: 1.7; }
+ .screen .marker { font-size: max(13px, calc(18 * var(--raya-wide-unit))); }
+ .cardActions button { min-block-size: 40px; font-size: max(12px, calc(17 * var(--raya-wide-unit))); }
+ .cardActions button:first-child { font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
+ .actionList li > :is(div, button) { grid-template-columns: 26px minmax(0, 1fr) 24px; min-block-size: max(36px, calc(54 * var(--raya-wide-unit))); font-size: max(13px, calc(18 * var(--raya-wide-unit))); line-height: 1.6; }
+ .actionList li > :is(div, button) > span:nth-child(2) { display: flex; justify-content: space-between; gap: 20px; }
+ .actionList li small { min-inline-size: 95px; font-size: max(11px, calc(16 * var(--raya-wide-unit))); line-height: 1.7; }
+ .actionList li > :is(div, button) > svg { justify-self: end; }
+ .systemTop { flex-wrap: wrap; }
+ .systemsLink { font-size: max(12px, calc(16 * var(--raya-wide-unit))); }
+ .pageHeader { min-block-size: 0; padding: max(20px, calc(35 * var(--raya-wide-unit))) 5% max(16px, calc(25 * var(--raya-wide-unit))); }
+ .pageHeader p { font-size: max(14px, calc(22 * var(--raya-wide-unit))); }
+ .back { inset-block-start: max(22px, calc(40 * var(--raya-wide-unit))); }
+ .detailCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block-end: 20px; }
+ .detailCards .identity { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+ .identity strong { font-size: max(18px, calc(28 * var(--raya-wide-unit))); line-height: 1.5; }
+ .identity p { font-size: max(13px, calc(17 * var(--raya-wide-unit))); }
+ .detailCards .identity p { grid-column: 1; }
+ .detailCards .identity h2 { grid-column: 2; grid-row: 1 / 3; align-self: center; border: 0; border-inline-start: 1px solid #ffffff28; margin: 0; padding: 0 24px 0 0; }
+ .reason, .steps, .output { margin: 0; min-block-size: 0; padding: max(14px, calc(24 * var(--raya-wide-unit))); }
+ .steps { grid-column: 1; grid-row: 2 / 4; }
+ .reason { grid-column: 2; grid-row: 2; }
+ .output { grid-column: 2; grid-row: 3; }
+ .reason p, .output p, .steps li, .notes p { font-size: max(14px, calc(21 * var(--raya-wide-unit))); line-height: 1.8; }
+ .steps li { min-block-size: 44px; }
+ .notes { grid-column: 1 / -1; }
+ .detailActions { inline-size: min(94%, 1320px); margin-inline: auto; gap: 24px; }
+ .primary, .secondary { font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
+ .sheetActions { inline-size: min(650px, 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 16px; }
+ .sheetActions > button { min-block-size: 48px; }
+ .message { max-inline-size: 800px; }
+ .message[data-author='user'] { margin-inline-start: auto; }
+ .message p { font-size: max(14px, calc(20 * var(--raya-wide-unit))); line-height: 1.8; }
+ .composer, .suggestions { inline-size: min(900px, calc(100% - 48px)); box-sizing: border-box; margin-inline: auto; }
+ .composer input { font-size: 16px; }
+ .chatScreen { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 2.15fr); grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 24px; padding: 24px; background: linear-gradient(to left, #35211550, transparent 40%), #121416; }
+ .chatScreen .pageHeader { grid-column: 1; grid-row: 1; min-block-size: 0; padding: 48px 18px 20px; text-align: start; }
+ .chatScreen .pageHeader h1 { font-size: max(24px, calc(42 * var(--raya-wide-unit))); }
+ .chatScreen .back { inset-block-start: 0; inset-inline-start: 0; }
+ .chatScreen .identity { grid-column: 1; grid-row: 2 / 5; align-self: start; box-sizing: border-box; min-block-size: 0; margin: 0; padding: 20px 18px; inline-size: 100%; border: 0; background: transparent; }
+ .chatScreen .identity h2 { margin-block-start: 6px; font-size: max(22px, calc(36 * var(--raya-wide-unit))); line-height: 1.5; }
+ .chatScreen .messages { grid-column: 2; grid-row: 1 / 3; min-block-size: 0; border-inline-start: 1px solid #ffffff24; }
+ .chatScreen .messagePadding { padding: 24px 20px; }
+ .chatScreen .suggestions { grid-column: 2; grid-row: 3; margin-block: 10px; }
+ .chatScreen .composer { grid-column: 2; grid-row: 4; margin-block: 12px; }
+}
+@media (600px <= width < 1000px) {
+ .trackingCards { grid-template-columns: 1fr; }
+ .detailCards { grid-template-columns: 1fr; }
+ .detailCards .identity, .steps, .reason, .output, .notes { grid-column: 1; grid-row: auto; }
+ .detailCards .identity { grid-template-columns: 1fr; }
+ .detailCards .identity h2 { grid-column: 1; grid-row: auto; border: 0; padding: 8px 0 0; }
+ .actionList li > :is(div, button) > span:nth-child(2) { display: block; }
+ .sheetActions { grid-template-columns: 1fr; }
+ .chatScreen { grid-template-columns: minmax(190px, 1fr) minmax(0, 2fr); gap: 12px; padding: 12px; }
+ .chatScreen .pageHeader { padding-inline: 4px; }
+ .chatScreen .identity { padding-inline: 4px; }
+ .chatScreen .identity strong { font-size: 17px; }
+ .chatScreen .identity h2 { font-size: 22px; }
+ .chatScreen .composer, .chatScreen .suggestions { inline-size: 100%; }
+}
+
+@media (min-width: 1000px) {
+ .screen, .chatScreen { font-size: max(17px, calc(23 * var(--raya-wide-unit))); }
+ .trackingHeader { block-size: calc(350 * var(--raya-wide-unit)); padding: calc(118 * var(--raya-wide-unit)) calc(34 * var(--raya-wide-unit)) 24px; }
+ .trackingHeader p { font-size: max(19px, calc(28 * var(--raya-wide-unit))); line-height: 1.65; }
+ .trackingCards, .detailCards { inline-size: auto; margin-inline: calc(34 * var(--raya-wide-unit)) calc(42 * var(--raya-wide-unit)); }
+ .trackingCards { margin-block-start: calc(-72 * var(--raya-wide-unit)); grid-template-columns: minmax(0, 1.085fr) minmax(0, 1fr); gap: calc(24 * var(--raya-wide-unit)); }
+ .trackingCards :is(.system, .current) { min-block-size: calc(213 * var(--raya-wide-unit)); padding: calc(22 * var(--raya-wide-unit)); }
+ .screen .marker { font-size: max(16px, calc(21 * var(--raya-wide-unit))); }
+ .current h3 { font-size: max(19px, calc(26 * var(--raya-wide-unit))); line-height: 1.6; }
+ .cardActions { gap: calc(9 * var(--raya-wide-unit)); border: 0; margin-block-start: calc(12 * var(--raya-wide-unit)); }
+ .cardActions button { flex: 1; justify-content: center; min-block-size: max(40px, calc(49 * var(--raya-wide-unit))); padding: 4px 8px; border: 1px solid #ffffff36; border-radius: 16px; font-size: max(16px, calc(22 * var(--raya-wide-unit))); }
+ .cardActions button:first-child { color: #fff6ec; border-color: #ff8e4d; background: var(--raya-program-action-fill); font-size: max(17px, calc(23 * var(--raya-wide-unit))); }
+ .actionList { padding: 0 calc(28 * var(--raya-wide-unit)); }
+ .actionList header { min-block-size: calc(64 * var(--raya-wide-unit)); }
+ .actionList header p { font-size: max(15px, calc(21 * var(--raya-wide-unit))); }
+ .actionList li > :is(div, button) { min-block-size: max(36px, calc(49 * var(--raya-wide-unit))); font-size: max(17px, calc(24 * var(--raya-wide-unit))); }
+ .actionList li small { font-size: max(15px, calc(21 * var(--raya-wide-unit))); }
+ .detailCards { gap: calc(18 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); }
+ .detailCards .identity { min-block-size: calc(122 * var(--raya-wide-unit)); }
+ .identity strong { font-size: max(22px, calc(32 * var(--raya-wide-unit))); }
+ .identity p { font-size: max(17px, calc(22 * var(--raya-wide-unit))); line-height: 1.6; }
+ .detailCards .identity h2 { font-size: max(22px, calc(30 * var(--raya-wide-unit))); }
+ .detailCards .identity > strong { grid-column: 1; grid-row: 1; }
+ .detailCards .identity > p:first-of-type { grid-column: 1; grid-row: 2; }
+ .detailCards .identity > h2 { grid-column: 2; grid-row: 1; align-self: end; text-align: center; }
+ .detailCards .identity > p:last-child { grid-column: 2; grid-row: 2; padding-inline-start: 24px; border-inline-start: 1px solid #ffffff28; text-align: center; }
+ .reason { min-block-size: calc(156 * var(--raya-wide-unit)); }
+ .output { min-block-size: calc(149 * var(--raya-wide-unit)); }
+ .steps { min-block-size: calc(323 * var(--raya-wide-unit)); }
+ .reason p, .output p, .steps li, .notes p { font-size: max(17px, calc(25 * var(--raya-wide-unit))); line-height: 1.7; }
+ .steps li { min-block-size: calc(66 * var(--raya-wide-unit)); }
+ .notes { border: 1px solid #ffffff36; border-radius: 21px; background: linear-gradient(#202022,#141517); }
+ .notes summary { min-block-size: calc(67 * var(--raya-wide-unit)); padding-inline: 24px; font-size: max(20px, calc(30 * var(--raya-wide-unit))); }
+ .detailActions { inline-size: auto; margin-inline: calc(34 * var(--raya-wide-unit)) calc(50 * var(--raya-wide-unit)); margin-block: calc(24 * var(--raya-wide-unit)); }
+ .detailActions button { min-block-size: max(48px, calc(76 * var(--raya-wide-unit))); font-size: max(20px, calc(28 * var(--raya-wide-unit))); }
+ .sheetActions { inline-size: 100%; gap: 20px; }
+ .sheetActions > button { font-size: max(18px, calc(28 * var(--raya-wide-unit))); min-block-size: max(44px, calc(76 * var(--raya-wide-unit))); }
+ .chatScreen { grid-template-columns: minmax(0, 536fr) minmax(0, 1136fr); column-gap: 0; padding: calc(20 * var(--raya-wide-unit)) calc(40 * var(--raya-wide-unit)); }
+ .chatScreen .pageHeader { padding-block-start: calc(126 * var(--raya-wide-unit)); }
+ .chatScreen .identity { padding: calc(24 * var(--raya-wide-unit)) 18px; }
+ .chatScreen .identity strong { font-size: max(24px, calc(34 * var(--raya-wide-unit))); }
+ .chatScreen .identity p { font-size: max(19px, calc(27 * var(--raya-wide-unit))); }
+ .chatScreen .identity h2 { font-size: max(27px, calc(42 * var(--raya-wide-unit))); line-height: 1.55; }
+ .messagePadding { padding: calc(40 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); }
+ .message { max-inline-size: 100%; gap: calc(28 * var(--raya-wide-unit)); margin-block-end: calc(24 * var(--raya-wide-unit)); }
+ .avatar { inline-size: calc(90 * var(--raya-wide-unit)); block-size: calc(90 * var(--raya-wide-unit)); }
+ .avatar img { inline-size: 65%; block-size: 65%; }
+ .message p { padding: calc(22 * var(--raya-wide-unit)) calc(30 * var(--raya-wide-unit)); border-radius: calc(35 * var(--raya-wide-unit)); font-size: max(19px, calc(28 * var(--raya-wide-unit))); line-height: 1.8; }
+ .messageTime { margin-block-start: 8px; font-size: max(13px, calc(19 * var(--raya-wide-unit))); }
+ .attachment { min-block-size: calc(124 * var(--raya-wide-unit)); padding: calc(18 * var(--raya-wide-unit)) calc(25 * var(--raya-wide-unit)); border-radius: 26px; font-size: max(20px, calc(30 * var(--raya-wide-unit))); }
+ .attachment img { inline-size: 44px; block-size: 44px; }
+ .attachment small { font-size: max(15px, calc(22 * var(--raya-wide-unit))); }
+ .chatScreen .composer { inline-size: calc(100% - 40 * var(--raya-wide-unit)); min-block-size: max(60px, calc(98 * var(--raya-wide-unit))); margin-block: 16px calc(68 * var(--raya-wide-unit)); padding-inline: 12px 20px; gap: 15px; }
+ .composer input { font-size: max(18px, calc(27 * var(--raya-wide-unit))); }
+ .composer .tool { inline-size: 36px; block-size: 52px; }
+ .composer .tool img { inline-size: 28px; block-size: 28px; }
+ .composer button[type='submit'] { inline-size: calc(78 * var(--raya-wide-unit)); block-size: calc(78 * var(--raya-wide-unit)); }
+ .composer button[type='submit'] img { inline-size: 38px; block-size: 38px; }
+ .composer button[type='submit'] img { transform: rotate(-90deg); }
+ .suggestions button { font-size: max(16px, calc(26 * var(--raya-wide-unit))); min-block-size: max(40px, calc(61 * var(--raya-wide-unit))); padding: 6px 24px; border-radius: 24px; }
+ .typing { font-size: 24px; padding: 12px 20px; }
+}
+
+@media (min-width: 1000px) and (min-height: 700px) {
+ .screen[data-detail]:has(.detailCards) { display: grid; grid-template-rows: minmax(0, max-content) auto; align-content: start; }
 }

@@ -7,6 +7,8 @@
   min-block-size: 22px;
   font: 400 12px / 22px var(--raya-font-family);
 }
+.board { display: contents; }
+.boardHeading { display: none; }
 
 .subtitle + h2 { margin: 4px 0 0; font: 700 21px / 32px var(--raya-font-family); }
 
@@ -60,17 +62,60 @@
 }
 
 @media (min-width: 600px) {
+  .page { max-inline-size: 1448px; margin-inline: auto; }
+  .page > header { flex: none; }
+  .page > header h2 { font-size: max(21px, calc(30 * var(--raya-wide-unit))); }
   .list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--system-rows), minmax(0, auto));
+    grid-auto-flow: column;
     margin-block-start: calc(24 * var(--raya-wide-unit));
-    padding: 0 10px;
+    gap: 0 28px;
+    padding: max(16px, calc(28 * var(--raya-wide-unit)));
+    border-color: #805330;
+    box-shadow: 0 0 0 5px #ff81250a, inset 0 0 15px #ff812512;
   }
   .list li {
-    min-block-size: max(42px, calc(60 * var(--raya-wide-unit)));
+    min-block-size: max(52px, calc(88 * var(--raya-wide-unit)));
     border-block-end: 1px solid #28292c;
     font-size: max(13px, calc(17 * var(--raya-wide-unit)));
   }
   .list li:nth-last-child(-n+2) { border: 0; }
   .list small svg { max-block-size: calc(21 * var(--raya-wide-unit)); }
+  .index { font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
+  .footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px; margin-block-start: 20px; }
+  .price { min-block-size: 50px; margin: 0; font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
+  .footer > button { grid-column: 2; grid-row: 1; }
+}
+@media (600px <= width < 1000px) {
+  .list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .list li:nth-last-child(2) { border-block-end: 1px solid #28292c; }
+  .footer { grid-template-columns: 1fr; gap: 10px; }
+  .footer > button { grid-column: 1; grid-row: auto; }
+}
+
+@media (min-width: 1000px) {
+ .page { padding-block-start: 0; }
+ .page > header { margin-block-start: -8px; }
+ .page > header h1 { font-size: max(28px, calc(44 * var(--raya-wide-unit))); }
+ .page .mobileTitle { display: none; }
+ .subtitle { min-block-size: calc(46 * var(--raya-wide-unit)); margin-block-start: 0; }
+ .subtitle svg { max-block-size: calc(46 * var(--raya-wide-unit)); inline-size: auto; }
+ .board { display: block; margin-block-start: calc(24 * var(--raya-wide-unit)); padding: calc(24 * var(--raya-wide-unit)) calc(30 * var(--raya-wide-unit)); border: 1px solid #8e603c; border-radius: 25px; background: linear-gradient(#1b1b1c,#141617); box-shadow: 0 0 0 5px #ff81250a,inset 0 0 18px #ff81251c; }
+ .boardHeading { display: grid; gap: 5px; padding-block-end: 20px; border-block-end: 1px solid #4239359e; }
+ .boardHeading h2 { margin: 0; font-size: max(22px,calc(34 * var(--raya-wide-unit))); line-height: 1.5; }
+ .boardHeading p { margin: 0; color: #b4aaa3; font-size: max(15px,calc(21 * var(--raya-wide-unit))); }
+ .board .list { margin: 12px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; column-gap: calc(42 * var(--raya-wide-unit)); }
+ .board[data-columns='1'] .list { grid-template-columns: minmax(0,1fr); }
+ .list li { grid-column: var(--system-column); grid-row: var(--system-row); min-block-size: calc(78 * var(--raya-wide-unit)); grid-template-columns: 35px minmax(0,1fr); font-size: max(17px,calc(25 * var(--raya-wide-unit))); line-height: 1.5; }
+ .list li:nth-last-child(-n+2) { border-block-end: 1px solid #28292c; }
+ .list li[data-column-end] { border-block-end: 0; }
+ .list small { min-block-size: calc(32 * var(--raya-wide-unit)); }
+ .list small svg { max-block-size: calc(28 * var(--raya-wide-unit)); block-size: calc(28 * var(--raya-wide-unit)); inline-size: min(100%, 360px); }
+ .subtitle svg { inline-size: min(100%, 520px); block-size: calc(46 * var(--raya-wide-unit)); }
+ .index { font-size: max(18px,calc(28 * var(--raya-wide-unit))); }
+ .footer { margin-block-start: calc(24 * var(--raya-wide-unit)); }
+ .footer > button { max-inline-size: none; min-block-size: max(48px,calc(76 * var(--raya-wide-unit))); font-size: max(20px,calc(28 * var(--raya-wide-unit))); }
+ .price { min-block-size: max(48px,calc(76 * var(--raya-wide-unit))); font-size: max(18px,calc(26 * var(--raya-wide-unit))); }
 }

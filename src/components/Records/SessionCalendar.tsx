@@ -110,6 +110,7 @@ export function SessionCalendar({
         </div>
         <p className={styles.legend}>● جلسه ثبت‌شده</p>
       </section>
+      <div className={styles.results}>
       <h2 className={styles.result} aria-live="polite">
         <span>{weekdays[(month.leadingDays + selectedDay - 1) % 7]}، {number.format(selectedDay)} {month.label}</span>
         <small>{number.format(selected.length)} جلسه</small>
@@ -127,6 +128,7 @@ export function SessionCalendar({
       ) : (
         <p>جلسه‌ای برای این روز ثبت نشده است.</p>
       )}
+      </div>
     </div>
   )
 }

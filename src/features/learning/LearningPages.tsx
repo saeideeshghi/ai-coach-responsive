@@ -5,6 +5,7 @@ import { ProgramChevron } from '../../components/ProgramChevron'
 import type { Course, CourseStatus, LearningProgress } from './learning'
 import { courseProgress, number } from './learning'
 import { LessonPlayer, PlaybackIcon } from './LessonPlayer'
+import { CourseArtwork } from './CourseArtwork'
 import styles from './Learning.module.css'
 
 const filters = [
@@ -56,7 +57,7 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
     <ScrollArea className={styles.scroll}>
       <div className={styles.catalog}>
         <header className={styles.courseHero}>
-          <img src={course.hero ?? course.image} alt="" fetchPriority="high" />
+          <CourseArtwork course={course} banner />
           <Back onClick={onBack} />
           <div>
             <h1 ref={title} tabIndex={-1}>{course.title}</h1>
@@ -65,7 +66,7 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
         </header>
         <section className={styles.featured} aria-label="دورهٔ منتخب">
           <div className={styles.featureSummary}>
-            <img className={styles.featureImage} src={course.image} alt="" />
+            <CourseArtwork course={course} className={styles.featureImage} />
             <div className={styles.featureCopy}>
               <span className={styles.badge}>{stateLabel}</span>
               <h2>{course.title}</h2>
@@ -93,7 +94,7 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
         <ul className={styles.courses}>
           {items.map(item => <li key={item.id}>
             <button type="button" className={styles.courseCard} onClick={() => onCourse(item.id)}>
-              <img src={item.image} alt="" loading="lazy" />
+              <CourseArtwork course={item} />
               <span className={styles.cardCopy}><strong>{item.title}</strong><small>{item.subtitle}</small>
                 <span>▷　 جلسه {number(1)} از {number(item.lessons.length)}</span>
               </span><ProgramChevron />
@@ -150,12 +151,12 @@ export function LessonPage({ course, lessonId, progress, canWatch, nav, onBack, 
   const player = useRef<{ toggle: () => void }>(null)
   const [playing, setPlaying] = useState(false)
 
-  return <section className={styles.screen} aria-label="درس">
-    <ScrollArea className={styles.scroll}>
+  return <section className={styles.screen} aria-label="درس" data-learning="lesson">
+    <ScrollArea className={styles.scroll} contentClassName={styles.lessonBody}>
       <header className={styles.lessonHero} data-locked={!sample || undefined}>
         <Back onClick={onBack} />
+        <h1 className={styles.videoTitle} ref={title} tabIndex={-1}>{lesson.title}</h1>
         {sample ? <>
-          <h1 className={styles.videoTitle} ref={title} tabIndex={-1}>{lesson.title}</h1>
           <LessonPlayer ref={player} sample={sample} initial={initial} playing={playing} onPlayingChange={setPlaying} onProgress={(seconds, ended) => {
             const done = completed || ended
             progress.save(course.id, lessonId, { seconds, completed: done })
@@ -165,7 +166,7 @@ export function LessonPage({ course, lessonId, progress, canWatch, nav, onBack, 
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <rect x="6" y="10" width="12" height="11" rx="2" /><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v3" />
           </svg>
-          <h1 ref={title} tabIndex={-1}>پیش‌نمایش سرفصل‌ها</h1>
+          <h2>پیش‌نمایش سرفصل‌ها</h2>
           <p>{canWatch ? 'ویدیوی نمونهٔ این دوره در دسترس نیست.' : 'پخش درس پس از تأیید پرداخت در دسترس است.'}</p>
           {!canWatch && <button type="button" onClick={onOffer}>مشاهدهٔ بسته</button>}
         </div>}

@@ -20,7 +20,7 @@ export const demoCourses: readonly Course[] = [
     minutes: 45,
     sample: { source: sample, poster, captions },
     lessons: [
-      { id: 'performance-standards', title: 'شناسایی و تعیین استانداردهای عملکرد' },
+      { id: 'performance-standards', title: 'شناسایی و تعیین استانداردهای عملکرد', summary: 'تفاوت نقش‌های فعلی و مطلوب را روشن‌تر کنید. برای مسئولیت‌های مشترک یک مسئول اصلی تعیین کنید.' },
       { id: 'organizational-structure', title: 'راهبرد ساختار سازمانی' },
       { id: 'role-agreements', title: 'توافق‌نامه‌های نقش، مسئولیت و نتایج مورد انتظار' },
       { id: 'growth-meetings', title: 'جلسات رشد و توسعهٔ کارکنان' },
@@ -56,9 +56,9 @@ export const demoLearning: LearningProgress = {
     const saved = sessionStorage.getItem(storageKey(courseId, lessonId))
     if (saved) {
       try {
-        const { seconds, completed } = JSON.parse(saved)
+        const { seconds, completed, completedAt } = JSON.parse(saved)
         if (typeof seconds === 'number' && Number.isFinite(seconds) && seconds >= 0 && typeof completed === 'boolean') {
-          return { seconds, completed }
+          return { seconds, completed, completedAt: Number.isSafeInteger(completedAt) && completedAt >= 0 ? completedAt : undefined }
         }
       } catch {
         // A stale local record falls back to the start of the lesson.
@@ -67,6 +67,7 @@ export const demoLearning: LearningProgress = {
     return { seconds: 0, completed: false }
   },
   save(courseId, lessonId, progress) {
-    sessionStorage.setItem(storageKey(courseId, lessonId), JSON.stringify(progress))
+    const completedAt = progress.completed ? this.read(courseId, lessonId).completedAt ?? Date.now() : undefined
+    sessionStorage.setItem(storageKey(courseId, lessonId), JSON.stringify({ ...progress, completedAt }))
   },
 }

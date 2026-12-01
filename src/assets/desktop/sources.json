@@ -61,5 +61,119 @@
       249,
       255
     ]
+  },
+  {
+    "asset": "coach-room-ready.webp",
+    "reference": "Doc/Desktop/Coach_Ai/03/20 · Voice session · Ready.svg",
+    "embeddedImageId": "image0_1815_11571",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "coach-room-active.webp",
+    "reference": "Doc/Desktop/Coach_Ai/03/21 · Voice session · Active.svg",
+    "embeddedImageId": "image0_1815_11602",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "learning-hero.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "embeddedImageId": "image0_1815_14404",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "learning-management.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "embeddedImageId": "image1_1815_14404",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "learning-leadership.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "embeddedImageId": "image2_1815_14404",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "asset": "learning-marketing.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "embeddedImageId": "image3_1815_14404",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  {
+    "asset": "learning-finance.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "embeddedImageId": "image4_1815_14404",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "asset": "learning-lesson.webp",
+    "reference": "Doc/Desktop/Coach_Ai/06/45 · Lesson · Start.svg",
+    "embeddedImageId": "image0_1815_14546",
+    "dimensions": [
+      1376,
+      768
+    ]
+  },
+  {
+    "asset": "tracking-hero.webp",
+    "reference": "Doc/Desktop/Coach_Ai/07/49 · Action tracking.svg",
+    "embeddedImageId": "image0_1815_14940",
+    "dimensions": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "asset": "history-course-hero.webp",
+    "reference": "Doc/Desktop/Coach_Ai/08/58 · History · Completed course.svg",
+    "embeddedImageId": "image0_1815_15819",
+    "dimensions": [
+      603,
+      199
+    ]
+  },
+  {
+    "asset": "history-course-lamp.webp",
+    "reference": "Doc/Desktop/Coach_Ai/08/58 · History · Completed course.svg",
+    "embeddedImageId": "image1_1815_15819",
+    "dimensions": [
+      363,
+      123
+    ]
+  },
+  {
+    "asset": "home-scene.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Decorative image and gradient layers only; excludes interface controls"
+  },
+  {
+    "asset": "workspace-glow.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Decorative sidebar glow only"
+  },
+  {
+    "asset": "../profile/background-desktop.svg",
+    "reference": "Doc/Desktop/Coach_Ai/02/14.1 · Profiling · Industry.svg",
+    "content": "Decorative background layers only"
   }
 ]

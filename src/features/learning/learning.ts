@@ -1,4 +1,4 @@
-export type Lesson = { id: string; title: string }
+export type Lesson = { id: string; title: string; summary?: string }
 
 export type Course = {
   id: string
@@ -12,7 +12,7 @@ export type Course = {
   sample?: { source: string; poster: string; captions?: string }
 }
 
-export type LessonProgress = { seconds: number; completed: boolean }
+export type LessonProgress = { seconds: number; completed: boolean; completedAt?: number }
 
 export interface LearningProgress {
   read(courseId: string, lessonId: string): LessonProgress

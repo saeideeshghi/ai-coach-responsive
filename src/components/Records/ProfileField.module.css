@@ -20,3 +20,8 @@
 .field input[dir='ltr'] {
   text-align: end;
 }
+
+@media (min-width: 600px) {
+ .field { font-size: max(14px, calc(22 * var(--raya-wide-unit))); gap: 10px; }
+ .field input { min-block-size: max(44px, calc(64 * var(--raya-wide-unit))); padding-inline: 18px; border-radius: 14px; }
+}

@@ -10,7 +10,8 @@ try {for(const engine of [chromium,firefox]) {
   await page.goto(origin+route)
   const dialog=page.getByRole('dialog');await dialog.waitFor()
   const bounds=await dialog.boundingBox()
-  assert.ok(Math.abs(bounds.width-816.5)<2,route+' reference confirmation width')
+  const referenceWidth=route==='/password/sent'?618.488:698.095
+  assert.ok(Math.abs(bounds.width-referenceWidth)<2,route+' latest reference confirmation width')
   assert.ok(bounds.y>=0 && bounds.y+bounds.height<=941,route+' visible confirmation')
  }
  await page.close();console.log(engine.name(),'desktop access confirmations match reference width and stay visible')

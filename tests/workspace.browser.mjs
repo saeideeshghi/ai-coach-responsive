@@ -21,7 +21,7 @@ try { for(const engine of [chromium,firefox]) {
 
   }
   await page.goto(origin+'/home');await page.getByRole('navigation',{name:'منوی فضای کاری'}).getByRole('button',{name:'آموزش',exact:true}).click();await page.waitForURL('**/courses')
-  await page.goto(origin+'/coach/session/demo');await page.getByRole('heading',{name:'اتاق کوچ در نسخهٔ دسکتاپ در حال آماده‌سازی است'}).waitFor();assert.equal(await page.locator('video').count(),0)
+  await page.goto(origin+'/coach/session/demo');await page.getByRole('button',{name:'شروع مکالمه',exact:true}).waitFor();assert.equal(await page.locator('video').count(),1)
   await page.setViewportSize({width,height:350});await page.goto(origin+'/home')
   await page.evaluate(()=>sessionStorage.setItem('raya-demo-package-order',JSON.stringify({id:'wide-short',status:'incomplete',outcome:'incomplete'})))
   await page.goto(origin+'/orders/wide-short');const dialog=page.getByRole('dialog',{name:'پرداخت کامل نشد'});await dialog.waitFor();const r=await dialog.boundingBox()
@@ -34,7 +34,7 @@ try { for(const engine of [chromium,firefox]) {
  const draft=rotation.getByRole('textbox',{name:'متن پیام'})
  await draft.fill('پیش‌نویس جلسه حفظ شود')
  await rotation.setViewportSize({width:844,height:390})
- await rotation.getByRole('heading',{name:'اتاق کوچ در نسخهٔ دسکتاپ در حال آماده‌سازی است'}).waitFor()
+ await draft.waitFor();assert.equal(await draft.inputValue(),'پیش‌نویس جلسه حفظ شود')
  await rotation.setViewportSize({width:390,height:844})
  assert.equal(await draft.inputValue(),'پیش‌نویس جلسه حفظ شود')
  await rotation.setViewportSize({width:1440,height:900})

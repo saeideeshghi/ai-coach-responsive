@@ -1,0 +1,549 @@
+{
+  "source": "Doc/Desktop/Coach_Ai",
+  "referenceViewport": [
+    1672,
+    941
+  ],
+  "frames": [
+    {
+      "id": "01",
+      "reference": "01/01 · Splash.png",
+      "route": "/",
+      "setup": "opening"
+    },
+    {
+      "id": "02",
+      "reference": "01/02 · Loading.png",
+      "route": "/",
+      "setup": "loading phase"
+    },
+    {
+      "id": "03",
+      "reference": "01/03 · Onboarding · 4.png",
+      "route": "/onboarding",
+      "setup": "slide 1"
+    },
+    {
+      "id": "04",
+      "reference": "01/04 · Onboarding · 5.png",
+      "route": "/onboarding?slide=2",
+      "setup": "slide 2"
+    },
+    {
+      "id": "05",
+      "reference": "01/05 · Onboarding · 6.png",
+      "route": "/onboarding?slide=3",
+      "setup": "slide 3"
+    },
+    {
+      "id": "06",
+      "reference": "01/06 · Welcome.png",
+      "route": "/welcome",
+      "setup": "welcome"
+    },
+    {
+      "id": "07",
+      "reference": "01/07 · Sign up.png",
+      "route": "/signup",
+      "setup": "signup"
+    },
+    {
+      "id": "08",
+      "reference": "01/08 · Account created.png",
+      "route": "/account-created",
+      "setup": "signup confirmation"
+    },
+    {
+      "id": "09",
+      "reference": "01/09 · Sign in.png",
+      "route": "/signin",
+      "setup": "sign in"
+    },
+    {
+      "id": "10",
+      "reference": "01/10 · Password recovery.png",
+      "route": "/password/recovery",
+      "setup": "recovery request"
+    },
+    {
+      "id": "11",
+      "reference": "01/11 · Recovery link sent.png",
+      "route": "/password/sent",
+      "setup": "recovery confirmation"
+    },
+    {
+      "id": "12",
+      "reference": "01/12 · New password.png",
+      "route": "/password/reset?token=:token",
+      "setup": "valid one-time token produced through recovery flow"
+    },
+    {
+      "id": "13",
+      "reference": "01/13 · Password changed.png",
+      "route": "/password/changed",
+      "setup": "reset confirmation"
+    },
+    {
+      "id": "14.1",
+      "reference": "02/14.1 · Profiling · Industry.png",
+      "route": "/profile/1",
+      "setup": "industry"
+    },
+    {
+      "id": "14.1a",
+      "reference": "02/14.1a · Profiling · Industry picker.png",
+      "route": "/profile/1?industry=picker",
+      "setup": "industry picker"
+    },
+    {
+      "id": "14.1b",
+      "reference": "02/14.1b · Profiling · Industry search.png",
+      "route": "/profile/1?industry=picker&q=صنعت",
+      "setup": "industry search"
+    },
+    {
+      "id": "14.2",
+      "reference": "02/14.2 · Profiling · Offering.png",
+      "route": "/profile/2",
+      "setup": "profiling question 2"
+    },
+    {
+      "id": "14.3",
+      "reference": "02/14.3 · Profiling · Business stage.png",
+      "route": "/profile/3",
+      "setup": "profiling question 3"
+    },
+    {
+      "id": "14.4",
+      "reference": "02/14.4 · Profiling · Priority.png",
+      "route": "/profile/4",
+      "setup": "profiling question 4"
+    },
+    {
+      "id": "14.5",
+      "reference": "02/14.5 · Profiling · Reason.png",
+      "route": "/profile/5",
+      "setup": "profiling question 5"
+    },
+    {
+      "id": "14.6",
+      "reference": "02/14.6 · Profiling · Goal.png",
+      "route": "/profile/6",
+      "setup": "profiling question 6"
+    },
+    {
+      "id": "14.7",
+      "reference": "02/14.7 · Profiling · Availability.png",
+      "route": "/profile/7",
+      "setup": "profiling question 7"
+    },
+    {
+      "id": "20",
+      "reference": "03/20 · Voice session · Ready.png",
+      "route": "/coach/session/demo",
+      "setup": "ready"
+    },
+    {
+      "id": "21",
+      "reference": "03/21 · Voice session · Active.png",
+      "route": "/coach/session/demo",
+      "setup": "start shared media playback"
+    },
+    {
+      "id": "22",
+      "reference": "03/22 · Session chat.png",
+      "route": "/coach/session/demo",
+      "setup": "open chat"
+    },
+    {
+      "id": "23",
+      "reference": "03/23 · Voice settings.png",
+      "route": "/coach/session/demo",
+      "setup": "open voice settings"
+    },
+    {
+      "id": "24",
+      "reference": "03/24 · Free session complete.png",
+      "route": "/coach/session/demo",
+      "setup": "finish shared media/session"
+    },
+    {
+      "id": "25",
+      "reference": "03/25 · Free session summary.png",
+      "route": "/coach/session/demo/summary",
+      "setup": "summary"
+    },
+    {
+      "id": "26",
+      "reference": "03/26 · Home · Before first session.png",
+      "route": "/home",
+      "setup": "no completed session and no paid package"
+    },
+    {
+      "id": "27",
+      "reference": "03/27 · Start first session.png",
+      "route": "/home/start-session",
+      "setup": "start confirmation"
+    },
+    {
+      "id": "28",
+      "reference": "03/28 · Summary correction.png",
+      "route": "/coach/session/demo/summary/correction",
+      "setup": "correction form"
+    },
+    {
+      "id": "29",
+      "reference": "03/29 · Summary correction saved.png",
+      "route": "/coach/session/demo/summary/saved",
+      "setup": "save a correction before opening"
+    },
+    {
+      "id": "30",
+      "reference": "03/30 · Home · After free session.png",
+      "route": "/home",
+      "setup": "completed free session, unpaid package"
+    },
+    {
+      "id": "31",
+      "reference": "04/31 · Package & payment.png",
+      "route": "/program/package",
+      "setup": "package offer"
+    },
+    {
+      "id": "32.1",
+      "reference": "04/32.1 · Subsystems · Leadership.png",
+      "route": "/program/systems/leadership",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.2",
+      "reference": "04/32.2 · Subsystems · Marketing.png",
+      "route": "/program/systems/marketing",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.3",
+      "reference": "04/32.3 · Subsystems · Business management.png",
+      "route": "/program/systems/management",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.4",
+      "reference": "04/32.4 · Subsystems · Finance.png",
+      "route": "/program/systems/finance",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.5",
+      "reference": "04/32.5 · Subsystems · Customer fulfillment.png",
+      "route": "/program/systems/fulfillment",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.6",
+      "reference": "04/32.6 · Subsystems · Lead conversion.png",
+      "route": "/program/systems/conversion",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "32.7",
+      "reference": "04/32.7 · Subsystems · Lead generation.png",
+      "route": "/program/systems/generation",
+      "setup": "package subsystem detail"
+    },
+    {
+      "id": "34",
+      "reference": "04/34 · Redirecting to payment gateway.png",
+      "route": "/orders/:id",
+      "setup": "redirecting payment state"
+    },
+    {
+      "id": "35",
+      "reference": "04/35 · Verifying payment.png",
+      "route": "/orders/:id",
+      "setup": "verifying payment state"
+    },
+    {
+      "id": "36",
+      "reference": "04/36 · Payment success.png",
+      "route": "/orders/:id",
+      "setup": "paid payment state"
+    },
+    {
+      "id": "36a",
+      "reference": "04/36a · Paid order receipt.png",
+      "route": "/orders/:id/receipt",
+      "setup": "paid receipt"
+    },
+    {
+      "id": "37",
+      "reference": "04/37 · Payment incomplete.png",
+      "route": "/orders/:id",
+      "setup": "incomplete payment state"
+    },
+    {
+      "id": "38",
+      "reference": "04/38 · Payment status unknown.png",
+      "route": "/orders/:id",
+      "setup": "unknown payment state"
+    },
+    {
+      "id": "39",
+      "reference": "04/39 · Preparing program · Notice.png",
+      "route": "/orders/:id/preparing",
+      "setup": "paid, program not active yet"
+    },
+    {
+      "id": "40",
+      "reference": "05/40 · Home · Preparing program.png",
+      "route": "/home?preparing=1",
+      "setup": "paid and future preparation deadline"
+    },
+    {
+      "id": "41",
+      "reference": "05/41 · Home · Active program.png",
+      "route": "/home",
+      "setup": "active paid package, current action"
+    },
+    {
+      "id": "41a",
+      "reference": "05/41a · Home · Action under review.png",
+      "route": "/home",
+      "setup": "active package, review state"
+    },
+    {
+      "id": "41b",
+      "reference": "05/41b · Home · Next action available.png",
+      "route": "/home",
+      "setup": "active package, first action approved"
+    },
+    {
+      "id": "41c",
+      "reference": "05/41c · Home · Action requires revision.png",
+      "route": "/home",
+      "setup": "active package, revision state"
+    },
+    {
+      "id": "42",
+      "reference": "05/42 · Home · Returning after pause.png",
+      "route": "/home?demo=resume",
+      "setup": "returning scenario"
+    },
+    {
+      "id": "43",
+      "reference": "05/43 · Home · Program completed.png",
+      "route": "/home?demo=complete",
+      "setup": "completed scenario"
+    },
+    {
+      "id": "44",
+      "reference": "06/44 · Courses · Not started.png",
+      "route": "/courses",
+      "setup": "not started"
+    },
+    {
+      "id": "44a",
+      "reference": "06/44a · Courses · In progress.png",
+      "route": "/courses",
+      "setup": "saved lesson position"
+    },
+    {
+      "id": "44b",
+      "reference": "06/44b · Courses · Preview before payment.png",
+      "route": "/courses",
+      "setup": "unpaid preview"
+    },
+    {
+      "id": "45",
+      "reference": "06/45 · Lesson · Start.png",
+      "route": "/courses/business-management/lessons/performance-standards",
+      "setup": "paid lesson start"
+    },
+    {
+      "id": "45a",
+      "reference": "06/45a · Lesson · Syllabus preview.png",
+      "route": "/courses/business-management/lessons/performance-standards",
+      "setup": "unpaid syllabus preview"
+    },
+    {
+      "id": "46",
+      "reference": "06/46 · Lesson · Resume.png",
+      "route": "/courses/business-management/lessons/performance-standards",
+      "setup": "paid saved playback position"
+    },
+    {
+      "id": "47",
+      "reference": "06/47 · Courses · Completed.png",
+      "route": "/courses",
+      "setup": "all nine management lessons completed"
+    },
+    {
+      "id": "48",
+      "reference": "06/48 · Lesson · Completed.png",
+      "route": "/courses/business-management/lessons/performance-standards",
+      "setup": "completed lesson, next lesson available where relevant"
+    },
+    {
+      "id": "49",
+      "reference": "07/49 · Action tracking.png",
+      "route": "/followup",
+      "setup": "active current action"
+    },
+    {
+      "id": "49a",
+      "reference": "07/49a · Action tracking · Under review.png",
+      "route": "/followup",
+      "setup": "under review"
+    },
+    {
+      "id": "49b",
+      "reference": "07/49b · Action tracking · Next action available.png",
+      "route": "/followup",
+      "setup": "first action approved, next action current"
+    },
+    {
+      "id": "49c",
+      "reference": "07/49c · Action tracking · Requires revision.png",
+      "route": "/followup",
+      "setup": "revision state"
+    },
+    {
+      "id": "49d",
+      "reference": "07/49d · Action tracking · Program completed.png",
+      "route": "/followup",
+      "setup": "complete program scenario"
+    },
+    {
+      "id": "49e",
+      "reference": "07/49e · Action tracking · Before program activation.png",
+      "route": "/followup",
+      "setup": "inactive package"
+    },
+    {
+      "id": "49f",
+      "reference": "07/49f · Program systems · Overview.png",
+      "route": "/followup/systems",
+      "setup": "systems overview"
+    },
+    {
+      "id": "49g",
+      "reference": "07/49g · Program systems · One system complete.png",
+      "route": "/followup/systems",
+      "setup": "one-system scenario"
+    },
+    {
+      "id": "50",
+      "reference": "07/50 · Action detail.png",
+      "route": "/actions/compare-roles",
+      "setup": "current action"
+    },
+    {
+      "id": "50a",
+      "reference": "07/50a · Action detail · Next action.png",
+      "route": "/actions/performance-indicators",
+      "setup": "first action approved"
+    },
+    {
+      "id": "50b",
+      "reference": "07/50b · Action detail · Alternate tracking highlight.png",
+      "route": "/actions/compare-roles",
+      "setup": "same detail, followup selected"
+    },
+    {
+      "id": "51a",
+      "reference": "07/51a · Action chat · Next action.png",
+      "route": "/actions/performance-indicators/chat",
+      "setup": "first action approved; standalone action chat"
+    },
+    {
+      "id": "52",
+      "reference": "07/52 · Action chat · Attachment.png",
+      "route": "/actions/compare-roles/chat",
+      "setup": "request PDF example from coach"
+    },
+    {
+      "id": "53",
+      "reference": "07/53 · Action submitted.png",
+      "route": "/actions/compare-roles/submitted",
+      "setup": "submit current action"
+    },
+    {
+      "id": "54",
+      "reference": "07/54 · Action under review.png",
+      "route": "/actions/compare-roles/review",
+      "setup": "review state"
+    },
+    {
+      "id": "55",
+      "reference": "07/55 · Action approved.png",
+      "route": "/actions/compare-roles/review",
+      "setup": "approved state"
+    },
+    {
+      "id": "56",
+      "reference": "07/56 · Action requires revision.png",
+      "route": "/actions/compare-roles/review",
+      "setup": "revision state"
+    },
+    {
+      "id": "57",
+      "reference": "07/57 · Coach feedback and resubmission.png",
+      "route": "/actions/compare-roles/feedback",
+      "setup": "revision state"
+    },
+    {
+      "id": "58",
+      "reference": "08/58 · History · Completed course.png",
+      "route": "/history",
+      "setup": "completed management course from persisted lesson data"
+    },
+    {
+      "id": "59",
+      "reference": "08/59 · Session calendar.png",
+      "route": "/sessions/calendar",
+      "setup": "calendar date selection"
+    },
+    {
+      "id": "60",
+      "reference": "08/60 · Session detail · 10_30.png",
+      "route": "/sessions/sh-18-am",
+      "setup": "morning session"
+    },
+    {
+      "id": "61",
+      "reference": "08/61 · Session detail · 16_00.png",
+      "route": "/sessions/sh-18-pm",
+      "setup": "afternoon session"
+    },
+    {
+      "id": "64",
+      "reference": "09/64 · Notifications.png",
+      "route": "/notifications",
+      "setup": "notification list and read state"
+    },
+    {
+      "id": "65",
+      "reference": "09/65 · Account.png",
+      "route": "/account",
+      "setup": "account preferences"
+    },
+    {
+      "id": "66",
+      "reference": "09/66 · Edit account.png",
+      "route": "/account/edit",
+      "setup": "profile editor"
+    },
+    {
+      "id": "67",
+      "reference": "09/67 · Coaching final report.png",
+      "route": "/reports/final",
+      "setup": "complete program scenario"
+    },
+    {
+      "id": "67a",
+      "reference": "09/67a · Coaching final report · Details.png",
+      "route": "/reports/final/details",
+      "setup": "complete program scenario"
+    }
+  ]
+}

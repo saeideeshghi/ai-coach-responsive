@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import back from '../../assets/account/back.svg'
 import icons from '../../assets/profile/options.svg?no-inline'
+import desktopIcons from '../../assets/profile/options-desktop.svg?no-inline'
 import searchIcon from '../../assets/profile/search.svg'
 import { featured, goalLimit, hasAnswer, industryCatalogue, loadDraft, questions, reasons, searchIndustries, storeDraft } from './profileDraft'
 import type { Option } from './profileDraft'
@@ -37,7 +38,10 @@ function Options({ label, items, selected, multiple = false, onChange }: {
         const checked = selected.includes(id)
         return (
           <label className={styles.option} data-described={Boolean(description)} key={id}>
-            {icon && <svg aria-hidden="true" width="24" height="24"><use href={icons + '#' + icon} width="100%" height="100%" /></svg>}
+            {icon && <svg aria-hidden="true" width="24" height="24">
+              <use className={styles.mobileOptionIcon} href={icons + '#' + icon} width="100%" height="100%" />
+              <use className={styles.desktopOptionIcon} href={(icon.startsWith('reason-') || icon === 'clock' || icon.startsWith('picker-') ? icons : desktopIcons) + '#' + icon} width="100%" height="100%" />
+            </svg>}
             <span><span>{item}</span>{description && <small id={group + id}>{description}</small>}{wideDescription && <small className={styles.wideDescription}>{wideDescription}</small>}</span>
             <input
               type={multiple ? 'checkbox' : 'radio'}
@@ -132,7 +136,10 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
 
   useEffect(() => storeDraft(draft), [draft])
   useEffect(() => {
-    if (picker) return
+    if (picker) {
+      restoreMore.current = true
+      return
+    }
     if (restoreMore.current && more.current) {
       restoreMore.current = false
       more.current.focus({ preventScroll: true })
@@ -182,7 +189,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
               onOpenPicker()
             }}>
               <svg className={styles.moreMark} aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M5 5h.01M15 5h.01M5 15h.01M15 15h.01" stroke="currentColor"
+                <path d="M3 10h.01M10 10h.01M17 10h.01" stroke="currentColor"
                   strokeWidth="1.6" strokeLinecap="round" />
               </svg>
               <span>مشاهده همه حوزه‌ها</span>
@@ -205,7 +212,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
                 const value = event.target.value
                 setDraft(previous => ({ ...previous, goal: value }))
               }} />
-            <small id="goal-count">{digits.format(draft.goal.length)} / {digits.format(goalLimit)}</small>
+            <small id="goal-count" dir="ltr">{digits.format(draft.goal.length)} / {digits.format(goalLimit)}</small>
           </div>
         )}
         <div className={styles.actions}>

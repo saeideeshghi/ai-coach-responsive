@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { CSSProperties } from 'react'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import type { DemoSystem } from '../../fixtures/program'
 import { ProgramLettering } from './ProgramLettering'
@@ -11,9 +12,11 @@ const count = new Intl.NumberFormat('fa')
 export function ProgramSystemPage({ system, onBack }: { system?: DemoSystem; onBack: () => void }) {
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => { title.current?.focus() }, [system])
+  const columns = system && system.subsystems.length > 4 ? 2 : 1
+  const split = system?.id === 'management' ? 4 : Math.ceil((system?.subsystems.length ?? 0) / columns)
 
   return (
-    <section className={shell.screen} data-contents="true" aria-labelledby="program-system-title">
+    <section className={shell.screen + ' ' + styles.page} data-contents="true" aria-labelledby="program-system-title">
       <button type="button" className={shell.back} aria-label="بازگشت" onClick={onBack}>
         <ProgramChevron direction="right" />
       </button>
@@ -21,16 +24,20 @@ export function ProgramSystemPage({ system, onBack }: { system?: DemoSystem; onB
         <h1 id="program-system-title" ref={title} tabIndex={-1}>زیرسیستم‌های بستهٔ جامع</h1>
         {system && <>
           <div className={styles.subtitle}><ProgramLettering system={system.id} variant="detail" label={system.subtitle} /></div>
-          <h2>{system.title}</h2>
-          <p>{count.format(system.subsystems.length)} زیرسیستم</p>
+          <h2 className={styles.mobileTitle}>{system.title}</h2>
+          <p className={styles.mobileTitle}>{count.format(system.subsystems.length)} زیرسیستم</p>
         </>}
       </header>
-      {system ? <ol className={styles.list} aria-label="زیرسیستم‌ها">
-        {system.subsystems.map((item, index) => <li key={item.subtitle}>
+      {system ? <section className={styles.board} data-columns={columns}>
+        <header className={styles.boardHeading}><h2>{system.title}</h2><p>{count.format(system.subsystems.length)} زیرسیستم</p></header>
+        <ol className={styles.list} aria-label="زیرسیستم‌ها" style={{ '--system-rows': columns === 1 ? system.subsystems.length : Math.ceil(system.subsystems.length / 2) } as CSSProperties}>
+        {system.subsystems.map((item, index) => <li key={item.subtitle}
+          data-column-end={index === split - 1 || index === system.subsystems.length - 1 || undefined}
+          style={{ '--system-column': index < split ? 1 : 2, '--system-row': index < split ? index + 1 : index - split + 1 } as CSSProperties}>
           <span className={styles.index} aria-hidden="true">{digits.format(index + 1)}</span>
           <span>{item.title}<small><ProgramLettering system={system.id} variant={index} label={item.subtitle} /></small></span>
         </li>)}
-      </ol> : <p role="status">این سیستم در بسته پیدا نشد.</p>}
+      </ol></section> : <p role="status">این سیستم در بسته پیدا نشد.</p>}
       <footer className={shell.footer + ' ' + styles.footer}>
         {system && <div className={styles.price}><span>تعرفهٔ این سیستم</span><strong>— تومان</strong></div>}
         <button type="button" onClick={onBack}><ProgramChevron />بازگشت به جزئیات بسته</button>

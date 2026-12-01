@@ -125,3 +125,11 @@
 @media (600px <= width < 1000px) {
   .screen { padding-inline: 12vw; background-image: linear-gradient(#08090980,#08090980), url('../../assets/desktop/auth-background.webp'); }
 }
+
+@media (min-width: 1000px) {
+  .title { margin-block-start: calc(40 * var(--frame-unit)); font-size: calc(56 * var(--frame-unit)); }
+  .copy { margin-block-start: calc(36 * var(--frame-unit)); font-size: calc(26 * var(--frame-unit)); }
+  .accent { inline-size: calc(59 * var(--frame-unit)); block-size: 3px; margin-block-start: calc(30 * var(--frame-unit)); }
+  .actions { margin-block-start: calc(54 * var(--frame-unit)); }
+  .actions :is(button, .signup) { min-block-size: calc(80 * var(--frame-unit)); font-size: calc(32 * var(--frame-unit)); border-radius: calc(29 * var(--frame-unit)); }
+}

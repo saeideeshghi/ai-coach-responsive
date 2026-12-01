@@ -7,6 +7,7 @@ import { OrderReview } from './OrderReview'
 import warning from './payment-incomplete.svg'
 import paid from './payment-paid.svg'
 import clock from './payment-verifying.svg'
+import preparingBadge from './payment-preparing.svg'
 import shell from './ProgramPackage.module.css'
 import styles from './OrderPage.module.css'
 
@@ -36,13 +37,6 @@ export function OrderPage({ orderId, view, service, onView, onHome, onReview }: 
     return () => window.clearTimeout(timer)
   }, [orderId, service, status])
 
-  useEffect(() => {
-    if (status === 'paid' && view === 'preparing' && !handoff.current) {
-      handoff.current = true
-      onHome(true)
-    }
-  }, [status, view, onHome])
-
   if (!status) {
     return <section className={shell.screen}>
       <h1>سفارش</h1>
@@ -53,6 +47,18 @@ export function OrderPage({ orderId, view, service, onView, onHome, onReview }: 
 
   if (status === 'paid' && view === 'receipt') {
     return <OrderReceipt onHome={() => onHome(true)} onBack={() => onView('status')} />
+  }
+
+  if (status === 'paid' && view === 'preparing') {
+    const ready = service.program().status === 'active'
+    return <>
+      <OrderReview covered onBack={onReview} onPay={onReview} />
+      <ProgramSheet badge={preparingBadge} variant="preparing" onClose={() => onHome(true)}
+        title={ready ? 'برنامهٔ اختصاصی شما آماده است' : 'برنامه در حال آماده‌سازی است'}
+        description={ready ? 'برنامهٔ اختصاصی خود را از خانه دنبال کنید.' : 'برنامهٔ هفت سیستم بر اساس جمع‌بندی جلسهٔ شما در حال آماده‌سازی است.'}>
+        {exit => <div className={styles.actions}><button type="button" onClick={() => exit(() => onHome(true))}>بازگشت به خانه</button></div>}
+      </ProgramSheet>
+    </>
   }
 
   const sheet = status
@@ -103,7 +109,7 @@ function OrderReceipt({ onBack, onHome }: { onBack: () => void; onHome: () => vo
   useEffect(() => { title.current?.focus() }, [])
 
   return (
-    <section className={shell.screen} aria-labelledby="order-receipt-title">
+    <section className={shell.screen + ' ' + styles.receipt} aria-labelledby="order-receipt-title">
       <button type="button" className={shell.back} aria-label="بازگشت" onClick={onBack}><ProgramChevron direction="right" /></button>
       <header className={styles.receiptHeader}>
         <h1 id="order-receipt-title" ref={title} tabIndex={-1}>خلاصهٔ سفارش</h1>

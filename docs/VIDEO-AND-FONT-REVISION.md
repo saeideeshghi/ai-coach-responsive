@@ -1,5 +1,7 @@
 # Video, typography and wide demo revision
 
+> Historical record: the wide-only completion shortcut and modal measurements below were superseded by the final 2026-11-29 desktop handoff. The room is now available, completion is shared across viewports, and modal geometry follows `Doc/Desktop/Coach_Ai`. See [responsive coverage](RESPONSIVE-COVERAGE.md).
+
 Applies independently to Code/RAYA-App and Code/RAYA-App - Mobile Siza. No publishing authorized.
 
 Completed: locally register the supplied HerrVonMuellerhoff-Regular.ttf in both apps, apply it to the instructor name only, and verify font loading in Chromium/Firefox. Full mobile flow suites passed independently in both apps.

@@ -92,6 +92,9 @@
 .content section:has(.detailIcon) { position: relative; min-block-size: 100px; padding-inline-end: 75px; }
 .detailIcon { position: absolute; inset: 20px auto auto 15px; inline-size: 42px; block-size: 42px; }
 .recording { inline-size: 100%; max-block-size: 260px; background: #080808; border-radius: 12px; }
+.sessionOverview { display: contents; }
+.reportFooter { display: grid; gap: 12px; }
+.reportSummaryAction { display: none; }
 .accountIdentity { grid-template-columns: auto minmax(0,1fr) auto; }
 .accountIdentity button { min-block-size: 30px; padding-inline: 11px; border-radius: 18px; border: 1px solid #414145; background: #252528; color: inherit; cursor: pointer; }
 .accountIdentity span { text-align: center; }
@@ -122,11 +125,84 @@
 
 @media (min-width: 600px) {
  .page { font-size: max(14px, calc(17 * var(--raya-wide-unit))); }
- .content { inline-size: min(100%,1000px); margin-inline: auto; box-sizing: border-box; gap: calc(18 * var(--raya-wide-unit)); padding: 0 clamp(16px, 3%, 32px) calc(22 * var(--raya-wide-unit)); }
-  .page[data-view] .heading:not([data-history]) { padding-block-start: max(16px, calc(32 * var(--raya-wide-unit))); }
+ .content { inline-size: min(100%,1368px); margin-inline: auto; box-sizing: border-box; gap: max(10px, calc(20 * var(--raya-wide-unit))); padding: 0 24px calc(22 * var(--raya-wide-unit)); }
+ .page[data-view] .heading:not([data-history]) { padding-block-start: 14px; }
  .heading[data-history] { min-block-size: max(136px, calc(210 * var(--raya-wide-unit))); }
- .heading h1 { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.45; }
+ .heading h1 { font-size: max(26px, calc(46 * var(--raya-wide-unit))); line-height: 1.45; }
+ .page[data-view='calendar'] .heading h1 { font-size: max(26px, calc(46 * var(--raya-wide-unit))); }
  .recording { max-block-size: min(260px, 36dvh); }
- .heading p { font-size: max(14px, calc(17 * var(--raya-wide-unit))); }
+ .heading p { font-size: max(14px, calc(23 * var(--raya-wide-unit))); line-height: 1.6; }
  .footer { inline-size: min(100%,1000px); margin-inline: auto; box-sizing: border-box; padding-inline: 32px; }
+ .page { background: radial-gradient(ellipse at left top, #392b2428, transparent 55%), var(--raya-program-surface); }
+ .heading { inline-size: min(100%, 1368px); box-sizing: border-box; margin-inline: auto; padding: 14px 50px max(16px, calc(24 * var(--raya-wide-unit))); text-align: start; }
+ .heading .back { inset-block-start: max(18px, calc(32 * var(--raya-wide-unit))); inset-inline-start: 4px; }
+ .heading .calendarButton { inset-block-start: max(18px, calc(32 * var(--raya-wide-unit))); }
+ .page[data-view='notifications'] .content { gap: max(8px, calc(14 * var(--raya-wide-unit))); }
+ .page[data-view='notifications'] .content [role='group'] { justify-self: start; inline-size: min(500px, 100%); }
+ .page[data-view='account'] .content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: max(12px, calc(20 * var(--raya-wide-unit))); }
+ .accountIdentity { grid-column: 1 / -1; display: flex; flex-direction: row-reverse; padding: 12px 18px; min-block-size: max(70px, calc(100 * var(--raya-wide-unit))); box-sizing: border-box; }
+ .accountIdentity span { text-align: start; margin-inline-end: auto; }
+ .accountIdentity button { margin-inline-start: auto; }
+ .page[data-view='account'] .content section:not(.accountIdentity) { padding: max(12px, calc(16 * var(--raya-wide-unit))); gap: 6px; align-content: start; }
+ .page[data-view='account'] .content h2 { line-height: 1.4; }
+ .accountRows { display: grid; gap: 6px; }
+ .page[data-view='account'] .content section:nth-child(2) { grid-column: 1; grid-row: 2; }
+ .page[data-view='account'] .content section:nth-child(3) { grid-column: 2; grid-row: 2; }
+ .page[data-view='account'] .content section:nth-child(4) { grid-column: 1; grid-row: 3; }
+ .page[data-view='account'] .content section:nth-child(5) { grid-column: 2; grid-row: 3; }
+ .page[data-view='account'] .content label[data-compact='true'] { font-size: max(14px, calc(22 * var(--raya-wide-unit))); min-block-size: max(32px, calc(44 * var(--raya-wide-unit))); }
+ .accountRows > div, .accountRowButton, .about summary { min-block-size: max(32px, calc(44 * var(--raya-wide-unit))); font-size: max(14px, calc(22 * var(--raya-wide-unit))); }
+ .page[data-view='account'] .footer { inline-size: min(100%, 1280px); justify-items: end; }
+ .page[data-view='account'] .footer > button { inline-size: min(300px, 100%); }
+ .page[data-view='account-edit'] .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-inline-size: 1280px; }
+ .sessionOverview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-column: 1 / -1; border: 1px solid #ffffff24; border-radius: 18px; padding: 12px 20px; background: #171819; gap: 20px; }
+ .sessionOverview > section { background: none; border: 0; }
+ .sessionOverview .sessionIdentity { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); padding: 0; }
+ .page[data-view='session'] .content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .page[data-view='session'] .content > section:nth-of-type(1) { grid-column: 1; }
+ .page[data-view='session'] .content > section:nth-of-type(2) { grid-column: 1; }
+ .page[data-view='session'] .content > section:nth-of-type(3) { grid-column: 2; grid-row: 2 / 4; }
+ .recording { grid-column: 1 / -1; justify-self: center; max-inline-size: 700px; }
+ .sessionIdentity small, .accountIdentity small, .meta { font-size: max(13px, calc(21 * var(--raya-wide-unit))); }
+ .accountIdentity strong { font-size: max(20px, calc(30 * var(--raya-wide-unit))); line-height: 1.4; }
+ .accountIdentity img { inline-size: max(50px, calc(72 * var(--raya-wide-unit))); block-size: max(50px, calc(72 * var(--raya-wide-unit))); }
+ .accountIdentity button { font-size: max(16px, calc(24 * var(--raya-wide-unit))); padding: 10px 24px; }
+ .sessionOverview, .page[data-view='session'] .content > section { font-size: max(14px, calc(21 * var(--raya-wide-unit))); line-height: 1.8; }
+ .sessionIdentity img { inline-size: 60px; block-size: 60px; }
+ .page[data-view] .footer > button { min-block-size: max(42px, calc(76 * var(--raya-wide-unit))); font-size: max(17px, calc(27 * var(--raya-wide-unit))); }
+ .page:is([data-view='report'], [data-view='report-details']) .footer { inline-size: min(100%, 1368px); padding-inline: 24px; }
+ .reportFooter { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
+ .reportFooter > button, .reportFooter > button[data-appearance='program'] { position: relative; font-size: max(17px, calc(26 * var(--raya-wide-unit))); min-block-size: max(48px, calc(66 * var(--raya-wide-unit))); }
+ .page[data-view='account'] .footer > button[data-appearance='destructive'] { font-size: max(18px, calc(28 * var(--raya-wide-unit))); min-block-size: max(48px, calc(64 * var(--raya-wide-unit))); }
+ .reportFooter > button:only-child { grid-column: 1 / -1; inline-size: min(430px, 100%); justify-self: end; }
+ .reportSummaryAction { display: grid; text-align: start; gap: 4px; padding: 12px 20px; border: 1px solid #ffffff26; border-radius: 16px; background: #161719; color: #f4eee7; font: inherit; cursor: pointer; }
+ .reportSummaryAction span { color: #b4aaa3; font-size: max(12px, calc(17 * var(--raya-wide-unit))); }
+}
+@media (600px <= width < 1000px) {
+ .sessionOverview { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+ .page[data-view='session'] .content { grid-template-columns: minmax(0, 1fr); }
+ .page[data-view='session'] .content > section:nth-of-type(3) { grid-column: 1; grid-row: auto; }
+ .page[data-view='account'] .content { grid-template-columns: minmax(0, 1fr); }
+ .page[data-view='account'] .content > section:nth-child(n) { grid-column: 1; grid-row: auto; }
+}
+@media (min-width: 1000px) {
+ .page[data-view='session'] .scroll,
+ .page[data-view='account-edit'] .scroll {
+   flex: 0 1 auto;
+ }
+ .page[data-view='session'] .scroll [data-raya-scroll],
+ .page[data-view='account-edit'] .scroll [data-raya-scroll] {
+   max-block-size: calc(var(--raya-surface-height) - 100px);
+ }
+ .page:is([data-view='session'], [data-view='account-edit']) .footer {
+   inline-size: min(100%, 1368px);
+   padding: 8px 24px 24px;
+   align-self: center;
+   justify-content: end;
+   grid-template-columns: repeat(2, minmax(0, 290px));
+ }
+ .page[data-view='session'] .footer > button { grid-column: 1 / -1; }
+ .sessionOverview { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+ .sessionOverview .sessionIdentity { border: 0; background: none; }
+ .page[data-view='calendar'] .heading { padding-block-start: 14px; }
 }

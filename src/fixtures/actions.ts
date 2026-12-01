@@ -90,7 +90,8 @@ export const demoActions: ActionService = {
         if (Array.isArray(messages) && messages.every(message => message &&
           typeof message.id === 'string' && typeof message.text === 'string' &&
           (message.author === 'user' || message.author === 'coach') &&
-          (message.attachment === undefined || typeof message.attachment === 'boolean'))) {
+          (message.attachment === undefined || typeof message.attachment === 'boolean') &&
+          (message.sentAt === undefined || (Number.isSafeInteger(message.sentAt) && message.sentAt >= 0)))) {
           return messages as ActionMessage[]
         }
       } catch {
@@ -105,8 +106,8 @@ export const demoActions: ActionService = {
     const attachment = !indicators && /نمونه|جدول|الگو|PDF/i.test(text)
     const next: ActionMessage[] = [
       ...messages,
-      { id: crypto.randomUUID(), author: 'user', text },
-      { id: crypto.randomUUID(), author: 'coach', attachment, text: indicators
+      { id: crypto.randomUUID(), author: 'user', text, sentAt: Date.now() },
+      { id: crypto.randomUUID(), author: 'coach', attachment, sentAt: Date.now(), text: indicators
         ? 'برای هر شاخص واحد سنجش، هدف و دورهٔ بازبینی بنویس. مثلاً برای فروش، نرخ تبدیل هفتگی را اندازه بگیر.'
         : attachment
         ? 'الگوی مقایسه نقش‌ها را براساس شرایط تیم خودت تکمیل کن.'

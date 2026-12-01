@@ -1,3 +1,5 @@
+import { isValidPassword, passwordGuidance } from './passwordRules'
+
 type Field = 'firstName' | 'lastName' | 'email' | 'password' | 'confirmation' | 'terms'
 export type SignupErrors = Partial<Record<Field, string>>
 
@@ -12,8 +14,8 @@ export function checkSignup(form: HTMLFormElement): SignupErrors {
   if (!(email instanceof HTMLInputElement) || !email.validity.valid) {
     errors.email = 'ایمیل معتبر وارد کنید.'
   }
-  if (Array.from(password).length < 8 || !/\p{L}/u.test(password) || !/\p{Nd}/u.test(password)) {
-    errors.password = 'رمز عبور باید حداقل ۸ کاراکتر و ترکیبی از حروف و عدد باشد.'
+  if (!isValidPassword(password)) {
+    errors.password = passwordGuidance
   }
   if (!data.get('confirmation') || data.get('confirmation') !== password) {
     errors.confirmation = 'تکرار رمز عبور باید با رمز عبور یکسان باشد.'

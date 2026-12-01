@@ -7,6 +7,7 @@ import { AccountField } from './AccountField'
 import { checkSignup } from './signupValidation'
 import type { SignupErrors } from './signupValidation'
 import styles from './SignupPage.module.css'
+import { passwordGuidance } from './passwordRules'
 
 export function SignupPage({ onBack, onVerified, onSignin, covered }: {
   onBack: () => void
@@ -71,7 +72,7 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
           <AccountField name="confirmation" label="تکرار رمز عبور" type="password" autoComplete="new-password" error={errors.confirmation} />
         </div>
 
-        <p className={styles.hint} id={hintId}>حداقل ۸ کاراکتر با ترکیب حروف و عدد</p>
+        <p className={styles.hint} id={hintId}>{passwordGuidance}</p>
 
         <label className={styles.terms}>
           <input type="checkbox" name="terms" required

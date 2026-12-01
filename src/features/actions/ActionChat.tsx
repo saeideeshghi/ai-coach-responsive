@@ -62,6 +62,9 @@ export function ActionChat({ action, service, onBack, isNextActionPreview }: {
           {message.attachment && <a className={styles.attachment} href={template} download="الگوی مقایسه نقش‌ها.pdf">
             <img src={documentIcon} alt="" /><span>الگوی مقایسه نقش‌ها<small>PDF</small></span><span aria-hidden="true">↓</span>
           </a>}
+          {message.sentAt !== undefined && <time className={styles.messageTime} dir="ltr" dateTime={new Date(message.sentAt).toISOString()}>
+            {new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(message.sentAt)}
+          </time>}
         </div>
       </div>)}
       {replyPending && <div className={styles.typing} role="status" aria-label="کوچ در حال تایپ"><TypingDots /></div>}

@@ -195,3 +195,26 @@
  .skip { inset-block-start: calc(51 * var(--raya-wide-unit)); inset-inline-end: 6vw; font-size: max(14px, calc(23 * var(--raya-wide-unit))); }
 }
 @media (600px <= width < 1000px) { .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding-inline: 8vw; background-position: 35% center; } .intro { margin-inline-start: 30%; padding: calc(120 * var(--raya-wide-unit)) 12px 12px; border-radius: 24px; background: #080808b0; } }
+
+@media (min-width: 1000px) {
+  .screen, .screen[data-slide='2'], .screen[data-slide='3'] { padding-inline: 5.9% 55%; }
+  .intro { padding-block-start: calc(150 * var(--raya-wide-unit)); }
+  .mark { inline-size: calc(79 * var(--raya-wide-unit)); }
+  .accent { inline-size: calc(83 * var(--raya-wide-unit)); block-size: calc(5 * var(--raya-wide-unit)); margin-block-start: calc(18 * var(--raya-wide-unit)); }
+  .title { margin-block-start: calc(28 * var(--raya-wide-unit)); font-size: calc(76 * var(--raya-wide-unit)); line-height: 1.28; letter-spacing: -0.035em; }
+  .screen[data-slide='2'] .title { font-size: calc(69 * var(--raya-wide-unit)); letter-spacing: -0.055em; }
+  .copy { margin-block-start: calc(30 * var(--raya-wide-unit)); font-size: calc(35 * var(--raya-wide-unit)); line-height: 1.5; }
+  .next { font-size: calc(36 * var(--raya-wide-unit)); font-weight: 600; gap: calc(24 * var(--raya-wide-unit)); }
+  .next img { inline-size: calc(13 * var(--raya-wide-unit)); block-size: calc(23 * var(--raya-wide-unit)); }
+  .progress { gap: calc(10 * var(--raya-wide-unit)); }
+  .progress button::after { block-size: calc(8 * var(--raya-wide-unit)); border-radius: 5px; }
+  .skip { font-size: calc(29 * var(--raya-wide-unit)); }
+}
+
+.title .lead { color: inherit; padding: 0; }
+@media (min-width: 1000px) {
+  .intro { inline-size: calc(684 * var(--raya-wide-unit)); max-inline-size: 95vw; }
+  .screen[data-slide='2'] .title { font-size: calc(64 * var(--raya-wide-unit)); letter-spacing: -0.055em; }
+  .screen[data-slide='2'] .lead { white-space: nowrap; }
+  .footer { padding-inline-end: calc(30 * var(--raya-wide-unit)); }
+}

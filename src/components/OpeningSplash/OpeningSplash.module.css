@@ -238,3 +238,10 @@
  .credit { inline-size: 150px; }
  .loading { inline-size: 320px; }
 }
+
+.tagline img { display: block; inline-size: 100%; block-size: auto; }
+@media (min-width: 600px) {
+  .brand { inset-block-start: 22.3%; animation: none; }
+  .tagline { inline-size: 487px; max-inline-size: 80vw; margin-block-start: 28px; }
+  .loading { inline-size: 273px; block-size: 8px; }
+}

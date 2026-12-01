@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { actionAddress, navigationOrigin, pathOf, paths } from '../../app/navigation'
+import { actionAddress, courseAddress, navigationOrigin, pathOf, paths } from '../../app/navigation'
 import { calendarAddress, noteAddress, recordPaths, sessionAddress } from '../../app/recordsRoute'
 import type { RecordsRoute } from '../../app/recordsRoute'
 import { demoAction } from '../../fixtures/actions'
@@ -9,6 +9,7 @@ import { AccountEditPage, AccountPage, NotificationsPage } from './AccountPages'
 import { CalendarPage, HistoryPage, SessionDetailsPage } from './HistoryPages'
 import { NoteEditPage, NotesPage } from './NotesPages'
 import { ReportPage } from './ReportPage'
+import { demoCourses, demoLearning } from '../../fixtures/learning'
 
 export function RecordsFlow({ route, scenario, nav, summary, go, backTo }: {
   route: RecordsRoute
@@ -22,7 +23,7 @@ export function RecordsFlow({ route, scenario, nav, summary, go, backTo }: {
   const originPath = pathOf(destination)
   switch (route.view) {
     case 'history':
-      return <HistoryPage nav={nav} onBack={() => backTo(destination && originPath !== recordPaths.history ? destination : paths.home)}
+      return <HistoryPage onSummary={() => go(summary)} nav={nav} courses={demoCourses} progress={demoLearning} onLesson={(courseId, lessonId) => go(courseAddress(courseId, lessonId))} onBack={() => backTo(destination && originPath !== recordPaths.history ? destination : paths.home)}
         onCalendar={() => go(recordPaths.calendar)} />
     case 'calendar':
       return <CalendarPage month={route.month} day={route.day}

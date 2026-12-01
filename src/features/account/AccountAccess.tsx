@@ -11,18 +11,11 @@ import { useSheetMotion } from '../../components/ProgramSheet/useSheetMotion'
 import motion from '../../components/ProgramSheet/sheetMotion.module.css'
 import { handleDialogKey } from './dialogKeyboard'
 import styles from './AccountAccess.module.css'
+import { passwordRules, isValidPassword } from './passwordRules'
 
 export type AccessView = 'signin' | 'recovery' | 'sent' | 'reset' | 'changed'
 type Destination = AccessView | 'signup' | 'profile' | 'welcome'
 type Navigate = (to: Destination, token?: string) => void
-
-const resetRules = [
-  { title: 'حداقل ۸ کاراکتر', matches: (text: string) => Array.from(text).length >= 8 },
-  { title: 'شامل حداقل یک حرف بزرگ', matches: (text: string) => /\p{Lu}/u.test(text) },
-  { title: 'شامل حداقل یک حرف کوچک', matches: (text: string) => /\p{Ll}/u.test(text) },
-  { title: 'شامل حداقل یک عدد', matches: (text: string) => /\p{Nd}/u.test(text) },
-  { title: 'شامل حداقل یک علامت خاص', matches: (text: string) => /[\p{P}\p{S}]/u.test(text) },
-] as const
 
 function Providers({ recovery }: { recovery: boolean }) {
   const action = recovery ? 'بازیابی' : 'ورود'
@@ -74,7 +67,7 @@ function AccessForm({ mode, covered, token, initialEmail, onRequest, onNavigate 
     }
     if (signin && !secret) next.password = 'رمز عبور را وارد کنید.'
     if (reset) {
-      if (!resetRules.every(({ matches }) => matches(secret))) next.password = 'رمز عبور همهٔ شروط را برآورده نمی‌کند.'
+      if (!isValidPassword(secret)) next.password = 'رمز عبور همهٔ شروط را برآورده نمی‌کند.'
       if (!data.get('confirmation') || data.get('confirmation') !== secret) next.confirmation = 'تکرار رمز عبور یکسان نیست.'
     }
     setErrors(next)
@@ -135,7 +128,7 @@ function AccessForm({ mode, covered, token, initialEmail, onRequest, onNavigate 
               <section className={styles.conditions} aria-label="شرایط رمز عبور">
                 <h2>شرایط رمز عبور:</h2>
                 <ul>
-                  {resetRules.map(({ title, matches }) => <li key={title} data-met={matches(password)}>{title}</li>)}
+                  {passwordRules.map(({ title, matches }) => <li key={title} data-met={matches(password)}>{title}</li>)}
                 </ul>
               </section>
             </>

@@ -61,3 +61,8 @@
 }
 
 .row input { border: 0; }
+
+@media (min-width: 600px) {
+ .row[data-compact='true'] { --track-width: max(38px, calc(56 * var(--raya-wide-unit))); --track-height: max(22px, calc(32 * var(--raya-wide-unit))); --thumb-size: max(16px, calc(26 * var(--raya-wide-unit))); }
+ .row[data-compact='true'] input { padding: 3px; }
+}

@@ -56,3 +56,11 @@
 @media (prefers-reduced-motion: reduce) {
   .overlay, .message, .dots i { animation: none; }
 }
+
+@media (min-width: 600px) {
+ .overlay { position: fixed; z-index: 20; }
+ .message { inline-size: min(700px, calc(100% - 48px)); }
+ .message strong { font-size: max(24px, calc(40 * var(--raya-wide-unit))); line-height: 1.5; }
+ .message p { max-inline-size: 580px; font-size: max(15px, calc(22 * var(--raya-wide-unit))); line-height: 1.7; }
+ .dots { margin-block-end: 24px; }
+}

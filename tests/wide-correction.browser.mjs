@@ -15,7 +15,7 @@ try {for(const engine of [chromium,firefox]) {
  await page.getByRole('button',{name:'ثبت یادداشت',exact:true}).click()
  await page.waitForURL('**/saved')
  const saved=page.getByRole('dialog',{name:'یادداشت شما ثبت شد'})
- assert.ok(Math.abs((await saved.boundingBox()).width-1114)<2)
+ assert.ok(Math.abs((await saved.boundingBox()).width-849.145)<2)
  await page.setViewportSize({width:1440,height:300})
  await page.waitForFunction(() => Number.parseFloat(getComputedStyle(document.querySelector('[data-variant]')).getPropertyValue('--raya-surface-height')) <= 300)
  const short=await saved.boundingBox();assert.ok(short.y>=0 && short.y+short.height<=301,'saved confirmation stays inside a short desktop window')

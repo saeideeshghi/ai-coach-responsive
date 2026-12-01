@@ -181,3 +181,17 @@
 @media (prefers-reduced-motion: reduce) {
   .chat { animation: none; }
 }
+
+@media (min-width: 600px) {
+  .chat { inset: auto 0 max(20px, calc(50 * var(--raya-wide-unit))); inline-size: min(720px, calc(100% - 48px)); margin-inline: auto; gap: 10px; }
+  .log { block-size: min(330px, max(80px, calc(var(--raya-surface-height) - 180px))); }
+  .logView { background: linear-gradient(#18171740, #0b0c10a8); padding: 18px; }
+  .bubble { inline-size: min(530px, 100%); padding: 10px 16px; border-radius: 18px; }
+  .message[data-author='user'] .bubble { inline-size: min(450px, calc(100% - 40px)); }
+  .bubble p { font-size: max(13px, calc(17 * var(--raya-wide-unit))); line-height: 1.65; }
+  .bubble header { font-size: 11px; }
+  .composer { min-block-size: 50px; border-radius: 28px; }
+  .composer input { font-size: 15px; }
+  .composer input::placeholder { font-size: 13px; }
+  .composer button { inline-size: 34px; block-size: 34px; }
+}

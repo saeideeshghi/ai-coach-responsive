@@ -9,7 +9,7 @@ import { ProgramChevron } from '../../components/ProgramChevron'
 import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNavigation'
 import { ProgramSheet } from '../../components/ProgramSheet/ProgramSheet'
 import type { ProgramScenario } from '../../fixtures/programProgress'
-import type { ActionStatus } from '../actions/action'
+import type { ActionProgress, ActionStatus } from '../actions/action'
 import { VoiceWave } from '../coach/CoachIcons'
 import bell from './home-bell.svg'
 import chat from './home-chat.svg'
@@ -42,12 +42,13 @@ function ClockIcon() {
   </svg>
 }
 
-export function ProgramHome({ completed, preparing, active, starting, preparationReadyAt, onOpenCoach, onStart, onClose, onPreparationEnd, actionStatus, nextAction, onOpenAction, onFollowup, onLearning, onHistory, scenario, onOpenRecords, onChat }: {
+export function ProgramHome({ completed, preparing, active, starting, preparationReadyAt, onOpenCoach, onStart, onClose, onPreparationEnd, actionStatus, nextAction, progress, onOpenAction, onFollowup, onLearning, onHistory, scenario, onOpenRecords, onChat }: {
   completed: boolean
   preparing: boolean
   active: boolean
   actionStatus: ActionStatus
   nextAction: boolean
+  progress: ActionProgress
   onOpenAction: () => void
   onFollowup: () => void
   onLearning: () => void
@@ -80,6 +81,12 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
   const title = programComplete ? 'مشاهدهٔ گزارش نهایی' : oneSystem ? 'مشاهدهٔ وضعیت سیستم‌ها'
     : returning ? 'ادامهٔ مسیر' : active ? actionTitle : awaitingProgram ? 'مشاهدهٔ جمع‌بندی جلسه'
       : completed ? 'جمع‌بندی و پیشنهاد کوچ' : 'شروع جلسهٔ رایگان با کوچ'
+  const introduction = programComplete ? 'برنامهٔ هفت سیستم شما به پایان رسید.' : returning ? 'از همان اقدام قبلی ادامه دهید.'
+    : active ? actionStatus === 'revision' ? 'بازخورد کوچ برای اقدام شما آماده است.'
+      : actionStatus === 'review' ? 'گزارش برای کوچ ارسال شده است.'
+        : nextAction && actionStatus === 'current' ? 'اقدام بعدی در همین زیرسیستم آماده است.' : 'اقدام فعلی برنامهٔ کوچینگ را ادامه دهید.'
+      : awaitingProgram ? 'پرداخت تأیید شد و برنامه در حال آماده‌سازی است.'
+        : completed ? 'گام بعدی مسیر رشد کسب‌وکارتان را ببینید.' : 'مسیر رشد کسب‌وکارتان را آغاز کنید.'
   return (
     <>
       <section className={styles.screen} data-preparing={awaitingProgram || undefined} data-active={active || undefined} data-action-review={(actionUnderReview || nextAction || programComplete || oneSystem || returning) || undefined} inert={covered} aria-hidden={covered || undefined}>
@@ -103,7 +110,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               ))}
             </div>}
             <h1>سامان عزیز<br /><span>خوش آمدید!</span></h1>
-            <p>{programComplete ? 'برنامهٔ هفت سیستم شما به پایان رسید.' : returning ? 'از همان اقدام قبلی ادامه دهید.' : active ? 'برنامهٔ اختصاصی شما در جریان است.' : awaitingProgram ? 'پرداخت تأیید شد و برنامه در حال آماده‌سازی است.' : completed ? 'گام بعدی مسیر رشد کسب‌وکارتان را ببینید.' : 'مسیر رشد کسب‌وکارتان را آغاز کنید.'}</p>
+            <p>{introduction}</p>
             <button type="button" className={styles.coach} onClick={programComplete ? () => openRecords('report') : active ? onOpenAction : onOpenCoach}>
               <span className={styles.coachIcon}>{active && !actionUnderReview && !programComplete && !oneSystem && !returning ? <img src={actionClock} alt="" width="42" height="42" /> : completed ? <DocumentIcon /> : <VoiceWave />}</span>
               <span className={styles.coachLabel}>{title}</span><ProgramChevron />
@@ -153,7 +160,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               <strong>مبانی سیستم مدیریت کسب‌وکار</strong>
               {!oneSystem && <>
                 <p>زیرسیستم · توافق‌نامه‌های نقش، مسئولیت و نتایج مورد انتظار</p>
-                <small>{nextAction ? '۲ از ۶ اقدام این زیرسیستم انجام شده' : '۱ از ۴ اقدام این زیرسیستم انجام شده'}</small>
+                <small>{progress.completed.toLocaleString('fa-IR')} از {progress.total.toLocaleString('fa-IR')} اقدام این زیرسیستم انجام شده</small>
               </>}
             </section>
             <section>

@@ -66,7 +66,7 @@ export function OnboardingPage({ step, onSelect, onFinish }: {
         <img className={styles.mark} src={brandMark} alt="" />
         <div className={styles.accent} aria-hidden="true" />
         <h1 className={styles.title} ref={heading} tabIndex={-1}>
-          {slide.title}{' '}
+          <span className={styles.lead}>{slide.title}</span>
           <span>{slide.emphasis}</span>
         </h1>
         <p className={styles.copy} data-onboarding-copy>

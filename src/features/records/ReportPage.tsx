@@ -41,12 +41,16 @@ export function ReportPage({ systems, showDetails, onDetails, onProgress, onBack
   onBack: () => void
 }) {
   const complete = systems.length > 0 && systems.every(system => system.completed)
-  return <RecordPage view="report" title="گزارش نهایی برنامه" subtitle="ارزیابی دستاوردها و اولویت‌های مرحلهٔ بعد" onBack={onBack}
-    footer={complete && <PrimaryButton appearance="program" onClick={() => download(systems)}>دریافت گزارش نهایی
+  return <RecordPage view={showDetails ? 'report-details' : 'report'} title="گزارش نهایی برنامه" subtitle="ارزیابی دستاوردها و اولویت‌های مرحلهٔ بعد" onBack={onBack}
+    footer={complete && <div className={styles.reportFooter}>
+      {!showDetails && <button type="button" className={styles.reportSummaryAction} onClick={onDetails}>
+        <strong>جمع‌بندی مدیریتی</strong><span>{summary}</span>
+      </button>}
+      <PrimaryButton appearance="program" onClick={() => download(systems)}>دریافت گزارش نهایی
       <svg className={styles.downloadIcon} aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path d="M8 2v8m-3-3 3 3 3-3M3 10v3h10v-3" />
       </svg>
-    </PrimaryButton>}>
+    </PrimaryButton></div>}>
     {complete ? showDetails ? <FinalReportDetails details={details} />
       : <FinalReport systems={systems} summary={summary} onDetails={onDetails} />
       : <>

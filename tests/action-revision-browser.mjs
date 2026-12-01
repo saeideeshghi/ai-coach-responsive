@@ -46,7 +46,7 @@ export async function verifyActionRevision(browser, origin) {
     await page.getByRole('button', { name: 'مشاهدهٔ اقدام بعدی' }).click()
     await page.waitForURL('**/actions/performance-indicators')
     await page.getByRole('heading', { name: 'تعیین شاخص‌های ارزیابی عملکرد' }).waitFor()
-    await page.getByRole('button', { name: 'بازگشت به پیگیری' }).click()
+    await page.getByRole('button', { name: 'بازگشت', exact: true }).click()
     await page.waitForURL('**/followup')
     await page.getByRole('button', { name: 'گفت‌وگو با کوچ', exact: true }).click()
     await page.getByText('برای هر نقش، یک شاخص قابل اندازه‌گیری تعریف کنیم.', { exact: false }).waitFor()

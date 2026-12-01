@@ -274,9 +274,9 @@
  .screen { --raya-program-nav-clearance: 0px; }
  .startActions { inline-size: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
  .startActions button, .startActions button:last-child { min-block-size: max(40px, calc(65 * var(--raya-wide-unit))); font-size: max(14px, calc(21 * var(--raya-wide-unit))); }
- .homeBackground { padding: calc(20 * var(--raya-wide-unit)) 2%; }
+ .homeBackground { padding: 0 24px 24px; }
  .homeBackground::before { display: none; }
- .hero { padding: calc(48 * var(--raya-wide-unit)); min-block-size: calc(348 * var(--raya-wide-unit)); box-sizing: border-box; border: 1px solid #665044; border-radius: 28px; background: linear-gradient(to left,#000b,transparent),url('../../assets/desktop/home-banner.webp') center / cover; }
+ .hero { margin-inline: -24px; padding: calc(104 * var(--raya-wide-unit)) 44px 30px; min-block-size: calc(382 * var(--raya-wide-unit)); box-sizing: border-box; border: 0; border-radius: 0; background: linear-gradient(to left,#000b,transparent),url('../../assets/desktop/home-banner.webp') center / cover; }
  .tools { display: none; }
  .hero h1 { font-size: clamp(24px, 3.8vw, calc(48 * var(--raya-wide-unit))); line-height: 1.5; margin-block-start: 8px; }
  .hero p { font-size: max(15px, calc(22 * var(--raya-wide-unit))); line-height: 1.55; }
@@ -319,12 +319,21 @@
  .activities h2 { font-size: max(14px, calc(22 * var(--raya-wide-unit))); }
  .activities table { font-size: 18px; }
  .activities th { font-size: 16px; }
- .activeCards, .preparingCards { margin-inline: 0; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .activeCards, .preparingCards { margin-inline: 0; grid-template-columns: minmax(0, 1fr); gap: max(10px, calc(20 * var(--raya-wide-unit))); }
+ .screen[data-active] .hero { min-block-size: calc(382 * var(--raya-wide-unit)); padding-block: calc(104 * var(--raya-wide-unit)) 30px; }
+ .screen[data-active] .coach { margin-block-start: calc(48 * var(--raya-wide-unit)); }
+ .activeCards > section { padding: max(12px, calc(18 * var(--raya-wide-unit))) 24px; }
+ .activeCards > section:first-child:not(.completedBanner) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; }
+ .activeCards > section:first-child > header { grid-row: 1 / 4; display: grid; align-content: center; padding-inline-end: 20px; border-inline-end: 1px solid #ffffff28; }
+ .activeCards > section:first-child > :not(header) { grid-column: 2; }
+ .activeCards :is(strong, h2) { font-size: max(15px, calc(22 * var(--raya-wide-unit))); line-height: 1.6; }
+ .activeCards :is(p, small, li) { font-size: max(12px, calc(17 * var(--raya-wide-unit))); line-height: 1.6; }
+ .activeCards li { min-block-size: max(28px, calc(36 * var(--raya-wide-unit))); }
 }
 @media (600px <= width < 1000px) { .hero { padding: calc(40 * var(--raya-wide-unit)); } .activeCards, .preparingCards { grid-template-columns: 1fr; } }
 
 @media (min-width: 1200px) {
- .hero { min-block-size: calc(348 * var(--raya-wide-unit)); padding: calc(48 * var(--raya-wide-unit)); }
+ .hero { min-block-size: calc(382 * var(--raya-wide-unit)); padding: calc(104 * var(--raya-wide-unit)) 44px 30px; }
  .hero h1 span { display: inline; }
  .hero h1 br { display: none; }
  .hero h1 { white-space: nowrap; font-size: max(25px, calc(48 * var(--raya-wide-unit))); }
@@ -335,6 +344,13 @@
  .roadmap li { font-size: max(14px, calc(20 * var(--raya-wide-unit))); line-height: 1.6; }
  .marker { inline-size: 20px; block-size: 20px; border-width: 2px; }
  .roadmap [aria-current] .marker { inline-size: 24px; block-size: 24px; }
+ .activeCards > section:first-child:not(.completedBanner) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+ .activeCards > section:first-child > header { display: contents; }
+ .activeCards > section:first-child > header > h2 { order: 0; }
+ .activeCards > section:first-child > strong { order: 1; font-size: 20px; }
+ .activeCards > section:first-child > p { order: 2; flex: 1; font-size: 16px; min-inline-size: 200px; }
+ .activeCards > section:first-child > small { order: 3; white-space: nowrap; }
+ .activeCards > section:first-child > header > small { order: 4; white-space: nowrap; }
 }
 
 @media (min-width: 1200px) { .hero h1 span { margin-inline-start: 12px; } }
@@ -347,4 +363,20 @@
  .roadmap { min-block-size: 0; padding-block: 8px; }
  .roadmap ol { margin-block-start: 4px; }
  .roadmap li { font-size: 14px; }
+}
+
+@media (min-width: 1000px) {
+ .hero, .screen[data-active] .hero { min-block-size: calc(412 * var(--raya-wide-unit)); background: #101214 url('../../assets/desktop/home-scene.svg') center top / 100% 100% no-repeat; }
+ .roadmap { position: relative; margin-block-start: calc(-31 * var(--raya-wide-unit)); min-block-size: calc(91 * var(--raya-wide-unit)); }
+ .roadmap h2 svg { display: none; }
+ .roadmap .marker { inline-size: 18px; block-size: 18px; }
+ .roadmap .marker[data-completed='true'], .roadmap [aria-current] .marker { inline-size: 31px; block-size: 31px; }
+ .roadmap .marker svg { inline-size: 18px; block-size: 18px; }
+ .roadmap li { grid-template-rows: 32px auto; font-size: max(16px, calc(22 * var(--raya-wide-unit))); }
+ .roadmap ol::before { inset-block-start: 16px; }
+ .activeCards :is(p,small,li) { font-size: max(14px,calc(22 * var(--raya-wide-unit))); }
+ .activeCards li { min-block-size: calc(47 * var(--raya-wide-unit)); }
+ .activeCards > section { border-color: #ffffff3b; }
+ .activities table { font-size: max(16px,calc(22 * var(--raya-wide-unit))); }
+ .activities th { font-size: max(15px,calc(20 * var(--raya-wide-unit))); }
 }

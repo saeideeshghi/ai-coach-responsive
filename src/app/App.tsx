@@ -18,6 +18,7 @@ import { ProgramProgressPage } from '../features/actions/ProgramProgressPage'
 import { programScenario, programScenarioKey } from '../fixtures/programProgress'
 import { ActionFlow } from '../features/actions/ActionFlow'
 import type { ActionView } from '../features/actions/action'
+import { actionProgress } from '../features/actions/action'
 import { demoAction, demoActions, demoActionTitles, demoNextAction } from '../fixtures/actions'
 import { demoCheckout } from '../fixtures/checkout'
 import { demoSystems } from '../fixtures/program'
@@ -31,16 +32,12 @@ import { PhonePreview } from './PhonePreview/PhonePreview'
 import { actionAddress, appPathname, coachAddress, courseAddress, industryAddress, navigationOrigin, onboardingAddress, orderAddress, pathOf, paths, profileAddress, systemAddress, useAppNavigation } from './navigation'
 import styles from './App.module.css'
 import { WorkspaceShell } from './WorkspaceShell'
-import { ResponsiveCoachBoundary } from './ResponsiveCoachBoundary'
 import { useMobileViewport } from './useMobileViewport'
-import { useWideLayout } from './useWideLayout'
-import { demoPresentation } from '../fixtures/demoPresentation'
 
 const DemoCoachRoute = lazy(() => import('../features/coach/DemoCoachRoute'))
 
 export function App() {
   const appRef = useMobileViewport()
-  const wide = useWideLayout()
   const { route, navigate, backTo } = useAppNavigation()
   const routeFade = useRef<ViewTransition | null>(null)
   const [, refreshProgram] = useReducer((revision: number) => revision + 1, 0)
@@ -63,9 +60,7 @@ export function App() {
     : undefined
   const action = selectedAction ?? trackingAction
   const review = demoActions.read(action.id)
-  const sessionCompleted = canWatch || isDemoSessionComplete()
-  const explicitlyStarting = route.page === 'home' && route.starting
-  const completed = sessionCompleted || (!explicitlyStarting && wide && demoPresentation.freeSessionCompletedOnWideLayout)
+  const completed = canWatch || isDemoSessionComplete()
 
   useEffect(() => {
     if (preparationMotion || program.status !== 'preparing' || program.readyAt === undefined) return
@@ -117,6 +112,10 @@ export function App() {
   function returnFromLearning() {
     const previous = navigationOrigin()
     if (route.page === 'courses' && route.courseId) {
+      if (route.lessonId && previous && pathOf(previous) === recordPaths.history) {
+        backTo(previous)
+        return
+      }
       const detail = courseAddress(route.courseId)
       backTo(route.lessonId && previous === detail ? previous : paths.courses)
       return
@@ -184,13 +183,20 @@ export function App() {
     else fadeScreen(go)
   }
 
-  const workspace = ['home', 'package', 'system', 'checkout', 'order', 'courses', 'action', 'followup', 'progress', 'records'].includes(route.page)
-  const workspaceSection = route.page === 'courses' ? 'learning' : ['action', 'followup', 'progress'].includes(route.page) ? 'followup' : route.page === 'records' ? 'history' : 'home'
+  const standaloneActionChat = route.page === 'action' && route.view === 'chat' && active && Boolean(selectedAction)
+  const workspace = !standaloneActionChat && ['home', 'package', 'system', 'checkout', 'order', 'courses', 'action', 'followup', 'progress', 'records'].includes(route.page)
+  const workspaceSection = route.page === 'courses' ? 'learning'
+    : ['action', 'followup', 'progress'].includes(route.page) ? 'followup'
+      : route.page === 'records'
+        ? route.view === 'account' || route.view === 'editAccount' ? 'account'
+          : route.view === 'report' || route.view === 'reportDetails' ? 'followup'
+            : route.view === 'notifications' ? 'home' : 'history'
+        : 'home'
 
   return (
     <main className={styles.app} ref={appRef}>
       <div className={styles.stage}>
-        <WorkspaceShell active={workspace} current={workspaceSection} go={navigate} onCoaching={openCoaching}>
+        <WorkspaceShell active={workspace} layout={route.page} immersive={route.page === 'courses' && Boolean(route.lessonId)} overlayHeader={['home', 'action', 'followup', 'progress'].includes(route.page) || (route.page === 'courses' && !route.lessonId) || (route.page === 'records' && route.view === 'history')} current={workspaceSection} go={navigate} onCoaching={openCoaching}>
         <PhonePreview variant={variant}>
           {route.page === 'opening' && (
             <OpeningSplash onComplete={() => navigate(paths.onboarding, 'replace')} />
@@ -234,7 +240,6 @@ export function App() {
               }} />
           )}
           {route.page === 'coach' && (
-            <ResponsiveCoachBoundary room={route.view === 'room'} onHome={() => backTo(paths.home)}>
             <Suspense fallback={<p className={styles.coachLoading} role="status">در حال آماده‌سازی اتاق کوچ…</p>}>
               <DemoCoachRoute
                 sessionId={route.sessionId}
@@ -250,12 +255,12 @@ export function App() {
                 onFollowup={() => navigate(paths.followup)} onLearning={openLearning} onHistory={openHistory}
               />
             </Suspense>
-            </ResponsiveCoachBoundary>
           )}
           {route.page === 'home' && (
             <ProgramHome completed={completed} preparing={program.status === 'preparing'}
               active={active || preparationMotion} starting={route.starting && !completed}
               actionStatus={trackingReview.status} nextAction={trackingAction === demoNextAction} scenario={scenario}
+              progress={actionProgress(trackingAction, trackingReview.status, demoActionTitles.length)}
               onOpenRecords={page => navigate(recordPaths[page])}
               onChat={() => active && scenario !== 'complete' ? openAction(trackingAction.id, 'chat') : openCoaching()}
               onOpenAction={() => scenario === 'one-system' ? navigate(paths.progress) : openAction(trackingAction.id, trackingReview.status === 'current' ? 'detail' : 'review')}

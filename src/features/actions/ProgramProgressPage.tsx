@@ -20,7 +20,7 @@ export function ProgramProgressPage({ scenario, overview, nav, onTracking, onRep
   const ordered = (overview || done === 1) && !complete
     ? [...systems].sort((a, b) => Number(b.id === 'management') - Number(a.id === 'management'))
     : systems
-  return <section className={styles.screen} data-tracking="">
+  return <section className={styles.screen} data-tracking="" data-program-complete={complete || undefined}>
     <ScrollArea className={styles.body}>
       <header className={styles.trackingHeader}><h1>پیگیری</h1><p>مسیر اجرای برنامهٔ کوچینگ</p></header>
       <div className={progress.sections}>

@@ -6,6 +6,7 @@ import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNav
 import { ProgramSheet } from '../../components/ProgramSheet/ProgramSheet'
 import guide from '../../assets/coach/summary-document.svg'
 import type { ActionItem, ActionReview, ActionRevision, ActionService, ActionStatus, ActionView } from './action'
+import { actionProgress } from './action'
 import { ActionFeedback } from './ActionFeedback'
 import { ActionChat } from './ActionChat'
 import { ActionIdentity, ActionPageHeading } from './ActionHeader'
@@ -119,7 +120,7 @@ function Tracking({ action, titles, active, status, covered, nav, onHome, onOpen
   const revision = status === 'revision'
   const actionIndex = action.position - 1
   const nextAvailable = actionIndex > 1 && status === 'current'
-  const doneCount = Math.max(1, actionIndex + Number(status === 'approved'))
+  const { completed: doneCount } = actionProgress(action, status, titles.length)
   const fa = (value: number) => value.toLocaleString('fa-IR')
   const openAction = () => onOpen(action.id, revision ? 'feedback' : needsReview ? 'review' : 'detail')
   return <section className={styles.screen} data-tracking="" inert={covered} aria-hidden={covered || undefined}>
@@ -176,11 +177,10 @@ function Tracking({ action, titles, active, status, covered, nav, onHome, onOpen
   </section>
 }
 
-function Detail({ action, nav, review, isNextActionPreview, onBack, onTracking, onOpen, onSubmit }: Pick<ActionFlowProps, 'action' | 'review' | 'isNextActionPreview' | 'onBack' | 'onTracking' | 'onOpen' | 'onSubmit'> & { nav: ReactNode }) {
+function Detail({ action, nav, review, onBack, onOpen, onSubmit }: Pick<ActionFlowProps, 'action' | 'review' | 'onBack' | 'onOpen' | 'onSubmit'> & { nav: ReactNode }) {
   const underReview = review.status !== 'current'
-  const returnToTracking = isNextActionPreview && !underReview
-  const primaryLabel = returnToTracking ? 'بازگشت به پیگیری' : underReview ? 'مشاهدهٔ وضعیت' : 'اعلام انجام'
-  const activatePrimary = returnToTracking ? onTracking : underReview ? () => onOpen(action.id, 'review') : () => onSubmit()
+  const primaryLabel = underReview ? 'مشاهدهٔ وضعیت' : 'اعلام انجام'
+  const activatePrimary = underReview ? () => onOpen(action.id, 'review') : () => onSubmit()
   return <section className={styles.screen} data-detail="">
     <ScrollArea className={styles.body}>
       <ActionPageHeading title="جزئیات اقدام" subtitle="راهنمای انجام و خروجی مورد انتظار" onBack={onBack} />
@@ -223,8 +223,8 @@ function Detail({ action, nav, review, isNextActionPreview, onBack, onTracking, 
 export function ActionFlow(props: ActionFlowProps) {
   const { action, trackingAction, trackingStatus, review, nextAction, titles, service, active, isNextActionPreview, view, onHome, onCoaching, onTracking, onLearning, onHistory, onSystems, onBack, onOpen, onSubmit } = props
   const nav = <ProgramNavigation current="followup" onHome={onHome} onCoaching={onCoaching} onFollowup={onTracking} onLearning={onLearning} onHistory={onHistory} />
-  if (active && view === 'detail') return <Detail action={action} nav={nav} review={review} isNextActionPreview={isNextActionPreview} onBack={onBack}
-    onTracking={onTracking} onOpen={onOpen} onSubmit={onSubmit} />
+  if (active && view === 'detail') return <Detail action={action} nav={nav} review={review} onBack={onBack}
+    onOpen={onOpen} onSubmit={onSubmit} />
   if (active && view === 'chat') return <ActionChat key={action.id} action={action} service={service} onBack={onBack} isNextActionPreview={isNextActionPreview} />
   if (active && view === 'feedback' && review.status === 'revision') return <ActionFeedback action={action} nav={nav} onBack={onBack} onSubmit={onSubmit} />
   const status = active && review.status !== 'current' && (view === 'submitted' || view === 'review') ? view : null

@@ -1,6 +1,7 @@
 .overlay {
   --sheet-scrim: #0b0c1078;
 }
+.close { display: none; }
 
 .sheet {
   display: grid;
@@ -74,4 +75,15 @@
   .badge { margin-block-start: 24px; }
   .sheet h2 { margin-block-start: 22px; font-size: 20px; }
   .actions { margin-block-start: 30px; }
+}
+
+@media (min-width: 600px) {
+  .sheet { inline-size: min(calc(922.387 * var(--raya-wide-unit)), 100%); min-block-size: min(calc(470.5 * var(--raya-wide-unit)), calc(var(--raya-app-height) - 48px)); align-content: center; gap: 16px; padding: 40px; border-radius: 34px; }
+  .handle { display: none; }
+  .badge { margin-block-start: 0; }
+  .sheet h2 { margin: 0; font-size: max(24px, calc(36 * var(--raya-wide-unit))); line-height: 1.5; }
+  .sheet p { margin: 0; font-size: max(14px, calc(21 * var(--raya-wide-unit))); line-height: 1.6; }
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 12px; }
+  .actions button, .actions button:last-child { min-block-size: max(44px, calc(70 * var(--raya-wide-unit))); font-size: max(16px, calc(23 * var(--raya-wide-unit))); }
+  .close { position: absolute; inset: 16px 20px auto auto; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; background: none; color: #f4eee7; font-size: 28px; cursor: pointer; }
 }

@@ -1,9 +1,20 @@
 .shell, .content { display: contents; }
 .sidebar, .header { display: none; }
 @media (min-width: 600px) {
-  .shell[data-workspace] { display: grid; grid-template-columns: 224px minmax(0,1fr); grid-template-rows: max(56px, calc(84 * var(--raya-wide-unit))) minmax(0, 1fr); block-size: 100%; background: #0b0c10; color: #f4eee7; font-family: var(--raya-font-family); }
+  .shell[data-workspace] { --workspace-sidebar: 228.6; display: grid; grid-template-columns: calc(var(--workspace-sidebar) * var(--raya-wide-unit)) minmax(0,1fr); grid-template-rows: max(56px, calc(84 * var(--raya-wide-unit))) minmax(0, 1fr); block-size: 100%; background: #0b0c10; color: #f4eee7; font-family: var(--raya-font-family); }
+  .shell[data-layout='home'] { --workspace-sidebar: 224.18; }
+  .shell:is([data-layout='courses'],[data-layout='action'],[data-layout='followup'],[data-layout='progress']) { --workspace-sidebar: 208.2; }
   .shell[data-workspace] .content { display: block; min-inline-size: 0; min-block-size: 0; grid-column: 2; grid-row: 2; }
-  .sidebar { display: flex; flex-direction: column; grid-row: 1 / -1; border-inline-end: 1px solid #ffffff24; background: radial-gradient(ellipse at bottom right,#693114,transparent 42%),#171617; padding: calc(20 * var(--raya-wide-unit)) 16px; min-block-size: 0; overflow-y: auto; }
+  .shell[data-workspace][data-immersive] { grid-template-rows: minmax(0, 1fr); }
+  .shell[data-workspace][data-immersive] .content { grid-row: 1; }
+  .shell[data-workspace][data-overlay-header] .content { grid-row: 1 / -1; }
+  /* The surface is isolated for its mobile overlays. Promote that entire
+     context while a modal is open so the floating workspace header cannot
+     escape the fixed scrim or accept pointer input above it. */
+  .shell[data-workspace]:has([aria-modal='true']) .content { position: relative; z-index: 3; }
+  .shell[data-workspace]:has([aria-label='آماده‌سازی برنامه']) .content { position: relative; z-index: 3; }
+  .shell[data-overlay-header] .header { border-color: transparent; background: linear-gradient(to right, #0b0c1060, transparent 45%); }
+  .sidebar { display: flex; flex-direction: column; grid-row: 1 / -1; border-inline-end: 1px solid #ffffff24; background: url('../assets/desktop/workspace-glow.svg') center / 100% 100% no-repeat, #171617; padding: calc(20 * var(--raya-wide-unit)) 16px; min-block-size: 0; overflow-y: auto; }
   .sidebar button, .header button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; }
   .brand { margin-block-end: calc(36 * var(--raya-wide-unit)); }
   .brand img { inline-size: max(40px, calc(64 * var(--raya-wide-unit))); block-size: auto; }
@@ -11,9 +22,13 @@
   .sidebar nav button { display: flex; align-items: center; gap: 16px; padding: calc(12 * var(--raya-wide-unit)) 16px; border: 1px solid transparent; border-radius: 16px; text-align: start; font-size: max(16px, calc(24 * var(--raya-wide-unit))); }
   .sidebar nav button[aria-current] { border-color: #85441e; background: #20170f; }
   .sidebar nav button[aria-current] > span:first-child { color: #ff641f; }
+  .sidebar nav button[aria-current] img { filter: brightness(0) saturate(100%) invert(50%) sepia(92%) saturate(2226%) hue-rotate(348deg) brightness(103%); }
   .secondary { display: grid; gap: calc(20 * var(--raya-wide-unit)); margin-block-start: auto; padding-block-start: 10px; font-size: max(14px, calc(22 * var(--raya-wide-unit))); }
   .secondary button:disabled { opacity: .45; cursor: default; }
-  .header { display: flex; flex-direction: row-reverse; justify-content: end; align-items: center; gap: 24px; padding-inline: 32px; border-block-end: 1px solid #ffffff1a; }
+  .secondary button { display: flex; align-items: center; gap: 16px; padding: 10px; border: 1px solid transparent; border-radius: 18px; text-align: start; }
+  .secondary button svg { flex: none; inline-size: 28px; block-size: 28px; }
+  .secondary button[aria-current] { border-color: #85441e; background: #20170f; color: #ff8b45; }
+  .header { display: flex; grid-column: 2; grid-row: 1; z-index: 2; flex-direction: row-reverse; justify-content: end; align-items: center; gap: 24px; padding-inline: 32px; border-block-end: 1px solid #ffffff1a; }
   .header button { display: flex; align-items: center; gap: 20px; font-size: 20px; }
   .header img { inline-size: 44px; block-size: 44px; border-radius: 50%; }
   .sidebar button:focus-visible, .header button:focus-visible { outline: 2px solid #ff9b65; outline-offset: 3px; }

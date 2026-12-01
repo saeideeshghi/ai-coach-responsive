@@ -256,7 +256,7 @@ export function FinalReportDetails({
 }) {
   const format = new Intl.NumberFormat('fa-IR', { style: 'percent' })
   return (
-    <div className={styles.report}>
+    <div className={styles.report + ' ' + styles.reportDetails}>
       <RecordGroup title="میزان تحقق اهداف" icon={<ReportIcon name="goals" />}>
         <dl className={styles.goals}>
           {details.goals.map(({ title, percent }) => (

@@ -18,15 +18,18 @@ const destinations = [
   ['history', 'سوابق', '/history', history],
 ] as const
 
-export function WorkspaceShell({ active, current, go, onCoaching, children }: {
+export function WorkspaceShell({ active, current, go, onCoaching, children, immersive = false, overlayHeader = false, layout = 'home' }: {
   active: boolean
   current: string
   onCoaching: () => void
   go: (path: string) => void
   children: ReactNode
+  immersive?: boolean
+  overlayHeader?: boolean
+  layout?: string
 }) {
   const wide = useWideLayout()
-  return <div className={styles.shell} data-workspace={active || undefined}>
+  return <div className={styles.shell} data-workspace={active || undefined} data-layout={layout} data-immersive={immersive || undefined} data-overlay-header={overlayHeader || undefined}>
     {active && wide && <>
       <aside className={styles.sidebar}>
         <button className={styles.brand} aria-label="خانه" onClick={() => go('/home')}><img src={brand} alt="Ai Coach" /></button>
@@ -36,15 +39,15 @@ export function WorkspaceShell({ active, current, go, onCoaching, children }: {
           </button>)}
         </nav>
         <div className={styles.secondary}>
-          <button disabled title="تنظیمات دسکتاپ در مرحلهٔ بعد آماده می‌شود">تنظیمات</button>
-          <button onClick={() => go('/account')}>پروفایل</button>
+          <button onClick={() => go('/account')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m9 3-.8 2.4-2.4 1L3.5 6l-1 3 1.8 1.8v2.4L2.5 15l1 3 2.3-.4 2.4 1L9 21h6l.8-2.4 2.4-1 2.3.4 1-3-1.8-1.8v-2.4L21.5 9l-1-3-2.3.4-2.4-1L15 3H9Z"/><circle cx="12" cy="12" r="3.5"/></svg>تنظیمات</button>
+          <button aria-current={current === 'account' ? 'page' : undefined} onClick={() => go('/account')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3c0-6 16-6 16 0v3H4Z"/></svg>پروفایل</button>
         </div>
       </aside>
-      <header className={styles.header}>
+      {!immersive && <header className={styles.header}>
         <button onClick={() => go('/account')}><img src={avatar} alt="" />سامان عزیز</button>
         <button aria-label="گفت‌وگو با کوچ" onClick={onCoaching}><img src={chat} alt="" /></button>
         <button aria-label="اعلان‌ها" onClick={() => go('/notifications')}><img src={bell} alt="" /></button>
-      </header>
+      </header>}
     </>}
     <div className={styles.content}>{children}</div>
   </div>

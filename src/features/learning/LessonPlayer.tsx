@@ -28,6 +28,7 @@ export function LessonPlayer({ sample, initial, onProgress, playing, onPlayingCh
   const [duration, setDuration] = useState(0)
   const [speed, setSpeed] = useState(1)
   const [error, setError] = useState(false)
+  const [started, setStarted] = useState(false)
 
   const percent = duration > 0 ? Math.min(100, seconds / duration * 100) : 0
 
@@ -40,7 +41,7 @@ export function LessonPlayer({ sample, initial, onProgress, playing, onPlayingCh
 
   useImperativeHandle(ref, () => ({ toggle }))
 
-  return <div className={styles.player} ref={player}>
+  return <div className={styles.player} ref={player} data-started={started || undefined}>
     <video src={sample.source} poster={sample.poster} preload="metadata" playsInline ref={video} muted
       onLoadedMetadata={event => {
         const media = event.currentTarget
@@ -49,7 +50,7 @@ export function LessonPlayer({ sample, initial, onProgress, playing, onPlayingCh
         setDuration(media.duration)
         if (!initial.completed && initial.seconds > 0) media.currentTime = Math.min(initial.seconds, Math.max(0, media.duration - 0.15))
       }}
-      onPlaying={() => { onPlayingChange(true); setError(false) }}
+      onPlaying={() => { setStarted(true); onPlayingChange(true); setError(false) }}
       onPause={event => {
         onPlayingChange(false)
         if (event.currentTarget.currentTime > 0 && !event.currentTarget.ended) {
