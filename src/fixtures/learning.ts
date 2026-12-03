@@ -13,6 +13,8 @@ export const demoCourses: readonly Course[] = [
   {
     id: 'business-management',
     title: 'مبانی سیستم مدیریت کسب‌وکار',
+    englishTitle: 'Business Management Foundation',
+    description: 'مبانی نگرش و مدل‌های کاربردی',
     subtitle: 'بنیان‌گذار و مدیرعامل هاکل‌بری',
     instructor: 'Gabriela Hersham',
     image: management,
@@ -32,15 +34,15 @@ export const demoCourses: readonly Course[] = [
     ],
   },
   {
-    id: 'leadership', title: 'مبانی سیستم رهبری کسب‌وکار', subtitle: 'مشاور ارشد استراتژی',
+    id: 'leadership', title: 'مبانی سیستم رهبری کسب‌وکار', englishTitle: 'Leadership System', subtitle: 'مشاور ارشد استراتژی',
     image: leadership, minutes: 0, lessons: [{ id: 'introduction', title: 'آشنایی با سیستم رهبری کسب‌وکار' }],
   },
   {
-    id: 'marketing', title: 'مبانی سیستم بازاریابی', subtitle: 'مدیر ارشد عملیات و هم‌بنیان‌گذار',
+    id: 'marketing', title: 'مبانی سیستم بازاریابی', englishTitle: 'Marketing System', subtitle: 'مدیر ارشد عملیات و هم‌بنیان‌گذار',
     image: marketing, minutes: 0, lessons: [{ id: 'introduction', title: 'آشنایی با سیستم بازاریابی' }],
   },
   {
-    id: 'finance', title: 'مبانی سیستم مالی', subtitle: 'معاون رشد و توسعه',
+    id: 'finance', title: 'مبانی سیستم مالی', englishTitle: 'Financial System', subtitle: 'معاون رشد و توسعه',
     image: finance, minutes: 0, lessons: [{ id: 'introduction', title: 'آشنایی با سیستم مالی' }],
   },
   {

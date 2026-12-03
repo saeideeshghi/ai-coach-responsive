@@ -93,4 +93,8 @@
   margin-inline: 5px 0;
 }
 
-@media (min-width: 600px) { .control { border-radius: 30px; } }
+@media (min-width: 600px) {
+  .control { border-radius: 30px; }
+  .icon { inline-size: max(18px,calc(24 * var(--raya-wide-unit))); block-size: max(18px,calc(24 * var(--raya-wide-unit))); }
+  .visibility img { inline-size: max(18px,calc(24 * var(--raya-wide-unit))); block-size: max(18px,calc(24 * var(--raya-wide-unit))); }
+}

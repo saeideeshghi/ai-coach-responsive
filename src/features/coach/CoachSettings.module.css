@@ -251,23 +251,37 @@
   .toggle { min-block-size: 47px; font-size: 13px; }
 }
 
+.voiceColumn, .playbackColumn, .footer { display: contents; }
 @media (min-width: 900px) {
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; inline-size: min(calc(1114.67 * var(--raya-wide-unit)), 100%); min-block-size: min(calc(573.509 * var(--raya-wide-unit)), calc(var(--raya-app-height) - 48px)); align-content: center; padding: 32px; border-radius: 39px; }
+  .overlay { --sheet-scrim: #08080bd1; }
+  .sheet { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; inline-size: min(calc(1114.67 * var(--raya-wide-unit)), 100%); min-block-size: min(calc(573.509 * var(--raya-wide-unit)), calc(var(--raya-app-height) - 48px)); align-content: start; padding: calc(32 * var(--raya-wide-unit)) calc(38 * var(--raya-wide-unit)) calc(36 * var(--raya-wide-unit)); border: 1.5px solid #6e645b; border-radius: calc(39 * var(--raya-wide-unit)); background: linear-gradient(110deg,#090908e6,#11100ed9 55%,#33271de6); box-shadow: inset 0 0 15px #f4d0a50b; }
   .handle { display: none; }
-  .header { grid-column: 1 / -1; margin: 0; padding-block-end: 14px; border-block-end: 1px solid #ffffff1a; }
-  .sheet fieldset:first-of-type { grid-column: 1; grid-row: 2 / 4; }
-  .sample { grid-column: 1; grid-row: 4; margin: 0; }
-  .sheet fieldset:nth-of-type(2) { grid-column: 2; grid-row: 2; }
-  .toggle { grid-column: 2; margin: 0; min-block-size: 46px; }
-  .sheet fieldset + .toggle { margin: 0; }
+  .header { grid-column: 1 / -1; margin: 0; padding-block-end: calc(13 * var(--raya-wide-unit)); border-block-end: 1px solid #ffffff30; }
+  .header h2 { font-size: max(24px,calc(36 * var(--raya-wide-unit))); line-height: 1.5; font-weight: 600; }
+  .header p, .voices small, .toggle small { font-size: max(13px,calc(22 * var(--raya-wide-unit))); line-height: 1.5; font-weight: 400; }
+  .close { background: transparent; }
+  .close svg { inline-size: calc(34 * var(--raya-wide-unit)); block-size: calc(34 * var(--raya-wide-unit)); }
+  .voiceColumn, .playbackColumn { display: block; min-inline-size: 0; margin-block: calc(24 * var(--raya-wide-unit)) calc(26 * var(--raya-wide-unit)); }
+  .voiceColumn { padding-inline-end: calc(40 * var(--raya-wide-unit)); border-inline-end: 1px solid #ffffff30; }
+  .playbackColumn { padding-inline-start: calc(40 * var(--raya-wide-unit)); }
+  .sheet legend { margin-block-end: calc(18 * var(--raya-wide-unit)); font-size: max(17px,calc(28 * var(--raya-wide-unit))); line-height: 1.3; }
+  .voices { gap: calc(14 * var(--raya-wide-unit)); }
+  .voices label { min-block-size: max(64px,calc(89 * var(--raya-wide-unit))); padding: calc(10 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)); border-radius: calc(17 * var(--raya-wide-unit)); border-color: #ffffff3b; background: #ffffff03; font-size: max(17px,calc(28 * var(--raya-wide-unit))); line-height: 1.5; font-weight: 600; }
+  .voices input { appearance: none; inline-size: max(16px,calc(22 * var(--raya-wide-unit))); block-size: max(16px,calc(22 * var(--raya-wide-unit))); margin: 0; border: 2px solid #6b6b6b; border-radius: 50%; }
+  .voices input:checked { border-color: #ff6a00; background: #ff6a00; }
+  .voices label:has(:checked) { background: #ff6a001c; }
+  .sample { inline-size: 100%; min-block-size: max(44px,calc(67 * var(--raya-wide-unit))); margin: calc(36 * var(--raya-wide-unit)) 0 0; border-radius: calc(20 * var(--raya-wide-unit)); border-color: #ffffff3b; justify-content: space-around; background: #ffffff03; font-size: max(17px,calc(28 * var(--raya-wide-unit))); line-height: 1.5; }
+  .sample svg { inline-size: calc(36 * var(--raya-wide-unit)); block-size: calc(40 * var(--raya-wide-unit)); }
+  .speeds { gap: calc(18 * var(--raya-wide-unit)); margin: 0; }
+  .speeds label { min-block-size: max(40px,calc(53 * var(--raya-wide-unit))); padding-inline: 3px; border-radius: calc(18 * var(--raya-wide-unit)); border-color: #ffffff3b; background: #ffffff03; color: #f4eee7; font-size: max(15px,calc(25 * var(--raya-wide-unit))); line-height: 1.5; }
+  .toggle, .sheet fieldset + .toggle { min-block-size: max(54px,calc(70 * var(--raya-wide-unit))); margin: calc(4 * var(--raya-wide-unit)) 0 0; border: 0; font-size: max(15px,calc(24 * var(--raya-wide-unit))); line-height: 1.5; font-weight: 400; }
+  .sheet fieldset + .toggle { margin-block-start: calc(20 * var(--raya-wide-unit)); }
+  .toggle input { inline-size: max(44px,calc(64 * var(--raya-wide-unit))); block-size: max(26px,calc(34 * var(--raya-wide-unit))); border-radius: 999px; background: #55575b; }
+  .toggle input::before { inline-size: max(20px,calc(28 * var(--raya-wide-unit))); block-size: max(20px,calc(28 * var(--raya-wide-unit))); inset-inline-end: 3px; }
+  .toggle input:checked::before { inset-inline-end: auto; inset-inline-start: 3px; }
+  .footer { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(80 * var(--raya-wide-unit)); border-block-start: 1px solid #ffffff30; padding-block-start: calc(20 * var(--raya-wide-unit)); }
+  .save, .reset { margin: 0; min-block-size: max(44px,calc(64 * var(--raya-wide-unit))); font-size: max(16px,calc(28 * var(--raya-wide-unit))); line-height: 1.5; border-radius: calc(25 * var(--raya-wide-unit)); }
+  .reset { border: 0; background: transparent; font-size: max(15px,calc(26 * var(--raya-wide-unit))); }
+  .save { background: linear-gradient(90deg,#ff641f,#ff9010); }
   .notice { grid-column: 1 / -1; }
-  .save { grid-column: 1; margin: 0; }
-  .reset { grid-column: 2; grid-row: auto; border: 1px solid #ffffff1a; border-radius: 14px; }
-  .voices label { min-block-size: 70px; }
-  .header h2 { font-size: max(24px, calc(32 * var(--raya-wide-unit))); line-height: 1.5; }
-  .header p, .voices small, .toggle small { font-size: max(12px, calc(17 * var(--raya-wide-unit))); line-height: 1.6; }
-  .sheet legend, .voices label, .sample, .toggle { font-size: max(15px, calc(22 * var(--raya-wide-unit))); line-height: 1.5; }
-  .speeds label { font-size: max(13px, calc(18 * var(--raya-wide-unit))); line-height: 1.5; }
-  .toggle { min-block-size: max(48px, calc(70 * var(--raya-wide-unit))); }
-  .save, .reset { min-block-size: max(44px, calc(64 * var(--raya-wide-unit))); font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
 }

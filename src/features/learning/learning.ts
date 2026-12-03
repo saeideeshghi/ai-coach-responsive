@@ -3,6 +3,8 @@ export type Lesson = { id: string; title: string; summary?: string }
 export type Course = {
   id: string
   title: string
+  englishTitle?: string
+  description?: string
   instructor?: string
   subtitle: string
   image: string

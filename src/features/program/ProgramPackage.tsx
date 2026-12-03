@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { demoSystems } from '../../fixtures/program'
 import { ProgramLettering } from './ProgramLettering'
+import { ProgramSystemIcon } from './ProgramSystemIcon'
 import styles from './ProgramPackage.module.css'
 
 export function ProgramPackage({ contents, onBack, onContents, onSystem, onCheckout }: {
@@ -38,8 +39,8 @@ export function ProgramPackage({ contents, onBack, onContents, onSystem, onCheck
           <section className={styles.systems}>
             <h2>بستهٔ جامع هفت سیستم</h2>
             <p className={styles.caption}><span>۴۵ زیرسیستم با همراهی کوچ</span><span>تعرفه – تومان</span></p>
-            <ol>{demoSystems.map(({ title }, index) => <li key={title}>
-              <span>{new Intl.NumberFormat('fa').format(index + 1)}. {title}</span><span>—</span>
+            <ol>{demoSystems.map(({ id, title }, index) => <li key={id}>
+              <span><ProgramSystemIcon id={id} className={styles.systemIcon} />{new Intl.NumberFormat('fa').format(index + 1)}. {title}</span><span>—</span>
             </li>)}</ol>
             <button type="button" className={styles.details} onClick={onContents}>
               <ProgramChevron />جزئیات هفت سیستم و زیرسیستم‌ها

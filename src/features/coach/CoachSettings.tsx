@@ -101,6 +101,7 @@ export function CoachSettings({ preferences, defaults, voices, onClose, onSave }
             </svg>
           </button>
         </header>
+        <div className={styles.voiceColumn}>
         <fieldset>
           <legend>صدای کوچ</legend>
           <div className={styles.voices}>
@@ -120,6 +121,8 @@ export function CoachSettings({ preferences, defaults, voices, onClose, onSave }
         {!voice?.sampleUrl && <p className={styles.notice} role="status">نمونهٔ صدای دوم در دمو موجود نیست.</p>}
         <audio ref={audio} preload="none" onPlaying={() => setSamplePlaying(true)}
           onPause={() => setSamplePlaying(false)} onEnded={() => setSamplePlaying(false)} />
+        </div>
+        <div className={styles.playbackColumn}>
         <fieldset>
           <legend>سرعت صحبت کوچ</legend>
           <div className={styles.speeds}>
@@ -142,9 +145,12 @@ export function CoachSettings({ preferences, defaults, voices, onClose, onSave }
           <input type="checkbox" role="switch" aria-label="نمایش متن مکالمه"
             checked={draft.transcript} onChange={(event) => update({ ...draft, transcript: event.target.checked })} />
         </label>
+        </div>
         {error && <p className={styles.notice} role="alert">{error}</p>}
+        <div className={styles.footer}>
         <button type="button" className={styles.save} disabled={saving} onClick={() => void save()}>ذخیره تنظیمات</button>
         <button ref={restore} type="button" className={styles.reset} disabled={saving} onClick={() => update(defaults)}>بازگرداندن تنظیمات پیش‌فرض</button>
+        </div>
       </section>
     </div>
   )

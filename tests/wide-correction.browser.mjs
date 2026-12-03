@@ -10,7 +10,8 @@ try {for(const engine of [chromium,firefox]) {
  const field=page.getByRole('textbox',{name:'توضیح شما'})
  await field.fill('اصلاحیهٔ آزمایشی برای بررسی نمای دسکتاپ')
  const dialog=page.getByRole('dialog',{name:'ثبت نکته دربارهٔ جمع‌بندی'})
- const bounds=await dialog.boundingBox();assert.ok(Math.abs(bounds.width-1040)<2)
+ // Desktop frame 28 specifies a 1060.85px correction panel at 1672px.
+ const bounds=await dialog.boundingBox();assert.ok(Math.abs(bounds.width-1060.85)<2)
  assert.ok(bounds.y>=0 && bounds.y+bounds.height<=942)
  await page.getByRole('button',{name:'ثبت یادداشت',exact:true}).click()
  await page.waitForURL('**/saved')

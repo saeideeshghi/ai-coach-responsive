@@ -34,7 +34,7 @@ export function CoachComplete({ onSummary, onLater }: { onSummary: () => void; o
         <button type="button" className={styles.close} aria-label="بستن پنجره" onClick={() => exit(onLater)}>×</button>
         <img className={styles.badge} src={badge} alt="" width="68" height="68" />
         <h2 tabIndex={-1} ref={title} id="coach-end-title">جلسهٔ رایگان شما به پایان رسید.</h2>
-        <p>گفت‌وگوی شما با کوچ به پایان رسید. جمع‌بندی جلسه و پیشنهادهای مسیر بعدی آمادهٔ بررسی است.</p>
+        <p>گفت‌وگوی شما با کوچ <span className={styles.desktopQualifier}>با موفقیت </span>به پایان رسید. جمع‌بندی جلسه و پیشنهادهای مسیر بعدی آمادهٔ بررسی است.</p>
         <div className={styles.actions}>
           <button type="button" onClick={() => exit(onSummary)}>مشاهدهٔ جمع‌بندی جلسه</button>
           <button type="button" onClick={() => exit(onLater)}>بعداً انجام می‌دهم</button>

@@ -79,7 +79,7 @@
 .card ul { list-style: none; padding: 0; margin: 8px 0 0; }
 .card li { padding: 6.5px 6px; border-block-start: 1px solid #28292c; font: 500 12.5px / 23px var(--raya-font-family); }
 @container (max-width: 355px) {
-  .success { min-block-size: 83px; gap: 20px; }
+  .success { min-block-size: 83px; gap: calc(20 * var(--raya-wide-unit)); }
   .card { margin-block-start: 11px; }
   .card li { padding-block: 4px; line-height: 20px; }
   .actions { inline-size: calc(100% - 40px); }
@@ -102,8 +102,13 @@
   .success h2, .card h2 { font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
   .card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
   .card li { font-size: max(13px, calc(17 * var(--raya-wide-unit))); }
-  .actions { inline-size: min(800px, 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 10px; gap: 20px; }
+  .actions { inline-size: min(calc(856 * var(--raya-wide-unit)), 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 10px; gap: calc(20 * var(--raya-wide-unit)); }
   .actions > button:only-child { grid-column: 1 / -1; }
-  .actions button, .actions button + button { min-block-size: max(44px, calc(74 * var(--raya-wide-unit))); font-size: max(16px, calc(24 * var(--raya-wide-unit))); }
+  .actions button, .actions button + button { min-block-size: max(44px, calc(74 * var(--raya-wide-unit))); border-radius: calc(20 * var(--raya-wide-unit)); font-size: max(16px, calc(24 * var(--raya-wide-unit))); }
   .wait { margin: 12px 0 0; font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
+}
+
+@media (min-width: 600px) {
+ .actions button svg { display: none; }
+ .actions button + button { border-color: #d9cbc180; background: #211e1d70; }
 }

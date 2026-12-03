@@ -396,3 +396,26 @@
 @media (600px <= width < 1000px) {
  .reportDetails { grid-template-columns: 1fr; }
 }
+
+@media (min-width: 1000px) {
+ .filters[data-appearance='notification'] { inline-size: min(571px,100%); gap: 10px; }
+ .filters[data-appearance='notification'] button { min-block-size: 58px; border-radius: 30px; font-size: max(20px,calc(26 * var(--raya-wide-unit))); }
+ .notification { min-block-size: calc(100 * var(--raya-wide-unit)); grid-template-columns: 50px minmax(0,1fr) 180px; padding: 8px 16px; gap: 14px; border-radius: 20px; border-color: #ffffff3b; background: linear-gradient(140deg,#ffffff02,#ffffff06); }
+ .notificationCopy strong { font-size: max(24px,calc(34 * var(--raya-wide-unit))); line-height: 1.25; }
+ .notificationCopy > span { font-size: max(18px,calc(26 * var(--raya-wide-unit))); line-height: 1.45; }
+ .notificationIcon { inline-size: 50px; block-size: 50px; border-radius: 16px; }
+ .notification > small { font-size: max(17px,calc(24 * var(--raya-wide-unit))); align-self: center; justify-self: center; }
+ .reportBanner { min-block-size: 108px; box-sizing: border-box; padding: 14px 28px; display: grid; align-content: center; border-radius: 22px; }
+ .reportBanner strong { font-size: max(24px,calc(32 * var(--raya-wide-unit))); }
+ .reportBanner p { font-size: max(18px,calc(24 * var(--raya-wide-unit))); }
+ .reportSystems { padding: 14px 24px; border: 1px solid #ffffff3b; border-radius: 22px; background: linear-gradient(135deg,#ffffff08,#ffffff03); }
+ .reportSystems h2 { font-size: max(23px,calc(30 * var(--raya-wide-unit))); margin: 0 6px 6px; }
+ .reportSystems ul { border: 0; border-radius: 0; padding: 0; background: transparent; }
+ .reportSystems li { min-block-size: calc(51 * var(--raya-wide-unit)); font-size: max(21px,calc(28 * var(--raya-wide-unit))); }
+ .reportSystems li:first-child { border-block-start: 1px solid #ffffff20; }
+ .reportSystems small { font-size: max(19px,calc(26 * var(--raya-wide-unit))); }
+ .reportDetails { gap: 24px; }
+ .reportDetails > section { min-block-size: calc(270 * var(--raya-wide-unit)); border-color: #ffffff3b; background: linear-gradient(140deg,#ffffff08,#ffffff03); border-radius: 22px; padding: 22px 26px; }
+ .reportDetails .group h2 { font-size: max(24px,calc(32 * var(--raya-wide-unit))); }
+ .reportDetails :is(.reportCopy,.goals,.priorities,.priorities li) { font-size: max(19px,calc(26 * var(--raya-wide-unit))); }
+}

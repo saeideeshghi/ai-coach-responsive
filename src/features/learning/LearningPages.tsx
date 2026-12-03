@@ -57,7 +57,7 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
     <ScrollArea className={styles.scroll}>
       <div className={styles.catalog}>
         <header className={styles.courseHero}>
-          <CourseArtwork course={course} banner />
+          <div className={styles.heroArtwork}><CourseArtwork course={course} banner /></div>
           <Back onClick={onBack} />
           <div>
             <h1 ref={title} tabIndex={-1}>{course.title}</h1>
@@ -67,11 +67,12 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
         <section className={styles.featured} aria-label="دورهٔ منتخب">
           <div className={styles.featureSummary}>
             <CourseArtwork course={course} className={styles.featureImage} />
-            <div className={styles.featureCopy}>
+            <div className={styles.featureCopy} data-english={Boolean(course.englishTitle) || undefined}>
               <span className={styles.badge}>{stateLabel}</span>
               <h2>{course.title}</h2>
               {course.instructor && <span className={styles.instructor} lang="en">{course.instructor}</span>}
-              <p>{course.subtitle}</p>
+              {course.englishTitle && <span className={styles.courseEnglish} lang="en" dir="ltr">{course.englishTitle}</span>}
+              <p data-description={Boolean(course.description) || undefined}><span className={styles.mobileCopy}>{course.subtitle}</span>{course.description && <span className={styles.desktopCopy}>{course.description}</span>}</p>
             </div>
           </div>
           <div className={styles.metadata}>
@@ -95,7 +96,8 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
           {items.map(item => <li key={item.id}>
             <button type="button" className={styles.courseCard} onClick={() => onCourse(item.id)}>
               <CourseArtwork course={item} />
-              <span className={styles.cardCopy}><strong>{item.title}</strong><small>{item.subtitle}</small>
+              <span className={styles.cardCopy}><strong>{item.title}</strong><small className={item.englishTitle ? styles.instructorSubtitle : undefined}>{item.subtitle}</small>
+                {item.englishTitle && <span className={styles.courseEnglish} lang="en" dir="ltr">{item.englishTitle}</span>}
                 <span>▷　 جلسه {number(1)} از {number(item.lessons.length)}</span>
               </span><ProgramChevron />
             </button>
@@ -155,6 +157,7 @@ export function LessonPage({ course, lessonId, progress, canWatch, nav, onBack, 
     <ScrollArea className={styles.scroll} contentClassName={styles.lessonBody}>
       <header className={styles.lessonHero} data-locked={!sample || undefined}>
         <Back onClick={onBack} />
+        <p className={styles.lessonBreadcrumb}>{course.title}</p>
         <h1 className={styles.videoTitle} ref={title} tabIndex={-1}>{lesson.title}</h1>
         {sample ? <>
           <LessonPlayer ref={player} sample={sample} initial={initial} playing={playing} onPlayingChange={setPlaying} onProgress={(seconds, ended) => {

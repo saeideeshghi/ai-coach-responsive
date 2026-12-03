@@ -206,3 +206,44 @@
  .sessionOverview .sessionIdentity { border: 0; background: none; }
  .page[data-view='calendar'] .heading { padding-block-start: 14px; }
 }
+
+/* Desktop record families retain their reference gutters and type hierarchy;
+   scrolling remains inside RecordPage for shorter windows and larger text. */
+@media (min-width: 1000px) {
+ .page { background: radial-gradient(ellipse at left bottom,#59281735,transparent 45%),#0b0c10; }
+ .heading { padding: calc(30 * var(--raya-wide-unit)) calc(96 * var(--raya-wide-unit)) calc(28 * var(--raya-wide-unit)) calc(62 * var(--raya-wide-unit)); }
+ .page[data-view] .heading:not([data-history]) { padding-block-start: 30px; }
+ .heading .back { inset-inline-start: 54px; inset-block-start: 40px; }
+ .heading h1 { font-size: calc(42 * var(--raya-wide-unit)); }
+ .heading p { font-size: max(15px, calc(26 * var(--raya-wide-unit))); }
+ .content { inline-size: 100%; padding-inline: max(24px, calc(82 * var(--raya-wide-unit))); }
+ .page[data-view='calendar'] .heading { padding-block-start: 60px; padding-inline: 54px; padding-block-end: 22px; }
+ .page[data-view='calendar'] .heading .back { inset-inline-start: 12px; inset-block-start: 76px; }
+ .page[data-view='calendar'] .content { padding-inline: 42px; }
+ .page[data-view='session'] .content { padding-inline: max(24px,calc(63 * var(--raya-wide-unit))); gap: 24px; }
+ .page[data-view='session'] .heading { padding-block-start: 42px; padding-block-end: 54px; }
+ .sessionOverview { padding: 16px 36px; border-color: #ffffff40; border-radius: 22px; min-block-size: calc(151 * var(--raya-wide-unit)); }
+ .sessionOverview > section { padding: 0; }
+ .sessionOverview .sessionIdentity { border-inline-start: 1px solid #ffffff30; padding-inline-start: 30px; }
+ .sessionOverview, .page[data-view='session'] .content > section { font-size: max(16px,calc(28 * var(--raya-wide-unit))); line-height: 1.7; }
+ .sessionIdentity strong { font-size: max(16px,calc(28 * var(--raya-wide-unit))); }
+ .sessionIdentity small { font-size: max(14px,calc(24 * var(--raya-wide-unit))); }
+ .sessionIdentity img { inline-size: 84px; block-size: 84px; }
+ .page[data-view='session'] .content > section { padding: 16px 26px; border-color: #ffffff40; background: linear-gradient(140deg,#ffffff08,#ffffff03); border-radius: 24px; }
+ .page[data-view='session'] .content > section h2 { font-size: max(17px,calc(30 * var(--raya-wide-unit))); }
+ .page[data-view='session'] .content > section li { font-size: max(16px,calc(27 * var(--raya-wide-unit))); min-block-size: 64px; }
+ .page:is([data-view='session'],[data-view='account-edit']) .footer { padding-inline: max(24px,calc(82 * var(--raya-wide-unit))); inline-size: 100%; grid-template-columns: minmax(0,489px) minmax(0,309px); gap: 24px; }
+ .page[data-view='session'] .footer { padding-inline: max(24px,calc(63 * var(--raya-wide-unit))); grid-template-columns: minmax(0,527px); }
+ .page:is([data-view='session'],[data-view='account-edit']) .footer > button { border-radius: 20px; font-size: max(17px,calc(32 * var(--raya-wide-unit))); }
+ .page[data-view='notifications'] .content { gap: 8px; }
+ .page[data-view='notifications'] .content [role='group'] { inline-size: min(571px,100%); }
+ .page[data-view='notifications'] .heading { padding-block-end: 30px; }
+ .page[data-view='notifications'] .footer { inline-size: 100%; padding-inline: max(24px,calc(82 * var(--raya-wide-unit))); justify-items: end; }
+ .page[data-view='notifications'] .footer > button { inline-size: min(345px,100%); border-radius: 20px; }
+ .page:is([data-view='report'],[data-view='report-details']) .content { gap: 22px; }
+ .page:is([data-view='report'],[data-view='report-details']) .footer { inline-size: 100%; padding-inline: max(24px,calc(82 * var(--raya-wide-unit))); }
+ .reportFooter { grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 20px; }
+ .reportSummaryAction { border-color: #ffffff40; border-radius: 22px; background: linear-gradient(135deg,#ffffff08,#ffffff02); }
+ .reportSummaryAction strong { font-size: max(22px,calc(30 * var(--raya-wide-unit))); }
+ .reportSummaryAction span { font-size: max(17px,calc(23 * var(--raya-wide-unit))); }
+}

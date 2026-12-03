@@ -493,15 +493,19 @@
     background-image: linear-gradient(#08090991, #08090991), url('../../assets/desktop/auth-background.webp');
   }
 }
-@media (min-width: 1000px) and (min-height: 800px) {
+@media (min-width: 1000px) {
+  .screen[data-mode='signin'] .header h1 { font-size: calc(51 * var(--raya-wide-unit)); line-height: calc(64 * var(--raya-wide-unit)); }
+  .screen[data-mode='recovery'] .header h1 { font-size: calc(52 * var(--raya-wide-unit)); line-height: calc(64 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .form { gap: calc(22 * var(--raya-wide-unit)); margin-block-start: calc(68 * var(--raya-wide-unit)); }
   .screen[data-mode='recovery'] .form { margin-block-start: calc(65 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .divider { margin-block-start: calc(36 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .note { margin-block-start: calc(32 * var(--raya-wide-unit)); }
 }
 
-@media (min-width: 1000px) and (min-height: 800px) {
-  .screen:is([data-mode]) { padding-block-start: calc(115 * var(--raya-wide-unit)); padding-inline: 8.15% 52.49%; --raya-field-height: calc(70 * var(--raya-wide-unit)); --raya-field-font: calc(26 * var(--raya-wide-unit)); }
+@media (min-width: 1000px) {
+  .screen:is([data-mode]) { background-size: 101.877% 102.125%; background-position: left top; padding-block-start: calc(115 * var(--raya-wide-unit)); padding-inline: 8.15% 52.49%; --raya-field-height: calc(70 * var(--raya-wide-unit)); --raya-field-font: calc(26 * var(--raya-wide-unit)); }
+  .screen[data-mode='signin'] .header h1 { font-size: calc(51 * var(--raya-wide-unit)); line-height: calc(64 * var(--raya-wide-unit)); }
+  .screen[data-mode='recovery'] .header h1 { font-size: calc(52 * var(--raya-wide-unit)); line-height: calc(64 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .form { gap: calc(22 * var(--raya-wide-unit)); margin-block-start: calc(63 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .textButton { min-block-size: calc(50 * var(--raya-wide-unit)); font-size: calc(26 * var(--raya-wide-unit)); }
   .screen[data-mode='signin'] .primary { min-block-size: calc(77 * var(--raya-wide-unit)); font-size: calc(32 * var(--raya-wide-unit)); }

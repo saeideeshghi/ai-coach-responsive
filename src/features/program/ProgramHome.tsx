@@ -112,7 +112,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
             <h1>سامان عزیز<br /><span>خوش آمدید!</span></h1>
             <p>{introduction}</p>
             <button type="button" className={styles.coach} onClick={programComplete ? () => openRecords('report') : active ? onOpenAction : onOpenCoach}>
-              <span className={styles.coachIcon}>{active && !actionUnderReview && !programComplete && !oneSystem && !returning ? <img src={actionClock} alt="" width="42" height="42" /> : completed ? <DocumentIcon /> : <VoiceWave />}</span>
+              <span className={styles.coachIcon}>{active && !actionUnderReview && !programComplete && !oneSystem && !returning ? <><img src={actionClock} alt="" width="42" height="42" /><span className={styles.desktopVoice}><VoiceWave /></span></> : completed ? <DocumentIcon /> : <VoiceWave />}</span>
               <span className={styles.coachLabel}>{title}</span><ProgramChevron />
             </button>
           </header>
@@ -129,7 +129,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
                 aria-current={!programComplete && index === (active ? 1 : 0) ? 'step' : undefined}>
                 <span className={styles.marker} data-completed={programComplete || (completed && index === 0) || (active && index === 1)}
                   aria-hidden="true">
-                  {(programComplete || (completed && index === 0) || (active && index === 1)) && <svg viewBox="0 0 12 12" width="10" height="10" fill="none">
+                  {(programComplete || index === 0 || (active && index === 1)) && <svg className={index === 0 && !completed && !programComplete ? styles.currentCheck : undefined} viewBox="0 0 12 12" width="10" height="10" fill="none">
                     <path d="m2 6 2.5 2.5L10 3" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>}
                 </span>{milestone}
@@ -160,7 +160,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               <strong>مبانی سیستم مدیریت کسب‌وکار</strong>
               {!oneSystem && <>
                 <p>زیرسیستم · توافق‌نامه‌های نقش، مسئولیت و نتایج مورد انتظار</p>
-                <small>{progress.completed.toLocaleString('fa-IR')} از {progress.total.toLocaleString('fa-IR')} اقدام این زیرسیستم انجام شده</small>
+                <small>{progress.completed.toLocaleString('fa-IR')} از {progress.total.toLocaleString('fa-IR')} اقدام <span className={styles.mobileQualifier}>این زیرسیستم </span>انجام شده</small>
               </>}
             </section>
             <section>

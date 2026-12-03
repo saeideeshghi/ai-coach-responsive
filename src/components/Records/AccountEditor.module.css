@@ -16,3 +16,10 @@
 @media (600px <= width < 900px) {
   .form > section { grid-template-columns: 1fr; padding: 18px; }
 }
+
+@media (min-width: 1000px) {
+  .form { gap: 0; }
+  .form > section { padding: 16px 30px 90px; gap: 26px 50px; border-color: #ffffff40; background: linear-gradient(145deg,#ffffff02,#ffffff05); border-radius: 22px; }
+  .form > section > h2 { font-size: max(24px, calc(32 * var(--raya-wide-unit))); line-height: 1.5; }
+  .form > p { position: relative; margin: -64px 32px 26px; font-size: max(17px, calc(24 * var(--raya-wide-unit))); line-height: 1.6; pointer-events: none; }
+}

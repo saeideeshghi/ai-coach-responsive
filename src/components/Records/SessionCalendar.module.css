@@ -129,3 +129,29 @@
   .days button { font-size: max(14px, calc(20 * var(--raya-wide-unit))); }
   .month h2 { font-size: max(16px, calc(23 * var(--raya-wide-unit))); }
 }
+
+/* The supplied desktop calendar uses a larger month surface and a separate
+   selected-day panel. Sizes follow the reference canvas without scaling mobile. */
+@media (min-width: 1000px) {
+  .calendar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: max(20px, calc(30 * var(--raya-wide-unit))) 20px; }
+  .stats { min-block-size: calc(70 * var(--raya-wide-unit)); font-size: max(20px, calc(30 * var(--raya-wide-unit))); border-color: #ffffff38; border-radius: 22px; background: linear-gradient(140deg,#ffffff06,#ffffff02); }
+  .stats svg { display: none; }
+  .month { min-block-size: calc(593 * var(--raya-wide-unit)); padding: max(16px, calc(22 * var(--raya-wide-unit))) max(14px, calc(25 * var(--raya-wide-unit))); gap: 18px; border: 1px solid #ffffff3b; border-radius: 22px; background: linear-gradient(145deg,#ffffff08,#ffffff02); }
+  .month header { min-block-size: 46px; }
+  .month h2 { font-size: max(24px, calc(34 * var(--raya-wide-unit))); }
+  .month header button { inline-size: 52px; block-size: 48px; border-radius: 14px; }
+  .days { gap: 6px; }
+  .weekday { font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
+  .days :is(button,.blank) { min-block-size: max(48px, calc(76 * var(--raya-wide-unit))); border-radius: 13px; }
+  .days button { font-size: max(22px, calc(32 * var(--raya-wide-unit))); background: #111214; border-color: #ffffff1a; }
+  .days button::after { inline-size: 10px; block-size: 10px; }
+  .legend { margin: 0; font-size: max(16px, calc(23 * var(--raya-wide-unit))); text-align: start; }
+  .results { min-block-size: calc(593 * var(--raya-wide-unit)); box-sizing: border-box; padding: 18px 22px; gap: 24px; border: 1px solid #ffffff3b; border-radius: 22px; background: linear-gradient(145deg,#ffffff08,#ffffff02); }
+  .result { min-block-size: 46px; padding-block-end: 16px; border-block-end: 1px solid #ffffff26; font-size: max(22px, calc(32 * var(--raya-wide-unit))); }
+  .result small { font-size: max(16px, calc(23 * var(--raya-wide-unit))); }
+  .session { min-block-size: calc(173 * var(--raya-wide-unit)); padding: 16px 24px; gap: 4px 12px; border-radius: 20px; border-color: #ffffff40; background: linear-gradient(135deg,#ffffff05,#ffffff02); }
+  .session strong { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.4; }
+  .session small { font-size: max(17px, calc(24 * var(--raya-wide-unit))); }
+  .session span { font-size: max(13px, calc(19 * var(--raya-wide-unit))); padding: 8px 14px; border-radius: 24px; }
+  .session em { padding-block-start: 10px; font-size: max(18px, calc(24 * var(--raya-wide-unit))); }
+}
