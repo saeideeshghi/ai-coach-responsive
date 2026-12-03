@@ -154,9 +154,21 @@ function Tracking({ action, titles, active, status, covered, nav, onHome, onOpen
           <ol>
             {titles.map((label, index) => {
               const state = index < doneCount ? 'done' : index === actionIndex ? 'current' : 'upcoming'
-              const content = <><span className={styles.rowStatus} data-indicator={state === 'current' && (!needsReview || revision) ? (nextAvailable || revision ? 'outline' : 'filled') : undefined} aria-hidden="true">
-                {state === 'done' ? '✓' : state === 'upcoming' ? <ActionBadge kind="lock" /> : underReview ? <ActionBadge kind="clock" /> : null}
-              </span><span>{label}<small>{state === 'done' ? 'تکمیل شد' : state === 'upcoming' ? 'پیش‌رو' : revision ? 'نیازمند اصلاح' : underReview ? 'در بررسی' : 'در جریان'}</small></span><ConversationIcon /></>
+              const indicator = state === 'current' && (!needsReview || revision)
+                ? (nextAvailable || revision ? 'outline' : 'filled') : undefined
+              const statusLabel = state === 'done' ? 'تکمیل شد' : state === 'upcoming' ? 'پیش‌رو'
+                : revision ? 'نیازمند اصلاح' : underReview ? 'در بررسی' : 'در جریان'
+              const content = <>
+                <span className={styles.rowIndex} aria-hidden="true">{fa(index + 1)}</span>
+                <span className={styles.rowStatus} data-indicator={indicator} aria-hidden="true">
+                  {state === 'done' ? '✓' : state === 'upcoming' ? <ActionBadge kind="lock" />
+                    : underReview ? <ActionBadge kind="clock" /> : null}
+                </span>
+                <span className={styles.rowLabel}>
+                  <span className={styles.rowTitle}>{label}</span><small>{statusLabel}</small>
+                </span>
+                <ConversationIcon />
+              </>
               return <li key={label} data-state={state}>
                 {state === 'current' ? <button type="button" onClick={openAction}>{content}</button>
                   : <div>{content}</div>}

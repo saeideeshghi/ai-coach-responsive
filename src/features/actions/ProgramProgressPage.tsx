@@ -20,8 +20,9 @@ export function ProgramProgressPage({ scenario, overview, nav, onTracking, onRep
   const ordered = (overview || done === 1) && !complete
     ? [...systems].sort((a, b) => Number(b.id === 'management') - Number(a.id === 'management'))
     : systems
-  return <section className={styles.screen} data-tracking="" data-program-complete={complete || undefined}>
-    <ScrollArea className={styles.body}>
+  return <section className={styles.screen} data-tracking="" data-program-progress=""
+    data-overview={overview && done === 0 || undefined} data-program-complete={complete || undefined}>
+    <ScrollArea className={styles.body + ' ' + progress.body}>
       <header className={styles.trackingHeader}><h1>پیگیری</h1><p>مسیر اجرای برنامهٔ کوچینگ</p></header>
       <div className={progress.sections}>
         <section className={progress.banner} data-completed={complete || undefined}>
@@ -41,7 +42,8 @@ export function ProgramProgressPage({ scenario, overview, nav, onTracking, onRep
       </div>
     </ScrollArea>
     <footer className={progress.footer}>
-      <button type="button" className={done && !complete ? styles.secondary : styles.primary} onClick={complete ? onReport : onTracking}>
+      <button type="button" data-state={complete ? 'complete' : done ? 'partial' : 'current'}
+        className={done && !complete ? styles.secondary : styles.primary} onClick={complete ? onReport : onTracking}>
         {complete ? 'مشاهدهٔ گزارش نهایی' : done ? 'بازگشت به برنامه' : 'بازگشت به اقدام جاری'}<ProgramChevron />
       </button>
     </footer>

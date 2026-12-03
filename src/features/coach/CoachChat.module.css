@@ -13,7 +13,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.srOnly {
+.srOnly, .typingLabel {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -183,15 +183,25 @@
 }
 
 @media (min-width: 600px) {
-  .chat { inset: auto 0 max(20px, calc(50 * var(--raya-wide-unit))); inline-size: min(720px, calc(100% - 48px)); margin-inline: auto; gap: 10px; }
-  .log { block-size: min(330px, max(80px, calc(var(--raya-surface-height) - 180px))); }
-  .logView { background: linear-gradient(#18171740, #0b0c10a8); padding: 18px; }
-  .bubble { inline-size: min(530px, 100%); padding: 10px 16px; border-radius: 18px; }
-  .message[data-author='user'] .bubble { inline-size: min(450px, calc(100% - 40px)); }
-  .bubble p { font-size: max(13px, calc(17 * var(--raya-wide-unit))); line-height: 1.65; }
-  .bubble header { font-size: 11px; }
-  .composer { min-block-size: 50px; border-radius: 28px; }
-  .composer input { font-size: 15px; }
-  .composer input::placeholder { font-size: 13px; }
-  .composer button { inline-size: 34px; block-size: 34px; }
+  .chat { inset: auto calc(14 * var(--raya-wide-unit)) max(20px,calc(57 * var(--raya-wide-unit))) 0; inline-size: min(calc(780 * var(--raya-wide-unit)),calc(100% - 48px)); margin-inline: auto; gap: calc(10 * var(--raya-wide-unit)); }
+  .log { block-size: min(calc(300 * var(--raya-wide-unit)),max(80px,calc(var(--raya-surface-height) - 200px))); }
+  .logView { padding: calc(4 * var(--raya-wide-unit)) 0 calc(4 * var(--raya-wide-unit)); border-radius: 0; background: transparent; }
+  .logContents { gap: calc(17 * var(--raya-wide-unit)); }
+  .message, .message[data-author='coach'] { margin-inline-start: 0; gap: calc(22 * var(--raya-wide-unit)); }
+  .avatar { inline-size: calc(44 * var(--raya-wide-unit)); block-size: calc(44 * var(--raya-wide-unit)); }
+  .avatar svg { inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); }
+  .bubble { position: relative; inline-size: min(calc(714 * var(--raya-wide-unit)),calc(100% - 66 * var(--raya-wide-unit))); padding: calc(12 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)) calc(22 * var(--raya-wide-unit)); border-radius: calc(23 * var(--raya-wide-unit)); border-color: #b0a7a333; background: #171617d4; }
+  .message[data-author='user'] { margin-block-end: calc(14 * var(--raya-wide-unit)); }
+  .message[data-author='user'] .bubble { inline-size: min(calc(504 * var(--raya-wide-unit)),calc(100% - 66 * var(--raya-wide-unit))); }
+  .bubble p { margin-block-start: calc(10 * var(--raya-wide-unit)); font-size: max(14px,calc(20 * var(--raya-wide-unit))); line-height: 1.5; }
+  .bubble header { font-size: max(11px,calc(14 * var(--raya-wide-unit))); line-height: calc(22 * var(--raya-wide-unit)); color: #b8ada6; }
+  .bubble header time { display: none; }
+  .message[data-author='user'] .bubble header time { position: absolute; display: block; inset-block-start: calc(100% + 4 * var(--raya-wide-unit)); inset-inline-end: calc(12 * var(--raya-wide-unit)); }
+  .typing { display: flex; align-items: center; gap: calc(24 * var(--raya-wide-unit)); align-self: end; margin-block-start: calc(10 * var(--raya-wide-unit)); padding: 0 calc(32 * var(--raya-wide-unit)); border: 0; background: transparent; }
+  .typingLabel { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; font-size: max(12px,calc(16 * var(--raya-wide-unit))); line-height: 1.5; }
+  .composer { min-block-size: max(52px,calc(78 * var(--raya-wide-unit))); margin-inline: 0 calc(4 * var(--raya-wide-unit)); padding: calc(10 * var(--raya-wide-unit)) calc(12 * var(--raya-wide-unit)); gap: calc(12 * var(--raya-wide-unit)); border-radius: calc(39 * var(--raya-wide-unit)); border-color: #b8afa82b; background: #161417f0; }
+  .composer input, .composer input::placeholder { font-size: max(14px,calc(20 * var(--raya-wide-unit))); }
+  .composer button { inline-size: max(32px,calc(48 * var(--raya-wide-unit))); block-size: max(32px,calc(48 * var(--raya-wide-unit))); }
+  .composer button:first-child { border: 0; background: transparent; }
+  .composer button img { inline-size: max(20px,calc(24 * var(--raya-wide-unit))); block-size: max(20px,calc(24 * var(--raya-wide-unit))); }
 }

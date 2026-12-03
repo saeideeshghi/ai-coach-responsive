@@ -8,6 +8,7 @@ import { ProgramChevron } from '../../components/ProgramChevron'
 import { alerts, preferences, records } from '../../fixtures/records'
 import avatar from '../../assets/coach/summary-profile.png'
 import { RecordPage } from './RecordPage'
+import { AccountIcon } from './AccountIcon'
 import styles from './RecordPages.module.css'
 
 export type NotificationId = (typeof alerts)[number]['id']
@@ -48,25 +49,25 @@ export function AccountPage({ onBack, onEdit, onPassword, onLogout }: {
       <SecondaryButton onClick={() => setConfirm(false)}>انصراف</SecondaryButton>
     </div> : <SecondaryButton appearance="destructive" onClick={() => setConfirm(true)}>خروج از حساب</SecondaryButton>}>
     <section className={styles.accountIdentity}>
-      <button type="button" aria-label="ویرایش اطلاعات حساب" onClick={onEdit}>ویرایش</button>
+      <button type="button" aria-label="ویرایش اطلاعات حساب" onClick={onEdit}><AccountIcon name="edit" />ویرایش</button>
       <span><strong>{profile.name}</strong><small>{profile.job}</small></span><img src={avatar} alt="" width="50" height="50" />
     </section>
-    <RecordGroup title="اطلاعات حساب">
+    <RecordGroup title="اطلاعات حساب" icon={<AccountIcon name="user" />}>
       <dl className={styles.accountRows}>
         {([[ 'نام و نام خانوادگی', profile.name], ['ایمیل', profile.email], ['شماره همراه', profile.phone]] as const).map(([label, value]) => (
           <div key={label}><dt>{label}</dt><dd dir="auto">{value || '—'}</dd></div>
         ))}
       </dl>
     </RecordGroup>
-    <RecordGroup title="تنظیمات برنامه">
-      {preferences.map(({ key, label }) => <SettingsSwitch compact key={key} label={label} checked={settings[key]}
+    <RecordGroup title="تنظیمات برنامه" icon={<AccountIcon name="settings" />}>
+      {preferences.map(({ key, label }) => <SettingsSwitch compact key={key} label={label} icon={<AccountIcon name={key} />} checked={settings[key]}
         onChange={checked => setSettings(records.savePreferences({ ...settings, [key]: checked }))} />)}
     </RecordGroup>
-    <RecordGroup title="امنیت حساب">
-      <button className={styles.accountRowButton} type="button" onClick={onPassword}>تغییر رمز عبور<ProgramChevron /></button>
-      <SettingsSwitch compact label="ورود دومرحله‌ای" checked={false} disabled onChange={() => {}} />
+    <RecordGroup title="امنیت حساب" icon={<AccountIcon name="shield" />}>
+      <button className={styles.accountRowButton} type="button" onClick={onPassword}><span className={styles.accountRowLabel}><AccountIcon name="lock" />تغییر رمز عبور</span><ProgramChevron /></button>
+      <SettingsSwitch compact label="ورود دومرحله‌ای" icon={<AccountIcon name="security" />} checked={false} disabled onChange={() => {}} />
     </RecordGroup>
-    <RecordGroup title="دربارهٔ برنامه">
+    <RecordGroup title="دربارهٔ برنامه" icon={<AccountIcon name="info" />}>
       <dl className={styles.accountRows}><div><dt>نسخهٔ برنامه</dt><dd>۱٫۰٫۰</dd></div></dl>
       <details className={styles.about}><summary>قوانین و حریم خصوصی</summary><p>داده‌های این نسخهٔ آزمایشی در همان زبانهٔ مرورگر ذخیره می‌شوند.</p></details>
       <details className={styles.about}><summary>راهنمای استفاده</summary><p>از نوار اصلی می‌توانید به خانه، کوچینگ، آموزش، پیگیری و سوابق بروید.</p></details>

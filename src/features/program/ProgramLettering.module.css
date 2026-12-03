@@ -1,0 +1,5 @@
+.script {
+  color: inherit;
+  text-align: right;
+  font: 400 max(20px,calc(30 * var(--raya-wide-unit))) / 1 HerrVonMuellerhoff,cursive;
+}

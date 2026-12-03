@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80.6279 195.957 1326.79 130.638" preserveAspectRatio="none" fill="none">
+  <path d="M47.9746 220.452C193.921 160.237 242.911 182.69 326.6 238.823C403.146 290.874 455.197 321.492 631.762 341.905V352.111H47.9746V220.452Z" fill="url(#surface)"/>
+  <path d="M50.0156 219.431C195.962 157.174 250.055 183.709 326.6 238.822C399.063 287.811 459.279 322.512 624.618 341.904" stroke="url(#line)" stroke-width="3.06182"/>
+  <defs>
+    <linearGradient id="surface" x1="47.9746" y1="184.695" x2="136.699" y2="494.082" gradientUnits="userSpaceOnUse"><stop stop-color="#36886A" stop-opacity=".45"/><stop offset=".55" stop-color="#038A53" stop-opacity=".45"/><stop offset="1" stop-color="#0C291D" stop-opacity="0"/></linearGradient>
+    <linearGradient id="line" x1="50.0156" y1="183.48" x2="624.618" y2="183.48" gradientUnits="userSpaceOnUse"><stop stop-color="#36F0A5" stop-opacity=".2"/><stop offset=".43" stop-color="#90F8C7"/><stop offset="1" stop-color="#52C891" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>

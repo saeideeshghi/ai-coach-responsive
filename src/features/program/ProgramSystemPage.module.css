@@ -9,6 +9,7 @@
 }
 .board { display: contents; }
 .boardHeading { display: none; }
+.desktopIndex { display: none; }
 
 .subtitle + h2 { margin: 4px 0 0; font: 700 21px / 32px var(--raya-font-family); }
 
@@ -62,6 +63,8 @@
 }
 
 @media (min-width: 600px) {
+  .mobileIndex { display: none; }
+  .desktopIndex { display: contents; }
   .page { max-inline-size: 1448px; margin-inline: auto; }
   .page > header { flex: none; }
   .page > header h2 { font-size: max(21px, calc(30 * var(--raya-wide-unit))); }
@@ -96,26 +99,32 @@
 }
 
 @media (min-width: 1000px) {
- .page { padding-block-start: 0; }
- .page > header { margin-block-start: -8px; }
- .page > header h1 { font-size: max(28px, calc(44 * var(--raya-wide-unit))); }
+ .page { --system-board-height: 521; color: #f8f6f2; padding-block-start: 0; padding-block-end: calc(83 * var(--raya-wide-unit)); padding-inline: calc(30 * var(--raya-wide-unit)) calc(85 * var(--raya-wide-unit)); }
+ .page[data-system='leadership'] { --system-board-height: 540; }
+ .page[data-system='marketing'] { --system-board-height: 534; }
+ .page[data-system='management'] { --system-board-height: 536; }
+ .page > button { position: absolute; inset-block-start: 0; inset-inline-start: calc(12 * var(--raya-wide-unit)); }
+ .page > header { margin-block: calc(-4 * var(--raya-wide-unit)) 0; margin-inline: calc(56 * var(--raya-wide-unit)) calc(8 * var(--raya-wide-unit)); }
+ .page > header h1 { font-size: max(28px,calc(36.7 * var(--raya-wide-unit))); line-height: calc(56 * var(--raya-wide-unit)); }
  .page .mobileTitle { display: none; }
- .subtitle { min-block-size: calc(46 * var(--raya-wide-unit)); margin-block-start: 0; }
+ .subtitle { min-block-size: calc(46 * var(--raya-wide-unit)); margin-block-start: 0; color: #ff8a0a; }
  .subtitle svg { max-block-size: calc(46 * var(--raya-wide-unit)); inline-size: auto; }
- .board { display: block; margin-block-start: calc(24 * var(--raya-wide-unit)); padding: calc(24 * var(--raya-wide-unit)) calc(30 * var(--raya-wide-unit)); border: 1px solid #8e603c; border-radius: 25px; background: linear-gradient(#1b1b1c,#141617); box-shadow: 0 0 0 5px #ff81250a,inset 0 0 18px #ff81251c; }
- .boardHeading { display: grid; gap: 5px; padding-block-end: 20px; border-block-end: 1px solid #4239359e; }
- .boardHeading h2 { margin: 0; font-size: max(22px,calc(34 * var(--raya-wide-unit))); line-height: 1.5; }
- .boardHeading p { margin: 0; color: #b4aaa3; font-size: max(15px,calc(21 * var(--raya-wide-unit))); }
- .board .list { margin: 12px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; column-gap: calc(42 * var(--raya-wide-unit)); }
+ .board { box-sizing: border-box; display: flex; flex-direction: column; min-block-size: calc(var(--system-board-height) * var(--raya-wide-unit)); margin-block-start: calc(34 * var(--raya-wide-unit)); padding: calc(24 * var(--raya-wide-unit)) calc(52 * var(--raya-wide-unit)) calc(60 * var(--raya-wide-unit)) calc(36 * var(--raya-wide-unit)); border: 2px solid transparent; border-radius: calc(28 * var(--raya-wide-unit)); background: linear-gradient(#161719,#161719) padding-box,linear-gradient(#b96c26,#6c3625 50%,#9e5422) border-box; box-shadow: 0 0 0 5px #ff812514,inset 0 0 18px #ff81252b,0 0 18px #ff81252b; }
+ .boardHeading { display: grid; gap: 0; padding-block-end: 0; border-block-end: 1px solid #4239359e; }
+ .boardHeading h2 { margin: 0; font-size: max(22px,calc(32 * var(--raya-wide-unit))); line-height: calc(44 * var(--raya-wide-unit)); }
+ .boardHeading p { margin: 0; color: #b4aaa3; font-size: max(15px,calc(20 * var(--raya-wide-unit))); line-height: calc(26 * var(--raya-wide-unit)); }
+ .board .list { flex: 1; grid-template-rows: repeat(var(--system-rows),minmax(min-content,1fr)); margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; column-gap: calc(64 * var(--raya-wide-unit)); }
  .board[data-columns='1'] .list { grid-template-columns: minmax(0,1fr); }
- .list li { grid-column: var(--system-column); grid-row: var(--system-row); min-block-size: calc(78 * var(--raya-wide-unit)); grid-template-columns: 35px minmax(0,1fr); font-size: max(17px,calc(25 * var(--raya-wide-unit))); line-height: 1.5; }
+ .list li { grid-column: var(--system-column); grid-row: var(--system-row); min-block-size: 0; grid-template-columns: 55px minmax(0,1fr); font-size: max(17px,calc(22.7 * var(--raya-wide-unit))); line-height: 1.5; }
  .list li:nth-last-child(-n+2) { border-block-end: 1px solid #28292c; }
  .list li[data-column-end] { border-block-end: 0; }
- .list small { min-block-size: calc(32 * var(--raya-wide-unit)); }
+ .list small { min-block-size: calc(32 * var(--raya-wide-unit)); color: #c7c6c6; }
  .list small svg { max-block-size: calc(28 * var(--raya-wide-unit)); block-size: calc(28 * var(--raya-wide-unit)); inline-size: min(100%, 360px); }
  .subtitle svg { inline-size: min(100%, 520px); block-size: calc(46 * var(--raya-wide-unit)); }
  .index { font-size: max(18px,calc(28 * var(--raya-wide-unit))); }
- .footer { margin-block-start: calc(24 * var(--raya-wide-unit)); }
- .footer > button { max-inline-size: none; min-block-size: max(48px,calc(76 * var(--raya-wide-unit))); font-size: max(20px,calc(28 * var(--raya-wide-unit))); }
- .price { min-block-size: max(48px,calc(76 * var(--raya-wide-unit))); font-size: max(18px,calc(26 * var(--raya-wide-unit))); }
+ .footer { margin-block-start: auto; margin-inline-start: calc(6 * var(--raya-wide-unit)); padding-block-start: calc(8 * var(--raya-wide-unit)); }
+ .footer > button { max-inline-size: none; min-block-size: max(48px,calc(78 * var(--raya-wide-unit))); font-size: max(20px,calc(28 * var(--raya-wide-unit))); }
+ .footer > button svg { display: block; inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); inset-block-start: calc(50% - 12 * var(--raya-wide-unit)); left: calc(32 * var(--raya-wide-unit)); }
+ .price { box-sizing: border-box; min-block-size: max(48px,calc(78 * var(--raya-wide-unit))); padding-inline: calc(32 * var(--raya-wide-unit)); border-radius: calc(20 * var(--raya-wide-unit)); border-color: #8b6545; background: linear-gradient(#121315,#0c0e10); font-size: max(18px,calc(26 * var(--raya-wide-unit))); font-weight: 600; }
+ .price strong { font-size: max(20px,calc(32 * var(--raya-wide-unit))); font-weight: 700; }
 }

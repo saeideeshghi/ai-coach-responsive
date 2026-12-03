@@ -15,6 +15,12 @@
   color: var(--raya-field-placeholder);
   font-size: 12px;
 }
+.icon { display: none; }
+@media (min-width: 1000px) {
+  .label:has(.icon) { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: center; column-gap: 10px; }
+  .label:has(.icon) small { grid-column: 2; }
+  .icon { display: inline-flex; align-items: center; }
+}
 .row[data-compact='true'] {
   --track-width: 28px;
   --track-height: 16.54545px;

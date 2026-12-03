@@ -72,7 +72,8 @@
   background: var(--raya-program-action-fill);
 }
 
-.coachIcon:has(img) { border: 0; background: none; }
+.coachIcon[data-action] { border: 0; background: none; }
+.mobileCoachIcon { display: contents; }
 .coachIcon svg { inline-size: 22px; block-size: 22px; }
 .coachLabel { min-inline-size: 0; text-align: center; }
 .coach > svg { flex: none; }
@@ -272,7 +273,7 @@
 
 /* Desktop composition follows the 1672×941 handoff. Mobile rules above stay
    independent; wide-unit adapts geometry without changing shared page state. */
-.currentCheck, .desktopVoice { display: none; }
+.currentCheck, .desktopCoachIcon { display: none; }
 @media (min-width: 600px) {
   .screen { --raya-program-nav-clearance: 0px; background: #101113; }
   .homeBackground { padding: 0 calc(24 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit)); }
@@ -306,9 +307,11 @@
     line-height: 1.5;
   }
   .coachIcon { box-sizing: border-box; inline-size: max(42px, calc(71 * var(--raya-wide-unit))); block-size: max(42px, calc(71 * var(--raya-wide-unit))); border: 1px solid #ffbc66; background: linear-gradient(90deg, #ff6800, #ff8a00); box-shadow: 0 0 10px #ff78002b; }
-  .coachIcon:has(img) { border: 1px solid #ffbc66; background: linear-gradient(90deg, #ff6800, #ff8a00); }
+  .coachIcon[data-action] { border: 1px solid #ffbc66; background: linear-gradient(90deg, #ff6800, #ff8a00); }
   .coachIcon img { display: none; }
-  .desktopVoice { display: contents; }
+  .mobileCoachIcon { display: none; }
+  .desktopCoachIcon { display: contents; }
+  .desktopCoachIcon img { display: block; inline-size: max(22px,calc(30 * var(--raya-wide-unit))); block-size: max(22px,calc(30 * var(--raya-wide-unit))); }
   .mobileQualifier { display: none; }
   .coachIcon svg { inline-size: max(22px, calc(30 * var(--raya-wide-unit))); block-size: max(22px, calc(30 * var(--raya-wide-unit))); }
   .coach > svg { inline-size: max(14px, calc(18 * var(--raya-wide-unit))); block-size: max(14px, calc(18 * var(--raya-wide-unit))); color: #ff790a; }

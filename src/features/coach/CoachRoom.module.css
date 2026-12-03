@@ -309,6 +309,7 @@
 @media (min-width: 600px) {
   .desktopScene { display: block; position: absolute; inset: 0; pointer-events: none; }
   .desktopScene img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; }
+  .room[data-mode='chat'] .desktopScene img { object-position: center top; }
   .room[data-mode='chat'] :is(.video, .chatPoster) { block-size: 100%; object-position: center; }
   .bar { inset: calc(56 * var(--raya-wide-unit)) calc(57 * var(--raya-wide-unit)) auto; flex-direction: row; justify-content: space-between; }
   .back { inline-size: 28px; color: #161a1c; margin: 0; border: 0; border-radius: 0; background: transparent; }

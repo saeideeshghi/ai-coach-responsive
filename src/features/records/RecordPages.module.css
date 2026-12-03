@@ -99,6 +99,7 @@
 .accountIdentity button { min-block-size: 30px; padding-inline: 11px; border-radius: 18px; border: 1px solid #414145; background: #252528; color: inherit; cursor: pointer; }
 .accountIdentity span { text-align: center; }
 .accountRows { margin: 0; }
+.desktopAccountIcon, .page[data-view='account'] .content h2 > span[aria-hidden] { display: none; }
 .accountRows > div, .accountRowButton, .about summary { display: flex; justify-content: space-between; align-items: center; gap: 7px; min-block-size: 29px; padding: 0 9px; border-radius: 7px; background: #ffffff08; }
 .accountRows dd { margin: 0; overflow-wrap: anywhere; color: #b4aaa3; }
 .accountRowButton { border: 0; color: inherit; cursor: pointer; }
@@ -217,6 +218,26 @@
  .heading h1 { font-size: calc(42 * var(--raya-wide-unit)); }
  .heading p { font-size: max(15px, calc(26 * var(--raya-wide-unit))); }
  .content { inline-size: 100%; padding-inline: max(24px, calc(82 * var(--raya-wide-unit))); }
+ .page[data-view='account'] .heading { inline-size: 100%; padding: calc(8 * var(--raya-wide-unit)) calc(82 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .heading:not([data-history]) { padding-block-start: calc(8 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .heading p { font-size: max(16px,calc(24 * var(--raya-wide-unit))); }
+ .page[data-view='account'] .heading .back { inset-inline-start: calc(42 * var(--raya-wide-unit)); inset-block-start: calc(28 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .content { padding-inline: calc(45 * var(--raya-wide-unit)) calc(82 * var(--raya-wide-unit)); padding-block-end: 0; gap: calc(14.3 * var(--raya-wide-unit)) calc(22.5 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .content > section { border-color: #6e717569; border-radius: calc(20.41 * var(--raya-wide-unit)); background: linear-gradient(140deg,#ffffff02,#ffffff06); }
+ .page[data-view='account'] .content section:not(.accountIdentity) { gap: calc(5 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .content h2 { line-height: 1.3; }
+ .desktopAccountIcon { display: block; flex: none; inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .content h2 > span[aria-hidden] { display: inline-grid; background: transparent; color: #ff691b; }
+ .page[data-view='account'] .content h2 > span:has([data-icon='settings']) { color: inherit; }
+ .accountRowLabel { display: inline-flex; align-items: center; gap: calc(10 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .accountRows { gap: calc(5 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .accountIdentity { min-block-size: calc(103 * var(--raya-wide-unit)); padding-inline: calc(36 * var(--raya-wide-unit)) calc(22 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .accountIdentity button { display: inline-flex; align-items: center; justify-content: center; gap: calc(16 * var(--raya-wide-unit)); min-inline-size: calc(176 * var(--raya-wide-unit)); min-block-size: calc(54 * var(--raya-wide-unit)); padding-block: 0; border-radius: calc(20.41 * var(--raya-wide-unit)); background: transparent; }
+ .page[data-view='account'] .accountRows > div,
+ .page[data-view='account'] .accountRowButton,
+ .page[data-view='account'] .about summary { box-sizing: border-box; min-block-size: calc(45 * var(--raya-wide-unit)); border: 1px solid #ffffff14; border-radius: calc(13.78 * var(--raya-wide-unit)); background: #232325; }
+ .page[data-view='account'] .footer { inline-size: 100%; padding-inline: calc(82 * var(--raya-wide-unit)); padding-block-end: calc(64 * var(--raya-wide-unit)); }
+ .page[data-view='account'] .footer > button { inline-size: min(100%,calc(338 * var(--raya-wide-unit))); border-radius: calc(20.41 * var(--raya-wide-unit)); }
  .page[data-view='calendar'] .heading { padding-block-start: 60px; padding-inline: 54px; padding-block-end: 22px; }
  .page[data-view='calendar'] .heading .back { inset-inline-start: 12px; inset-block-start: 76px; }
  .page[data-view='calendar'] .content { padding-inline: 42px; }

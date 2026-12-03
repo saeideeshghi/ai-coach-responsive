@@ -121,6 +121,7 @@ function OrderReceipt({ onBack, onHome }: { onBack: () => void; onHome: () => vo
           <path d="m13 21 5 5 11-11" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h2>پرداخت با موفقیت انجام شد</h2>
+        <p className={styles.successDescription}>{copy.paid.description}</p>
       </section>
       <section className={styles.card}>
         <h2><span className={styles.receiptIcon} aria-hidden="true">

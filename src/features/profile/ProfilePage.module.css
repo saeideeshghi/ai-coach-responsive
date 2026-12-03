@@ -591,6 +591,11 @@
   .screen[data-step='4'] .question > small { display: block; font-size: calc(26 * var(--raya-wide-unit)); line-height: 1.5; margin-block-end: calc(9 * var(--raya-wide-unit)); }
   .screen[data-step='4'] .question { margin-block-end: calc(49 * var(--raya-wide-unit)); }
   .screen[data-step='4'] .question p { margin-block-start: calc(6 * var(--raya-wide-unit)); padding-block-end: calc(18 * var(--raya-wide-unit)); }
+  .screen[data-step='4'] .form { margin-inline: calc(35 * var(--raya-wide-unit)); }
+  .screen[data-step='4'] .options { row-gap: calc(31 * var(--raya-wide-unit)); }
+  .screen[data-step='4'] .option { min-block-size: calc(150.7 * var(--raya-wide-unit)); }
+  .screen[data-step='4'] .actions { inline-size: calc(363.34 * var(--raya-wide-unit)); padding-block-start: calc(17.2 * var(--raya-wide-unit)); }
+  .screen[data-step='4'] .primary { min-block-size: calc(83.69 * var(--raya-wide-unit)); }
   .goal { min-block-size: calc(265 * var(--raya-wide-unit)); }
   .goal textarea { min-block-size: calc(220 * var(--raya-wide-unit)); font-size: calc(30 * var(--raya-wide-unit)); line-height: 1.7; }
   .goal small { font-size: calc(24 * var(--raya-wide-unit)); }

@@ -151,6 +151,7 @@
     },
     {
       "id": "22",
+      "referenceViewport": [1920, 941],
       "reference": "03/22 · Session chat.png",
       "route": "/coach/session/demo",
       "setup": "open chat"

@@ -3,6 +3,7 @@
 @media (min-width: 600px) {
   .shell[data-workspace] { --workspace-sidebar: 228.6; display: grid; grid-template-columns: calc(var(--workspace-sidebar) * var(--raya-wide-unit)) minmax(0,1fr); grid-template-rows: max(56px, calc(84 * var(--raya-wide-unit))) minmax(0, 1fr); block-size: 100%; background: #0b0c10; color: #f4eee7; font-family: var(--raya-font-family); }
   .shell[data-layout='home'] { --workspace-sidebar: 224.18; }
+  .shell[data-layout='receipt'] { --workspace-sidebar: 218.29; grid-template-rows: max(50px,calc(62 * var(--raya-wide-unit))) minmax(0,1fr); }
   .shell:is([data-layout='courses'],[data-layout='action'],[data-layout='followup'],[data-layout='progress']) { --workspace-sidebar: 208.2; }
   .shell[data-workspace] .content { display: block; min-inline-size: 0; min-block-size: 0; grid-column: 2; grid-row: 2; }
   .shell[data-workspace][data-immersive] { grid-template-rows: minmax(0, 1fr); }

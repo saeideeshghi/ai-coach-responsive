@@ -58,6 +58,7 @@
 .receiptHeader h1 { margin: 0; font: 700 23px / 36px var(--raya-font-family); }
 .receiptHeader h1:focus { outline: none; }
 .receiptHeader p { margin: 1px 0 0; color: #b4aaa3; font: 400 12.6px / 22px var(--raya-font-family); }
+.successDescription { display: none; }
 .success {
   display: flex;
   justify-content: center;
@@ -86,22 +87,31 @@
 }
 
 @media (min-width: 600px) {
-  .receipt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: max(12px, calc(24 * var(--raya-wide-unit))); max-inline-size: 1448px; margin-inline: auto; }
-  .receipt > button { position: absolute; inset-inline-start: 20px; }
+  .receipt { display: grid; grid-template-columns: minmax(0,792fr) minmax(0,515fr); align-content: start; gap: calc(26 * var(--raya-wide-unit)) calc(25 * var(--raya-wide-unit)); max-inline-size: none; margin: 0; padding: calc(12 * var(--raya-wide-unit)) calc(46 * var(--raya-wide-unit)) calc(60 * var(--raya-wide-unit)) calc(80 * var(--raya-wide-unit)); }
+  .receipt > button { position: absolute; inset-block-start: calc(22 * var(--raya-wide-unit)); inset-inline-start: calc(28 * var(--raya-wide-unit)); }
   .receiptHeader, .success { grid-column: 1 / -1; }
-  .receiptHeader { text-align: start; }
-  .receipt .success { justify-content: start; flex-direction: row-reverse; padding-inline: 24px; gap: 18px; }
-  .receipt .card { margin: 0; }
+  .receiptHeader { text-align: start; margin-inline-start: calc(38 * var(--raya-wide-unit)); }
+  .receipt .success { position: relative; overflow: hidden; box-sizing: border-box; display: block; min-block-size: calc(130.638 * var(--raya-wide-unit)); margin: 0; padding: calc(10 * var(--raya-wide-unit)) calc(38 * var(--raya-wide-unit)); border: 1.2px solid #4bb38fbf; border-radius: calc(21.43 * var(--raya-wide-unit)); background: url('../../assets/desktop/receipt-success-accent.svg') center / 100% 100% no-repeat,linear-gradient(#215742,#144632 56%,#0c231b); }
+  .receipt .success > svg { display: none; }
+  .receipt .success h2, .receipt .successDescription { position: relative; }
+  .receipt .success h2 { font-size: max(20px,calc(31.6 * var(--raya-wide-unit))); line-height: calc(54 * var(--raya-wide-unit)); }
+  .successDescription { display: block; margin: calc(8 * var(--raya-wide-unit)) 0 0; font-size: max(14px,calc(24 * var(--raya-wide-unit))); line-height: 1.5; color: #d3d0c8; }
+  .receipt .card { margin: 0; padding: calc(24 * var(--raya-wide-unit)) calc(38 * var(--raya-wide-unit)); border-color: #6e717569; border-radius: calc(23.47 * var(--raya-wide-unit)); background: linear-gradient(125deg,#101113,#0d0f11 60%,#18191b); }
   .receipt .card:has(ul) { grid-column: 1 / -1; grid-row: 3; }
-  .receipt .card:has(dl) { grid-column: 1; grid-row: 4; }
-  .receipt footer { grid-column: 2; grid-row: 4; padding: 0; margin: 0; align-self: end; }
-  .receipt footer button { max-inline-size: none; }
-  .receiptHeader h1 { font-size: max(24px, calc(38 * var(--raya-wide-unit))); line-height: 1.4; }
-  .receiptHeader p { font-size: max(14px, calc(19 * var(--raya-wide-unit))); }
-  .success { min-block-size: max(54px, calc(100 * var(--raya-wide-unit))); margin-block-start: calc(24 * var(--raya-wide-unit)); }
-  .success h2, .card h2 { font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
-  .card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-  .card li { font-size: max(13px, calc(17 * var(--raya-wide-unit))); }
+  .receipt .card:has(dl) { display: flex; align-items: center; gap: calc(16 * var(--raya-wide-unit)); grid-column: 1; grid-row: 4; min-block-size: calc(109.2 * var(--raya-wide-unit)); box-sizing: border-box; padding-block: 0; }
+  .receipt footer { grid-column: 2; grid-row: 4; padding: 0; margin: 0; align-self: center; }
+  .receipt footer button { max-inline-size: none; min-block-size: max(44px,calc(99 * var(--raya-wide-unit))); font-size: max(18px,calc(30 * var(--raya-wide-unit))); }
+  .receipt footer button svg { display: none; }
+  .receiptHeader h1 { font-size: max(26px,calc(39 * var(--raya-wide-unit))); line-height: max(36px,calc(58.8 * var(--raya-wide-unit))); }
+  .receiptHeader p { font-size: max(14px,calc(24 * var(--raya-wide-unit))); line-height: 1.5; }
+  .receipt .card h2 { flex: none; margin: 0; font-size: max(18px,calc(28 * var(--raya-wide-unit))); line-height: max(27px,calc(45 * var(--raya-wide-unit))); }
+  .receipt .card ul { position: relative; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: minmax(calc(61 * var(--raya-wide-unit)),auto) repeat(3,minmax(calc(74 * var(--raya-wide-unit)),auto)); column-gap: calc(82 * var(--raya-wide-unit)); margin-block-start: calc(12 * var(--raya-wide-unit)); border-block-start: 1px solid #353638; }
+  .receipt .card ul::before { content: ''; position: absolute; inset-block: calc(16 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)); inset-inline-start: 50%; inline-size: 1px; background: #353638; }
+  .receipt .card li { display: flex; align-items: center; padding: 0 calc(4 * var(--raya-wide-unit)); border-block-start: 0; border-block-end: 1px solid #363637; font-size: max(14px,calc(24 * var(--raya-wide-unit))); line-height: 1.5; }
+  .receipt .card li:nth-child(4), .receipt .card li:last-child { border: 0; }
+  .receipt .receiptIcon { display: none; }
+  .receipt .card dl { flex: 1; align-items: center; gap: 12px; margin: 0; font-size: max(13px,calc(22 * var(--raya-wide-unit))); line-height: 1.5; }
+  .receipt .card dd { font-size: max(17px,calc(30 * var(--raya-wide-unit))); white-space: nowrap; }
   .actions { inline-size: min(calc(856 * var(--raya-wide-unit)), 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 10px; gap: calc(20 * var(--raya-wide-unit)); }
   .actions > button:only-child { grid-column: 1 / -1; }
   .actions button, .actions button + button { min-block-size: max(44px, calc(74 * var(--raya-wide-unit))); border-radius: calc(20 * var(--raya-wide-unit)); font-size: max(16px, calc(24 * var(--raya-wide-unit))); }

@@ -192,11 +192,18 @@ export function App() {
           : route.view === 'report' || route.view === 'reportDetails' ? 'followup'
             : route.view === 'notifications' ? 'home' : 'history'
         : 'home'
+  const workspaceLayout = route.page === 'order' && route.view === 'receipt' ? 'receipt' : route.page
+  const workspaceImmersive = route.page === 'courses' && Boolean(route.lessonId)
+  const workspaceOverlayHeader = ['home', 'package', 'action', 'followup', 'progress'].includes(route.page)
+    || (route.page === 'courses' && !route.lessonId)
+    || (route.page === 'records' && ['history', 'calendar'].includes(route.view))
 
   return (
     <main className={styles.app} ref={appRef}>
       <div className={styles.stage}>
-        <WorkspaceShell active={workspace} layout={route.page} immersive={route.page === 'courses' && Boolean(route.lessonId)} overlayHeader={['home', 'package', 'action', 'followup', 'progress'].includes(route.page) || (route.page === 'courses' && !route.lessonId) || (route.page === 'records' && ['history', 'calendar'].includes(route.view))} current={workspaceSection} go={navigate} onCoaching={openCoaching}>
+        <WorkspaceShell active={workspace} layout={workspaceLayout} immersive={workspaceImmersive}
+          overlayHeader={workspaceOverlayHeader} current={workspaceSection}
+          go={navigate} onCoaching={openCoaching}>
         <PhonePreview variant={variant}>
           {route.page === 'opening' && (
             <OpeningSplash onComplete={() => navigate(paths.onboarding, 'replace')} />

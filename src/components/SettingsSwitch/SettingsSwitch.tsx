@@ -1,9 +1,11 @@
 import { useId } from 'react'
+import type { ReactNode } from 'react'
 import styles from './SettingsSwitch.module.css'
 
 export function SettingsSwitch({
   label,
   description,
+  icon,
   checked,
   onChange,
   compact = false,
@@ -11,6 +13,7 @@ export function SettingsSwitch({
 }: {
   label: string
   description?: string
+  icon?: ReactNode
   checked: boolean
   onChange: (checked: boolean) => void
   compact?: boolean
@@ -19,7 +22,8 @@ export function SettingsSwitch({
   const id = useId()
   return (
     <label className={styles.row} data-compact={compact}>
-      <span>
+      <span className={styles.label}>
+        {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
         <span id={id}>{label}</span>
         {description && <small id={id + '-description'}>{description}</small>}
       </span>

@@ -49,7 +49,7 @@ export function CoachChat({ messages, draft, pending, error, onDraft, onSend, on
             </article>
           </div>
         ))}
-        {pending && <p className={styles.typing} role="status"><TypingDots /><span className={styles.srOnly}>کوچ در حال تایپ…</span></p>}
+        {pending && <p className={styles.typing} role="status"><TypingDots /><span className={styles.typingLabel}>کوچ در حال تایپ…</span></p>}
       </ScrollArea>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <form className={styles.composer} onSubmit={(event) => { event.preventDefault(); onSend() }}>

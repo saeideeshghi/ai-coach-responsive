@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import actionClock from '../../assets/program/home-action-clock.svg'
 import documentIcon from '../../assets/coach/summary-document.svg'
 import avatar from '../../assets/coach/summary-profile.png'
+import brandIcon from '../../assets/coach/summary-brand.svg'
 import startBadge from '../../assets/coach/start-badge.svg'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNavigation'
@@ -76,6 +77,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
   const covered = starting || preparationReadyAt !== undefined
   const awaitingProgram = preparing && !active
   const actionUnderReview = actionStatus !== 'current'
+  const ongoingAction = active && !actionUnderReview && !programComplete && !oneSystem && !returning
   const actionTitle = actionStatus === 'revision' ? 'مشاهدهٔ بازخورد کوچ' : actionUnderReview ? 'مشاهدهٔ وضعیت'
     : nextAction ? 'مشاهدهٔ اقدام بعدی' : 'ادامهٔ اقدام'
   const title = programComplete ? 'مشاهدهٔ گزارش نهایی' : oneSystem ? 'مشاهدهٔ وضعیت سیستم‌ها'
@@ -112,7 +114,13 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
             <h1>سامان عزیز<br /><span>خوش آمدید!</span></h1>
             <p>{introduction}</p>
             <button type="button" className={styles.coach} onClick={programComplete ? () => openRecords('report') : active ? onOpenAction : onOpenCoach}>
-              <span className={styles.coachIcon}>{active && !actionUnderReview && !programComplete && !oneSystem && !returning ? <><img src={actionClock} alt="" width="42" height="42" /><span className={styles.desktopVoice}><VoiceWave /></span></> : completed ? <DocumentIcon /> : <VoiceWave />}</span>
+              <span className={styles.coachIcon} data-action={ongoingAction || undefined}>
+                <span className={styles.mobileCoachIcon}>{ongoingAction
+                  ? <img src={actionClock} alt="" width="42" height="42" />
+                  : completed ? <DocumentIcon /> : <VoiceWave />}</span>
+                <span className={styles.desktopCoachIcon}>{ongoingAction
+                  ? <VoiceWave /> : <img src={brandIcon} alt="" width="30" height="30" />}</span>
+              </span>
               <span className={styles.coachLabel}>{title}</span><ProgramChevron />
             </button>
           </header>

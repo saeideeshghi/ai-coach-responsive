@@ -172,6 +172,16 @@
     "content": "Decorative sidebar glow only"
   },
   {
+    "asset": "receipt-success-accent.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/36a · Paid order receipt.svg",
+    "content": "Decorative green wave paths and gradients only; excludes text and interface controls"
+  },
+  {
+    "asset": "account-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/09/65 · Account.svg",
+    "content": "Ten decorative stroked icons extracted into individual symbols; excludes text, surfaces and controls"
+  },
+  {
     "asset": "../profile/background-desktop.svg",
     "reference": "Doc/Desktop/Coach_Ai/02/14.1 · Profiling · Industry.svg",
     "content": "Decorative background layers only"
