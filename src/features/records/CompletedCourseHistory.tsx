@@ -36,20 +36,22 @@ export function CompletedCourseHistory({ course, progress, onLesson, onCalendar,
       </dl>
       <section className={styles.lessons} aria-labelledby="completed-lessons-title">
         <header><h2 id="completed-lessons-title">درس‌های دوره</h2><small>{number(course.lessons.length)} درس</small></header>
-        {course.lessons.map((lesson, index) => {
-          const at = progress.read(course.id, lesson.id).completedAt
-          return <details key={lesson.id} open={index === 0}>
-            <summary><span className={styles.title}>{number(index + 1)}　{lesson.title}</span>
-              <time>{at === undefined ? '—' : date.format(at)}</time><span className={styles.done}>✓ تکمیل شده</span><ProgramChevron /></summary>
-            <div className={styles.lessonContent}>
-              {lesson.summary ? <p>{lesson.summary}</p> : <p>برای این درس خلاصه‌ای ثبت نشده است.</p>}
-              <div className={styles.lessonActions}>
-                <button type="button" onClick={() => onLesson(course.id, lesson.id)}>بازپخش درس <span aria-hidden="true">▷</span></button>
-                <button type="button" onClick={onSummary}>خلاصهٔ گفت‌وگو <span aria-hidden="true">▤</span></button>
+        <div className={styles.lessonRows} tabIndex={0} role="region" aria-label="درس‌های دورهٔ تکمیل‌شده">
+          {course.lessons.map((lesson, index) => {
+            const at = progress.read(course.id, lesson.id).completedAt
+            return <details key={lesson.id} open={index === 0}>
+              <summary><span className={styles.title}>{number(index + 1)}　{lesson.title}</span>
+                <time>{at === undefined ? '—' : date.format(at)}</time><span className={styles.done}>✓ تکمیل شده</span><ProgramChevron /></summary>
+              <div className={styles.lessonContent}>
+                {lesson.summary ? <p>{lesson.summary}</p> : <p>برای این درس خلاصه‌ای ثبت نشده است.</p>}
+                <div className={styles.lessonActions}>
+                  <button type="button" onClick={() => onLesson(course.id, lesson.id)}>بازپخش درس <span aria-hidden="true">▷</span></button>
+                  <button type="button" onClick={onSummary}>خلاصهٔ گفت‌وگو <span aria-hidden="true">▤</span></button>
+                </div>
               </div>
-            </div>
-          </details>
-        })}
+            </details>
+          })}
+        </div>
       </section>
     </ScrollArea>
     {nav}

@@ -182,6 +182,26 @@
     "content": "Ten decorative stroked icons extracted into individual symbols; excludes text, surfaces and controls"
   },
   {
+    "asset": "report-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/09/67a · Coaching final report · Details.svg",
+    "content": "Four decorative stroked icons extracted into individual symbols; excludes text, surfaces and controls"
+  },
+  {
+    "asset": "notification-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/09/64 · Notifications.svg",
+    "content": "Five decorative stroked icons extracted into individual symbols; excludes text, surfaces and controls"
+  },
+  {
+    "asset": "session-badge.svg",
+    "reference": "Doc/Desktop/Coach_Ai/08/60 · Session detail · 10_30.svg",
+    "content": "Decorative session badge and book strokes only; excludes text, surfaces and controls"
+  },
+  {
+    "asset": "session-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/08/60 · Session detail · 10_30.svg",
+    "content": "Base gradient, blurred corner glow and upper radial shade only; excludes all text, panels and controls"
+  },
+  {
     "asset": "../profile/background-desktop.svg",
     "reference": "Doc/Desktop/Coach_Ai/02/14.1 · Profiling · Industry.svg",
     "content": "Decorative background layers only"

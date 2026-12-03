@@ -27,11 +27,12 @@ try {
           await page.evaluate(() => document.fonts.ready)
           const layout = await page.evaluate(() => {
             const surface = document.querySelector('[data-variant]')
-            const scrollers = [surface, ...surface.querySelectorAll('[data-raya-scroll]')]
+            const scrollers = [surface, ...surface.querySelectorAll('[data-raya-scroll]'), ...document.querySelectorAll('[data-workspace] > aside')]
             return {
               documentWidth: document.documentElement.scrollWidth,
               documentHeight: document.documentElement.scrollHeight,
               bad: scrollers.filter(node => node.scrollWidth > node.clientWidth + 2).map(node => node.className),
+              railFits: [...document.querySelectorAll('[data-workspace] > aside')].every(node => node.scrollHeight <= node.clientHeight + 1),
               footer: [...surface.querySelectorAll('footer')].filter(node => node.getBoundingClientRect().height > 0).map(node => {
                 const bounds = node.getBoundingClientRect()
                 return { top: bounds.top, bottom: bounds.bottom }
@@ -42,6 +43,7 @@ try {
           assert.equal(layout.documentWidth, width, label)
           assert.ok(layout.documentHeight <= height + 1, label + ': fixed document')
           assert.deepEqual(layout.bad, [], label + ': no sideways scrolling')
+          assert.ok(layout.railFits, label + ': workspace controls fit without scrolling')
           // For a fixed footer, all controls must remain within the surface.
           // Scrollable course/history content is deliberately allowed to scroll.
           if (width >= 600 && route.startsWith('/reports/')) {

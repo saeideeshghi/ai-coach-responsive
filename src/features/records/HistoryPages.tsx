@@ -6,6 +6,7 @@ import { SessionCalendar } from '../../components/Records/SessionCalendar'
 import { months, recordSessions } from '../../fixtures/records'
 import coachAvatar from '../../assets/records/coach-naderi.webp'
 import documentIcon from '../../assets/coach/summary-document.svg'
+import desktopSessionIcon from '../../assets/desktop/session-badge.svg'
 import recording from '../../assets/coach/coach-demo.mp4?url'
 import { RecordPage } from './RecordPage'
 import styles from './RecordPages.module.css'
@@ -55,14 +56,14 @@ export function CalendarPage({ month, day, onSelect, onOpen, onBack }: {
 export function SessionDetailsPage({ id, onBack }: { id: string; onBack: () => void }) {
   const [watching, setWatching] = useState(false)
   const session = recordSessions.find(item => item.id === id)
-  const button = session?.status === 'completed' && <PrimaryButton appearance="program" onClick={() => setWatching(value => !value)}>
+  const button = session?.status === 'completed' && <PrimaryButton appearance="program" showArrow onClick={() => setWatching(value => !value)}>
     {watching ? 'بستن ضبط جلسه' : 'مشاهدهٔ ضبط جلسه'}
   </PrimaryButton>
 
   return <RecordPage view="session" title="جزئیات جلسهٔ کوچینگ" subtitle="مرور خلاصه، دستاوردها و فایل‌های جلسه" onBack={onBack} footer={button}>
     {session ? <>
       <div className={styles.sessionOverview}>
-        <RecordGroup title="جلسه با کوچ"><img className={styles.detailIcon} src={documentIcon} alt="" />
+        <RecordGroup title="جلسه با کوچ"><img className={styles.detailIcon} src={documentIcon} alt="" /><img className={styles.desktopDetailIcon} src={desktopSessionIcon} alt="" />
           <h3>{session.title}</h3><p>{session.status === 'completed' ? 'جلسهٔ ثبت‌شده در تقویم سوابق' : 'جلسهٔ زمان‌بندی‌شده'}</p>
         </RecordGroup>
         <section className={styles.sessionIdentity} aria-label="مشخصات جلسه">
@@ -74,10 +75,13 @@ export function SessionDetailsPage({ id, onBack }: { id: string; onBack: () => v
       <RecordGroup title="موضوع جلسه"><p>{session.description}</p></RecordGroup>
       {session.status === 'completed' && <>
         <RecordGroup title="خلاصهٔ جلسه"><p>{session.summary}</p></RecordGroup>
-        <RecordGroup title="دستاوردها و خروجی‌ها"><ul>
-          <li>✓ جمع‌بندی وضعیت و پیشرفت برنامه</li>
-          <li>✓ تعیین سه اقدام کلیدی برای مرحلهٔ بعد</li>
-          <li>✓ تعیین مسئول و زمان پیگیری اقدامات</li>
+        <RecordGroup title="دستاوردها و خروجی‌ها"><ul className={styles.sessionOutcomes}>
+          {['جمع‌بندی وضعیت و پیشرفت برنامه', 'تعیین سه اقدام کلیدی برای مرحلهٔ بعد', 'تعیین مسئول و زمان پیگیری اقدامات'].map(outcome => (
+            <li key={outcome}>
+              <span className={styles.mobileSessionOutcome}>{'✓ ' + outcome}</span>
+              <span className={styles.desktopSessionOutcome}><span className={styles.sessionCheck} aria-hidden="true">✓</span> {outcome}</span>
+            </li>
+          ))}
         </ul></RecordGroup>
       </>}
     </> : <p role="status">این جلسه در سوابق پیدا نشد.</p>}

@@ -15,7 +15,7 @@
   .shell[data-workspace]:has([aria-modal='true']) .content { position: relative; z-index: 3; }
   .shell[data-workspace]:has([aria-label='آماده‌سازی برنامه']) .content { position: relative; z-index: 3; }
   .shell[data-overlay-header] .header { border-color: transparent; background: linear-gradient(to right, #0b0c1060, transparent 45%); }
-  .sidebar { display: flex; flex-direction: column; grid-row: 1 / -1; border-inline-end: 1px solid #ffffff24; background: url('../assets/desktop/workspace-glow.svg') center / 100% 100% no-repeat, #171617; padding: calc(20 * var(--raya-wide-unit)) 16px; min-block-size: 0; overflow-y: auto; }
+  .sidebar { container-type: inline-size; display: flex; flex-direction: column; grid-row: 1 / -1; border-inline-end: 1px solid #ffffff24; background: url('../assets/desktop/workspace-glow.svg') center / 100% 100% no-repeat, #171617; padding: calc(20 * var(--raya-wide-unit)) 16px; min-inline-size: 0; min-block-size: 0; overflow-y: auto; }
   .sidebar button, .header button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; }
   .brand { align-self: flex-start; inline-size: max(40px, calc(64 * var(--raya-wide-unit))); block-size: max(40px, calc(64 * var(--raya-wide-unit))); padding: 0; margin-block-end: calc(47 * var(--raya-wide-unit)); }
   .brand img { inline-size: max(40px, calc(64 * var(--raya-wide-unit))); block-size: auto; }
@@ -42,6 +42,16 @@
   .shell[data-layout='courses'] .sidebar nav button { padding-block: calc(13 * var(--raya-wide-unit)); }
   .shell[data-layout='courses'] .header { padding-inline: calc(52 * var(--raya-wide-unit)); }
   .sidebar button:focus-visible, .header button:focus-visible { outline: 2px solid #ff9b65; outline-offset: 3px; }
+}
+/* A short desktop window can produce a narrow rail even at a wide viewport.
+   Adapt its controls to their available width, rather than clipping labels. */
+@container (max-width: 140px) {
+ .shell[data-layout] .brand { inline-size: 40px; block-size: 40px; margin-block-end: 10px; }
+ .shell[data-layout] .brand img { inline-size: 100%; }
+ .shell[data-layout] .sidebar nav { gap: 3px; padding-block-end: 6px; }
+ .shell[data-layout] .sidebar nav button, .secondary button { flex-direction: column; gap: 2px; min-block-size: 44px; padding: 4px 2px; font-size: 13px; line-height: 1.4; }
+ .shell[data-layout] .sidebar nav :is(img,svg), .secondary button svg { inline-size: 24px; block-size: 24px; }
+ .secondary { gap: 6px; padding-block-start: 8px; }
 }
 @media (600px <= width < 1200px) {
   .shell[data-workspace] { grid-template-columns: 100px minmax(0,1fr); grid-template-rows: max(50px, calc(64 * var(--raya-wide-unit))) minmax(0, 1fr); }

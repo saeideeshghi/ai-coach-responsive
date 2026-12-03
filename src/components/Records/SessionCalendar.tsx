@@ -1,6 +1,8 @@
 import { useId } from 'react'
+import type { CSSProperties } from 'react'
 import { ProgramChevron } from '../ProgramChevron'
 import styles from './SessionCalendar.module.css'
+import recordIcons from '../../assets/desktop/notification-icons.svg?no-inline'
 
 export type CalendarSession = {
   id: string
@@ -78,7 +80,7 @@ export function SessionCalendar({
             <ProgramChevron />
           </button>
         </header>
-        <div className={styles.days}>
+        <div className={styles.days} style={{ '--calendar-weeks': Math.ceil((month.leadingDays + month.days) / 7) } as CSSProperties}>
           {weekdays.map((day) => (
             <span key={day} className={styles.weekday}>
               {day}
@@ -118,7 +120,7 @@ export function SessionCalendar({
       {selected.length ? (
         selected.map((session) => (
           <button key={session.id} type="button" className={styles.session} onClick={() => onOpen(session)}>
-            <strong>{session.title}</strong><small>{session.meta}</small>
+            <strong><svg className={styles.entryIcon} width="24" height="24" aria-hidden="true"><use href={recordIcons + '#action'} width="100%" height="100%" /></svg>{session.title}</strong><small>{session.meta}</small>
             <span data-scheduled={session.status === 'scheduled' || undefined}>
               {session.status === 'completed' ? '✓ تکمیل شده' : 'زمان‌بندی شده'}
             </span>

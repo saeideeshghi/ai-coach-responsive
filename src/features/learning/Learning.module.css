@@ -178,6 +178,7 @@
 }
 .controls button { display: grid; place-items: center; flex: none; min-inline-size: 20px; min-block-size: 28px; padding: 0; border: 0; background: transparent; color: inherit; }
 .controls .speed { min-inline-size: 38px; }
+.controls .wideControl, .playerSettings { display: none; }
 .controls input { flex: 1; min-inline-size: 0; block-size: 3px; border-radius: 2px; appearance: none; cursor: pointer; }
 .controls input::-webkit-slider-thumb { appearance: none; inline-size: 4px; block-size: 8px; border-radius: 2px; background: #ff641f; }
 .controls input::-moz-range-track { background: transparent; }
@@ -356,8 +357,10 @@
   .cardCopy .courseEnglish { font-size: 27px; }
   .lessonBody { grid-template-columns: minmax(0,1fr); padding: 30px 20px; }
   .lessonHero { grid-column: 1; block-size: 380px; }
+  .lessonHero { display: grid; grid-template-rows: 30px minmax(70px,max-content) minmax(0,1fr); }
   .player,.locked { inset-block-start: 100px; }
-  .videoTitle { inset-block-start: 40px; padding: 5px 0; font-size: 23px; }
+  .videoTitle { position: relative; grid-row: 2; inset: auto; align-self: start; padding: 5px 0; font-size: 23px; }
+  .lessonHero > :is(.player,.locked) { position: relative; grid-row: 3; inset: auto; block-size: auto; }
   .syllabus { grid-column: 1; grid-row: 3; margin: 0; }
   .syllabus header { min-block-size: 50px; margin-block-end: 12px; }
   .syllabus li button { min-block-size: 40px; }
@@ -368,3 +371,39 @@
 .lessonHero[data-locked] .videoTitle { z-index: 1; }
 @media (width < 600px) { .lessonHero[data-locked] .locked { padding-block-start: 60px; } }
 .player video::cue { color: #fff; background: transparent; font-family: Kahroba, sans-serif; font-size: clamp(14px, 2.4vw, 22px); font-weight: 500; text-shadow: 0 1px 3px #000, 1px 0 2px #000, -1px 0 2px #000; }
+
+@media (min-width: 1000px) {
+ .controls .wideControl { display: grid; }
+ .controls button:disabled { opacity: .45; cursor: default; }
+ .controls .speed { min-inline-size: calc(62 * var(--raya-wide-unit)); min-block-size: calc(30 * var(--raya-wide-unit)); border: 1px solid #ffffff73; border-radius: 4px; }
+ .playerSettings { position: absolute; z-index: 4; inset-inline-start: calc(20 * var(--raya-wide-unit)); inset-block-end: calc(64 * var(--raya-wide-unit)); display: grid; inline-size: min(220px,calc(100% - 24px)); max-block-size: calc(100% - 72px); overflow: auto; box-sizing: border-box; gap: 8px; padding: 12px; border: 1px solid #ffffff38; border-radius: 12px; background: #111518f2; color: #f4eee7; font: 500 15px / 1.5 var(--raya-font-family); }
+ .playerSettings > div { display: grid; gap: 4px; }
+ .playerSettings button { min-block-size: 32px; border: 1px solid transparent; border-radius: 6px; background: transparent; text-align: start; }
+ .playerSettings button[aria-pressed='true'] { border-color: #ff8a00; color: #ff9a45; }
+ .playerSettings button:focus-visible { outline: 1px solid #ff9a45; outline-offset: -2px; }
+ .featured { margin-inline: calc(42.104 * var(--raya-wide-unit)) calc(45.928 * var(--raya-wide-unit)); }
+ .featureImage { border-radius: calc(18.37 * var(--raya-wide-unit)); }
+ .featureCopy .courseEnglish { font-size: calc(35.5 * var(--raya-wide-unit)); }
+ .metadata { justify-content: start; }
+ .courses { grid-template-columns: minmax(0,436.82fr) minmax(0,442.935fr) minmax(0,442.935fr); grid-auto-rows: calc(263.317 * var(--raya-wide-unit)); block-size: calc(263.317 * var(--raya-wide-unit)); gap: calc(26.992 * var(--raya-wide-unit)); margin-inline: calc(44.147 * var(--raya-wide-unit)) calc(42.992 * var(--raya-wide-unit)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c7e6d transparent; align-content: start; }
+ .courses:focus-visible { outline: 1px solid #c48661; outline-offset: -1px; }
+ .courseCard { block-size: 100%; min-block-size: 0; background: #15171a; border-radius: calc(26.536 * var(--raya-wide-unit)); }
+ .courseCard img { inset: 0 auto auto 0; inline-size: calc(452.129 * var(--raya-wide-unit)); max-inline-size: none; block-size: calc(213.307 * var(--raya-wide-unit)); object-position: center; }
+ .cardCopy .courseEnglish { font-size: calc(32 * var(--raya-wide-unit)); }
+ .lessonBody { grid-template-columns: minmax(0,865.475fr) minmax(0,498.59fr); gap: calc(37.945 * var(--raya-wide-unit)) calc(26 * var(--raya-wide-unit)); padding: calc(48 * var(--raya-wide-unit)) calc(32.911 * var(--raya-wide-unit)) calc(65.318 * var(--raya-wide-unit)) calc(40.824 * var(--raya-wide-unit)); }
+ .lessonHero { --lesson-title-slot: calc(124.285 * var(--raya-wide-unit)); --lesson-player-bottom: calc(12.067 * var(--raya-wide-unit)); display: grid; grid-template-rows: calc(40 * var(--raya-wide-unit)) minmax(var(--lesson-title-slot),max-content) minmax(0,1fr); block-size: calc(668.285 * var(--raya-wide-unit)); }
+ .lessonHero[data-resume] { --lesson-title-slot: calc(113.059 * var(--raya-wide-unit)); --lesson-player-bottom: calc(.84 * var(--raya-wide-unit)); }
+ .videoTitle { position: relative; grid-row: 2; inset: auto; align-self: start; font-size: max(24px,calc(41.8 * var(--raya-wide-unit))); }
+ .videoTitle[data-title-length='long'] { font-size: max(22px,calc(34.5 * var(--raya-wide-unit))); }
+ .lessonHero > :is(.player,.locked) { position: relative; grid-row: 3; inset: auto; block-size: auto; margin-block-end: var(--lesson-player-bottom); }
+ .lessonHero > .player:fullscreen { margin: 0; block-size: 100%; }
+ .lessonHero > .player:not([data-started])::before { background-size: calc(1541.12 * var(--raya-wide-unit)) calc(860.372 * var(--raya-wide-unit)); background-position: calc(-324.553 * var(--raya-wide-unit)) calc(-279.645 * var(--raya-wide-unit)); }
+ .courseRoadmap { min-block-size: calc(121.452 * var(--raya-wide-unit)); border-radius: calc(22.453 * var(--raya-wide-unit)); }
+ .courseRoadmap ol { padding-inline: calc(48 * var(--raya-wide-unit)) calc(36 * var(--raya-wide-unit)); }
+ .courseRoadmap ol { transform: translateY(calc(6 * var(--raya-wide-unit))); }
+ .courseRoadmap ol::before { inset-inline: calc(56 * var(--raya-wide-unit)) calc(44 * var(--raya-wide-unit)); }
+ .courseRoadmap li { gap: calc(2 * var(--raya-wide-unit)); }
+ .courseRoadmap > div { gap: calc(24 * var(--raya-wide-unit)); font-size: max(14px,calc(20 * var(--raya-wide-unit))); }
+ .courseRoadmap > div p + p { padding-inline-start: calc(24 * var(--raya-wide-unit)); border-inline-start: 1px solid #757374; }
+ .syllabus li button { min-block-size: calc(53.08 * var(--raya-wide-unit)); }
+}

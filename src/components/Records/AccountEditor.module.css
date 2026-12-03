@@ -2,6 +2,7 @@
   display: grid;
   gap: 8px;
 }
+.fields { display: contents; }
 .form > p {
   margin-block: 5px;
   font-size: 12px;
@@ -19,7 +20,10 @@
 
 @media (min-width: 1000px) {
   .form { gap: 0; }
-  .form > section { padding: 16px 30px 90px; gap: 26px 50px; border-color: #ffffff40; background: linear-gradient(145deg,#ffffff02,#ffffff05); border-radius: 22px; }
-  .form > section > h2 { font-size: max(24px, calc(32 * var(--raya-wide-unit))); line-height: 1.5; }
-  .form > p { position: relative; margin: -64px 32px 26px; font-size: max(17px, calc(24 * var(--raya-wide-unit))); line-height: 1.6; pointer-events: none; }
+  .form > section { grid-area: 1 / 1; grid-template-columns: minmax(0,1fr); padding: calc(16 * var(--raya-wide-unit)) calc(30 * var(--raya-wide-unit)) calc(102 * var(--raya-wide-unit)); gap: calc(14 * var(--raya-wide-unit)); border-color: #e6d4c740; background: linear-gradient(145deg,#ffffff02,#ffffff05); border-radius: calc(20.41 * var(--raya-wide-unit)); }
+  .form > section > h2 { font-size: max(20px,calc(28.6 * var(--raya-wide-unit))); line-height: calc(42 * var(--raya-wide-unit)); }
+  .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(29.3 * var(--raya-wide-unit)) calc(50 * var(--raya-wide-unit)); }
+  /* The hint shares the panel's grid cell; reserved panel padding keeps it
+     below the fields without a negative margin or absolute positioning. */
+  .form > p { grid-area: 1 / 1; align-self: end; margin: 0 calc(32 * var(--raya-wide-unit)) calc(28 * var(--raya-wide-unit)); font-size: max(16px,calc(23 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; pointer-events: none; }
 }

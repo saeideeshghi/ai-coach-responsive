@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" fill="none"><rect width="1672" height="941" fill="#101113" />
+<rect width="1706.46" height="960.392" fill="url(#paint0_linear_1815_15982)" />
+<g opacity="0.56" filter="url(#filter0_f_1815_15982)">
+<ellipse cx="76.5465" cy="933.856" rx="316.388" ry="178.606" fill="#57200B" />
+</g>
+<rect x="989.988" width="487.85" height="183.709" fill="url(#paint1_radial_1815_15982)" />
+<defs><filter id="filter0_f_1815_15982" x="-424.572" y="570.52" width="1002.24" height="726.671" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="92.365" result="effect1_foregroundBlur_1815_15982" />
+</filter>
+<linearGradient id="paint0_linear_1815_15982" x1="853.228" y1="0" x2="853.228" y2="960.392" gradientUnits="userSpaceOnUse">
+<stop stop-color="#121214" />
+<stop offset="0.21" stop-color="#101113" />
+<stop offset="1" stop-color="#101113" />
+</linearGradient>
+<radialGradient id="paint1_radial_1815_15982" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1390.03 3.67419) scale(243.925 91.8547)">
+<stop stop-color="#42291D" stop-opacity="0.14" />
+<stop offset="0.55" stop-color="#42291D" stop-opacity="0.0518" />
+<stop offset="1" stop-color="#42291D" stop-opacity="0" />
+</radialGradient>
+</defs></svg>

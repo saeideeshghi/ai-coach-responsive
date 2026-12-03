@@ -106,6 +106,7 @@
 
 .session { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 6px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ffffff26; border-radius: 14px; background: linear-gradient(#18191c,#131416); color: inherit; text-align: start; cursor: pointer; }
 .session strong { grid-column: 1; }
+.entryIcon { display: none; }
 .session small { grid-column: 1; color: #b4aaa3; }
 .session span { grid-area: 1 / 2 / span 2; align-self: center; padding-inline: 5px; border-radius: 9px; background: #19332a; color: var(--raya-success); font-size: 10px; white-space: nowrap; }
 .session span[data-scheduled] { background: #392117; color: var(--raya-field-focus); }
@@ -133,25 +134,28 @@
 /* The supplied desktop calendar uses a larger month surface and a separate
    selected-day panel. Sizes follow the reference canvas without scaling mobile. */
 @media (min-width: 1000px) {
-  .calendar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: max(20px, calc(30 * var(--raya-wide-unit))) 20px; }
-  .stats { min-block-size: calc(70 * var(--raya-wide-unit)); font-size: max(20px, calc(30 * var(--raya-wide-unit))); border-color: #ffffff38; border-radius: 22px; background: linear-gradient(140deg,#ffffff06,#ffffff02); }
+  .calendar { grid-template-columns: minmax(0,730.416fr) minmax(0,606.98fr); gap: calc(30.608 * var(--raya-wide-unit)) calc(18.362 * var(--raya-wide-unit)); }
+  .stats { box-sizing: border-box; min-block-size: calc(70.389 * var(--raya-wide-unit)); font-size: max(20px,calc(27 * var(--raya-wide-unit))); font-weight: 600; border-color: #e6dfdb45; border-radius: calc(20.403 * var(--raya-wide-unit)); background: linear-gradient(140deg,#ffffff06,#ffffff02); }
   .stats svg { display: none; }
-  .month { min-block-size: calc(593 * var(--raya-wide-unit)); padding: max(16px, calc(22 * var(--raya-wide-unit))) max(14px, calc(25 * var(--raya-wide-unit))); gap: 18px; border: 1px solid #ffffff3b; border-radius: 22px; background: linear-gradient(145deg,#ffffff08,#ffffff02); }
-  .month header { min-block-size: 46px; }
-  .month h2 { font-size: max(24px, calc(34 * var(--raya-wide-unit))); }
-  .month header button { inline-size: 52px; block-size: 48px; border-radius: 14px; }
-  .days { gap: 6px; }
-  .weekday { font-size: max(15px, calc(23 * var(--raya-wide-unit))); }
-  .days :is(button,.blank) { min-block-size: max(48px, calc(76 * var(--raya-wide-unit))); border-radius: 13px; }
-  .days button { font-size: max(22px, calc(32 * var(--raya-wide-unit))); background: #111214; border-color: #ffffff1a; }
-  .days button::after { inline-size: 10px; block-size: 10px; }
-  .legend { margin: 0; font-size: max(16px, calc(23 * var(--raya-wide-unit))); text-align: start; }
-  .results { min-block-size: calc(593 * var(--raya-wide-unit)); box-sizing: border-box; padding: 18px 22px; gap: 24px; border: 1px solid #ffffff3b; border-radius: 22px; background: linear-gradient(145deg,#ffffff08,#ffffff02); }
-  .result { min-block-size: 46px; padding-block-end: 16px; border-block-end: 1px solid #ffffff26; font-size: max(22px, calc(32 * var(--raya-wide-unit))); }
+  .month { block-size: calc(593.718 * var(--raya-wide-unit)); min-block-size: 0; grid-template-rows: calc(46 * var(--raya-wide-unit)) minmax(0,1fr) calc(28 * var(--raya-wide-unit)); padding: calc(22 * var(--raya-wide-unit)) calc(10.1 * var(--raya-wide-unit)) calc(8 * var(--raya-wide-unit)) calc(25.5 * var(--raya-wide-unit)); gap: calc(18 * var(--raya-wide-unit)); border: 1px solid #ffffff3b; border-radius: calc(20.403 * var(--raya-wide-unit)); background: linear-gradient(145deg,#ffffff08,#ffffff02); }
+  .month header { min-block-size: calc(46 * var(--raya-wide-unit)); }
+  .month h2 { font-size: max(22px,calc(30.6 * var(--raya-wide-unit))); }
+  .month header button { inline-size: calc(52 * var(--raya-wide-unit)); block-size: calc(48 * var(--raya-wide-unit)); border-radius: calc(14 * var(--raya-wide-unit)); }
+  .month header button svg { inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); }
+  .days { grid-template-rows: calc(44 * var(--raya-wide-unit)) repeat(var(--calendar-weeks),minmax(0,1fr)); gap: calc(6.124 * var(--raya-wide-unit)) calc(7.14 * var(--raya-wide-unit)); }
+  .weekday { font-size: max(14px,calc(22 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.3; }
+  .days :is(button,.blank) { min-block-size: 0; border-radius: calc(13 * var(--raya-wide-unit)); }
+  .days button { font-size: max(20px,calc(30 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.15; padding: calc(2 * var(--raya-wide-unit)); gap: calc(2 * var(--raya-wide-unit)); background: #131518d9; border-color: #d3c9bf24; }
+  .days button[aria-pressed='true'] { background: linear-gradient(90deg,#ff6b06,#ff7c0c); border-color: #ff691b; }
+  .days button::after { inline-size: calc(10 * var(--raya-wide-unit)); block-size: calc(10 * var(--raya-wide-unit)); }
+  .legend { margin: 0; font-size: max(16px,calc(24 * var(--raya-wide-unit))); font-weight: 600; text-align: start; }
+  .results { min-block-size: calc(593.718 * var(--raya-wide-unit)); box-sizing: border-box; padding: calc(18 * var(--raya-wide-unit)) calc(2 * var(--raya-wide-unit)) calc(18 * var(--raya-wide-unit)) calc(22 * var(--raya-wide-unit)); gap: calc(24.495 * var(--raya-wide-unit)); border: 1px solid #ffffff3b; border-radius: calc(20.403 * var(--raya-wide-unit)); background: linear-gradient(145deg,#ffffff08,#ffffff02); }
+  .result { box-sizing: border-box; min-block-size: calc(63 * var(--raya-wide-unit)); padding: calc(6 * var(--raya-wide-unit)) calc(10 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)) 0; border-block-end: 1px solid #ffffff26; font-size: max(22px,calc(30.6 * var(--raya-wide-unit))); line-height: 1.3; }
   .result small { font-size: max(16px, calc(23 * var(--raya-wide-unit))); }
-  .session { min-block-size: calc(173 * var(--raya-wide-unit)); padding: 16px 24px; gap: 4px 12px; border-radius: 20px; border-color: #ffffff40; background: linear-gradient(135deg,#ffffff05,#ffffff02); }
-  .session strong { font-size: max(22px, calc(32 * var(--raya-wide-unit))); line-height: 1.4; }
-  .session small { font-size: max(17px, calc(24 * var(--raya-wide-unit))); }
+  .session { min-block-size: calc(172.403 * var(--raya-wide-unit)); padding: calc(16 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit)); gap: calc(4 * var(--raya-wide-unit)) calc(12 * var(--raya-wide-unit)); border-radius: calc(19.383 * var(--raya-wide-unit)); border-color: #ddd0c766; background: linear-gradient(135deg,#ffffff05,#ffffff02); align-content: start; }
+  .session strong { display: flex; align-items: center; gap: calc(12 * var(--raya-wide-unit)); font-size: max(20px,calc(28.6 * var(--raya-wide-unit))); line-height: 1.3; }
+  .session strong .entryIcon { display: block; flex: none; inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); color: #ff641f; }
+  .session small { font-size: max(16px,calc(22 * var(--raya-wide-unit))); line-height: 1.4; }
   .session span { font-size: max(13px, calc(19 * var(--raya-wide-unit))); padding: 8px 14px; border-radius: 24px; }
-  .session em { padding-block-start: 10px; font-size: max(18px, calc(24 * var(--raya-wide-unit))); }
+  .session em { padding-block-start: calc(10 * var(--raya-wide-unit)); font-size: max(16px,calc(22 * var(--raya-wide-unit))); line-height: 1.5; }
 }

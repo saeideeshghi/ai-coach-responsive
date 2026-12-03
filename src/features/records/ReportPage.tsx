@@ -2,6 +2,7 @@ import { FinalReport, FinalReportDetails } from '../../components/Records/Record
 import type { ReportDetails } from '../../components/Records/Records'
 import { PrimaryButton } from '../../components/PrimaryButton/PrimaryButton'
 import { SecondaryButton } from '../../components/SecondaryButton/SecondaryButton'
+import { ProgramChevron } from '../../components/ProgramChevron'
 import { RecordPage } from './RecordPage'
 import styles from './RecordPages.module.css'
 
@@ -44,7 +45,7 @@ export function ReportPage({ systems, showDetails, onDetails, onProgress, onBack
   return <RecordPage view={showDetails ? 'report-details' : 'report'} title="گزارش نهایی برنامه" subtitle="ارزیابی دستاوردها و اولویت‌های مرحلهٔ بعد" onBack={onBack}
     footer={complete && <div className={styles.reportFooter}>
       {!showDetails && <button type="button" className={styles.reportSummaryAction} onClick={onDetails}>
-        <strong>جمع‌بندی مدیریتی</strong><span>{summary}</span>
+        <strong>جمع‌بندی مدیریتی</strong><span>{summary}</span><ProgramChevron />
       </button>}
       <PrimaryButton appearance="program" onClick={() => download(systems)}>دریافت گزارش نهایی
       <svg className={styles.downloadIcon} aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">

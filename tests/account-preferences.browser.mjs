@@ -32,8 +32,40 @@ try {
         await page.getByRole('button', { name: 'ویرایش اطلاعات حساب', exact: true }).click()
         await page.waitForURL('**/account/edit')
         await page.getByRole('heading', { name: 'ویرایش اطلاعات حساب', exact: true }).waitFor()
+        const job = page.getByRole('textbox', { name: 'عنوان شغلی', exact: true })
+        await job.fill('مدیر محصول آزمایشی')
+        const email = page.getByRole('textbox', { name: 'آدرس ایمیل', exact: true })
+        await email.fill('invalid-email')
+        assert.equal(await email.evaluate(input => input.checkValidity()), false)
+        await email.fill('review@example.com')
+        if (width === 1672) {
+          assert.ok(await page.locator('[data-raya-scroll]').evaluateAll(elements => elements.every(e => e.scrollHeight <= e.clientHeight + 1)),
+            'All account fields and the verification hint fit at the reference viewport')
+        }
+        await page.getByRole('button', { name: 'ذخیره تغییرات', exact: true }).click()
+        await page.waitForURL('**/account')
+        await page.reload()
+        await page.getByText('review@example.com', { exact: true }).waitFor()
+        assert.ok(await page.getByText('مدیر محصول آزمایشی', { exact: true }).count() > 0)
+        await page.getByRole('button', { name: 'ویرایش اطلاعات حساب', exact: true }).click()
+        await job.fill('این تغییر ذخیره نمی‌شود')
+        await page.getByRole('button', { name: 'انصراف', exact: true }).click()
+        await page.waitForURL('**/account')
+        await page.reload()
+        assert.equal(await page.getByText('این تغییر ذخیره نمی‌شود', { exact: true }).count(), 0)
+        await page.goto(origin + '/notifications')
+        await page.getByRole('group', { name: 'وضعیت خواندن' }).waitFor()
+        if (width === 1672) {
+          assert.ok(await page.locator('[data-raya-scroll]').evaluateAll(elements => elements.every(e => e.scrollHeight <= e.clientHeight + 1)),
+            'All notification cards fit above the settings action at the reference viewport')
+        }
+        await page.getByRole('button', { name: /جمع‌بندی جلسهٔ رایگان آماده است/ }).click()
+        await page.waitForURL('**/summary')
+        await page.goto(origin + '/notifications')
+        await page.getByRole('group', { name: 'وضعیت خواندن' }).getByRole('button', { name: 'خوانده‌شده', exact: true }).click()
+        assert.equal(await page.getByRole('button', { name: /جمع‌بندی جلسهٔ رایگان آماده است/ }).count(), 1)
         assert.deepEqual(errors, [], 'account interactions have no uncaught browser errors')
-        console.log(engine.name(), width, 'accessible settings, preference persistence and edit navigation passed')
+        console.log(engine.name(), width, 'settings, profile validation/persistence/cancel and notification read state passed')
         await page.close()
       }
     } finally { await browser.close() }

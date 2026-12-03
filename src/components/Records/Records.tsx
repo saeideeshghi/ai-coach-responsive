@@ -4,6 +4,8 @@ import notificationSession from './notification-session.svg'
 import notificationSummary from './notification-summary.svg'
 import noteSessionIcon from './note-session-icon.svg'
 import noteCalendarIcon from './note-calendar-icon.svg'
+import desktopReportIcons from '../../assets/desktop/report-icons.svg?no-inline'
+import desktopNotificationIcons from '../../assets/desktop/notification-icons.svg?no-inline'
 import type { ReactNode } from 'react'
 import { CompletionMark } from '../CompletionMark'
 import { ProgramChevron } from '../ProgramChevron'
@@ -137,24 +139,29 @@ export function NotificationCard({
       onClick={onOpen}
     >
       <span className={styles.notificationIcon} aria-hidden="true">
-        {kind === 'session' || kind === 'summary' ? (
-          <img
-            src={kind === 'session' ? notificationSession : notificationSummary}
-            alt=""
-            width="18"
-            height="18"
-          />
-        ) : (
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          >
-            <path d={notificationIcons[kind]} />
-          </svg>
-        )}
+        <span className={styles.mobileNotificationIcon}>
+          {kind === 'session' || kind === 'summary' ? (
+            <img
+              src={kind === 'session' ? notificationSession : notificationSummary}
+              alt=""
+              width="18"
+              height="18"
+            />
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            >
+              <path d={notificationIcons[kind]} />
+            </svg>
+          )}
+        </span>
+        <svg className={styles.desktopNotificationIcon} width="28" height="28">
+          <use href={desktopNotificationIcons + '#' + kind} width="100%" height="100%" />
+        </svg>
       </span>
       <span className={styles.notificationCopy}>
         <strong>{title}</strong>
@@ -243,10 +250,12 @@ const reportIcons = {
 }
 
 function ReportIcon({ name }: { name: keyof typeof reportIcons }) {
-  return <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+  return <><svg className={styles.mobileReportIcon} width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
     strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={reportIcons[name]} />
-  </svg>
+  </svg><svg className={styles.desktopReportIcon} width="30" height="30" aria-hidden="true">
+    <use href={desktopReportIcons + '#' + name} width="100%" height="100%" />
+  </svg></>
 }
 
 export function FinalReportDetails({

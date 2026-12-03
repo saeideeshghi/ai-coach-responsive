@@ -92,7 +92,7 @@ export function CoursesPage({ courses, course, progress, canWatch, nav, onBack, 
           {orderedFilters.map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id}
             onClick={() => setFilter(id)}>{label}</button>)}
         </div>
-        <ul className={styles.courses}>
+        <ul className={styles.courses} tabIndex={0} aria-label="دوره‌های موجود">
           {items.map(item => <li key={item.id}>
             <button type="button" className={styles.courseCard} onClick={() => onCourse(item.id)}>
               <CourseArtwork course={item} />
@@ -155,10 +155,12 @@ export function LessonPage({ course, lessonId, progress, canWatch, nav, onBack, 
 
   return <section className={styles.screen} aria-label="درس" data-learning="lesson">
     <ScrollArea className={styles.scroll} contentClassName={styles.lessonBody}>
-      <header className={styles.lessonHero} data-locked={!sample || undefined}>
+      <header className={styles.lessonHero} data-locked={!sample || undefined}
+        data-resume={initial.completed || initial.seconds > 0 || undefined}>
         <Back onClick={onBack} />
         <p className={styles.lessonBreadcrumb}>{course.title}</p>
-        <h1 className={styles.videoTitle} ref={title} tabIndex={-1}>{lesson.title}</h1>
+        <h1 className={styles.videoTitle} data-title-length={lesson.title.length > 40 ? 'long' : undefined}
+          ref={title} tabIndex={-1}>{lesson.title}</h1>
         {sample ? <>
           <LessonPlayer ref={player} sample={sample} initial={initial} playing={playing} onPlayingChange={setPlaying} onProgress={(seconds, ended) => {
             const done = completed || ended

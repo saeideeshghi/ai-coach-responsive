@@ -20,7 +20,7 @@ export function CourseArtwork({ course, banner = false, className }: {
 }) {
   const desktop = banner && course.id === 'business-management' ? hero : artwork[course.id]
   return <picture style={{ display: 'contents' }}>
-    {desktop && <source media="(min-width: 600px)" srcSet={desktop} />}
+    {desktop && <source hidden media="(min-width: 600px)" srcSet={desktop} />}
     <img className={className} src={banner ? course.hero ?? course.image : course.image} alt=""
       loading={banner ? 'eager' : 'lazy'} fetchPriority={banner ? 'high' : 'auto'} />
   </picture>

@@ -55,18 +55,20 @@ export function AccountEditor({
       }}
     >
       <RecordGroup title="اطلاعات شخصی">
-        {fields.map(({ name, label, type, autoComplete }) => (
-          <ProfileField
-            key={name}
-            name={name}
-            label={label}
-            type={type}
-            autoComplete={autoComplete}
-            defaultValue={initialProfile[name]}
-            required={name === 'name' || name === 'email'}
-            pattern={name === 'name' ? '.*\\S.*' : undefined}
-          />
-        ))}
+        <div className={styles.fields}>
+          {fields.map(({ name, label, type, autoComplete }) => (
+            <ProfileField
+              key={name}
+              name={name}
+              label={label}
+              type={type}
+              autoComplete={autoComplete}
+              defaultValue={initialProfile[name]}
+              required={name === 'name' || name === 'email'}
+              pattern={name === 'name' ? '.*\\S.*' : undefined}
+            />
+          ))}
+        </div>
       </RecordGroup>
       <p id={hint}>
         تغییر ایمیل یا شماره همراه ممکن است نیازمند تأیید مجدد باشد.
