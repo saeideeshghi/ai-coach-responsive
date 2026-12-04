@@ -232,3 +232,10 @@
 @media (min-width: 1200px) {
   .shell[data-workspace][data-layout] .sidebar { border-inline-end: 1px solid #ffffff24; }
 }
+/* The account identity control has one proportion in every desktop workspace. */
+@media (min-width: 1200px) {
+  .shell[data-workspace][data-layout] .header button:first-child { display: grid; grid-template-columns: calc(51.0304 * var(--raya-wide-unit)) calc(12.2473 * var(--raya-wide-unit)) minmax(0,1fr); direction: ltr; inline-size: calc(228.616 * var(--raya-wide-unit)); gap: calc(8 * var(--raya-wide-unit)); padding: 0 calc(12 * var(--raya-wide-unit)) 0 0; font-size: calc(24.49458 * var(--raya-wide-unit)); font-weight: 600; }
+  .shell[data-workspace][data-layout] .header button:first-child img { grid-column: 1; grid-row: 1; inline-size: calc(51.0304 * var(--raya-wide-unit)); block-size: calc(51.0304 * var(--raya-wide-unit)); }
+  .shell[data-workspace][data-layout] .header button:first-child span { grid-column: 3; grid-row: 1; margin: 0; }
+  .shell[data-workspace][data-layout] .header .profileChevron { grid-column: 2; grid-row: 1; order: 0; margin: 0; inline-size: calc(12.2473 * var(--raya-wide-unit)); block-size: calc(12.2473 * var(--raya-wide-unit)); }
+}

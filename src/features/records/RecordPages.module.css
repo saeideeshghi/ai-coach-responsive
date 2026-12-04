@@ -336,3 +336,14 @@
   .heading[data-history] { padding-inline: calc(32.93 * var(--raya-wide-unit)) calc(60.217 * var(--raya-wide-unit)); }
   .heading[data-history] h1 { font-size: max(26px,calc(36.7 * var(--raya-wide-unit))); line-height: 1.4; }
 }
+@media (min-width: 1000px) {
+  .page[data-view='account'] .content h2 { line-height: 1.5; margin-block-end: calc(12 * var(--raya-wide-unit)); }
+  .page[data-view='account'] .content h2 > span[aria-hidden] { margin-inline-end: calc(10 * var(--raya-wide-unit)); }
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] { position: relative; gap: calc(18 * var(--raya-wide-unit)); padding-inline: calc(54 * var(--raya-wide-unit)); color: #ff7655; border-color: #ff641f; }
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] img { position: absolute; inset-inline-start: calc(22 * var(--raya-wide-unit)); inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); }
+  .page[data-view='account'] .heading .back { inset-block-start: calc(28 * var(--raya-wide-unit)); inline-size: calc(40 * var(--raya-wide-unit)); block-size: calc(40 * var(--raya-wide-unit)); }
+}
+@media (min-width: 1000px) {
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] { color: #ff775d; border-color: #ff5a34; background: #221919; }
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] img { content: url('../../assets/desktop/account-exit.svg'); inset-inline-start: calc(20 * var(--raya-wide-unit)); }
+}
