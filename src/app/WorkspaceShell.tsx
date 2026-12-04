@@ -16,6 +16,7 @@ const destinations = [
   ['learning', 'آموزش', '/courses'],
   ['followup', 'پیگیری', '/followup'],
   ['history', 'سوابق', '/history'],
+  ['calendar', 'تقویم', '/sessions/calendar'],
 ] as const
 
 type WorkspaceIconName = typeof destinations[number][0] | 'settings' | 'profile' | 'chevron' | 'chat' | 'bell'
@@ -27,6 +28,7 @@ function WorkspaceIcon({ name, family, className }: {
   family: ArtworkFamily
   className?: string
 }) {
+  if (name === 'calendar') return <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 2v6m10-6v6M3 11h18" /></svg>
   return <svg className={className} aria-hidden="true"><use href={`${iconSources[family]}#${name}`} /></svg>
 }
 

@@ -21,7 +21,7 @@ try {for(const engine of [chromium,firefox]) {
   }
   for(const rail of rails.slice(1))rail.forEach((v,i)=>assert.ok(Math.abs(v-rails[0][i])<.6,'Menu geometry stays stable across destinations'))
   await page.goto(origin+'/history')
-  const calendar=page.getByRole('button',{name:'تقویم جلسات',exact:true}),header=page.locator('[data-workspace]>header')
+  const calendar=page.getByRole('button',{name:'تقویم',exact:true}),header=page.locator('[data-workspace]>header')
   const cb=await calendar.boundingBox(),hb=await header.boundingBox();assert.ok(cb.y>=hb.y+hb.height,'Calendar is below the account header')
   await calendar.click();await page.waitForURL('**/sessions/calendar')
   await page.close()

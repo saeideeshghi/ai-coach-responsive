@@ -51,7 +51,7 @@
 }
 @media (min-width: 1000px) {
  .hero { isolation: isolate; background: none; }
- .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; block-size: calc(199 * var(--raya-wide-unit)); background-image: linear-gradient(to left,#0b0c10 31.7%,transparent 40%),url('../../assets/desktop/history-course-hero.webp'),url('../../assets/desktop/history-course-lamp.webp'); background-size: auto,calc(603 * var(--raya-wide-unit)) calc(199 * var(--raya-wide-unit)),calc(363 * var(--raya-wide-unit)) calc(123 * var(--raya-wide-unit)); background-position: center,calc(363 * var(--raya-wide-unit)) top,left bottom; background-repeat: no-repeat; }
+ .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; block-size: calc(199 * var(--raya-wide-unit)); background-image: linear-gradient(to left,#0b0c10 31.7%,transparent 65%),url('../../assets/desktop/history-course-hero.webp'),url('../../assets/desktop/history-course-lamp.webp'); background-size: auto,calc(603 * var(--raya-wide-unit)) calc(199 * var(--raya-wide-unit)),calc(363 * var(--raya-wide-unit)) calc(123 * var(--raya-wide-unit)); background-position: center,calc(363 * var(--raya-wide-unit)) top,left bottom; background-repeat: no-repeat; }
  .hero { min-block-size: calc(184.121 * var(--raya-wide-unit)); padding: calc(40 * var(--raya-wide-unit)) calc(32.93 * var(--raya-wide-unit)) calc(12 * var(--raya-wide-unit)) calc(60.217 * var(--raya-wide-unit)); }
  .hero > span { font-size: max(18px,calc(24.5 * var(--raya-wide-unit))); font-weight: 600; }
  .hero h1 { margin-block: 0 calc(6 * var(--raya-wide-unit)); font-size: max(24px,calc(36.7 * var(--raya-wide-unit))); }
@@ -81,3 +81,4 @@
  .lessonContent button { min-inline-size: calc(245 * var(--raya-wide-unit)); min-block-size: calc(49 * var(--raya-wide-unit)); box-sizing: border-box; justify-content: center; padding: 0 calc(14 * var(--raya-wide-unit)); font-size: max(18px,calc(24 * var(--raya-wide-unit))); font-weight: 600; border-radius: calc(19.392 * var(--raya-wide-unit)); border-color: #ff8b00; background: transparent; color: #ff8b00; }
  .lessonContent button:last-child { border-color: #e6dfdb45; background: linear-gradient(#1c1d20,#161719); color: #f4eee7; }
 }
+@media (min-width: 600px) { .hero > button { display: none; } }

@@ -190,7 +190,7 @@ export function App() {
       : route.page === 'records'
         ? route.view === 'account' || route.view === 'editAccount' ? 'account'
           : route.view === 'report' || route.view === 'reportDetails' ? 'followup'
-            : route.view === 'notifications' ? 'home' : 'history'
+            : route.view === 'calendar' ? 'calendar' : route.view === 'notifications' ? 'home' : 'history'
         : 'home'
   const workspaceLayout = route.page === 'order' && route.view === 'receipt' ? 'receipt' : route.page
   const workspaceImmersive = route.page === 'courses' && Boolean(route.lessonId)

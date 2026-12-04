@@ -329,7 +329,7 @@
  .page[data-view='session']:not(:has(video)) .footer > button { min-block-size: calc(73.484 * var(--raya-wide-unit)); font-size: calc(28 * var(--raya-wide-unit)); }
 }
 @media (min-width: 1000px) {
-  .heading[data-history] { inline-size: 100%; max-inline-size: none; min-block-size: calc(230 * var(--raya-wide-unit)); padding-block-start: calc(100 * var(--raya-wide-unit)); background-image: linear-gradient(to left,#0b0c10 31.7%,transparent 40%),url('../../assets/desktop/history-course-hero.webp'),url('../../assets/desktop/history-course-lamp.webp'); background-size: auto,calc(603 * var(--raya-wide-unit)) calc(199 * var(--raya-wide-unit)),calc(363 * var(--raya-wide-unit)) calc(123 * var(--raya-wide-unit)); background-position: center,calc(363 * var(--raya-wide-unit)) top,left top; background-repeat: no-repeat; }
+  .heading[data-history] { inline-size: 100%; max-inline-size: none; min-block-size: calc(230 * var(--raya-wide-unit)); padding-block-start: calc(100 * var(--raya-wide-unit)); background-image: linear-gradient(to left,#0b0c10 31.7%,transparent 65%),url('../../assets/desktop/history-course-hero.webp'),url('../../assets/desktop/history-course-lamp.webp'); background-size: auto,calc(603 * var(--raya-wide-unit)) calc(199 * var(--raya-wide-unit)),calc(363 * var(--raya-wide-unit)) calc(123 * var(--raya-wide-unit)); background-position: center,calc(363 * var(--raya-wide-unit)) top,left top; background-repeat: no-repeat; }
   .heading[data-history] .calendarButton, .heading[data-history] .back { inset-block-start: max(86px,calc(100 * var(--raya-wide-unit))); }
 }
 @media (min-width: 1000px) {
@@ -346,4 +346,10 @@
 @media (min-width: 1000px) {
   .page[data-view='account'] .footer > button[data-appearance='destructive'] { color: #ff775d; border-color: #ff5a34; background: #221919; }
   .page[data-view='account'] .footer > button[data-appearance='destructive'] img { content: url('../../assets/desktop/account-exit.svg'); inset-inline-start: calc(20 * var(--raya-wide-unit)); }
+}
+@media (min-width: 600px) {
+  .heading[data-history] .calendarButton { display: none; }
+}
+@media (min-width: 1000px) {
+  .heading[data-history] { background-color: #0b0c10; background-position: center,calc(363 * var(--raya-wide-unit)) top,left calc(76 * var(--raya-wide-unit)); }
 }
