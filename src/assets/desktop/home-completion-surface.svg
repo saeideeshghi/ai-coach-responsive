@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="41.0234 502.301 1378.82 128.077" preserveAspectRatio="none" fill="none">
+  <defs>
+    <filter id="filter5_i_1815_14326" x="41.0234" y="502.301" width="1378.82" height="128.078" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+      <feOffset />
+      <feGaussianBlur stdDeviation="9.00539" />
+      <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.439216 0 0 0 0 1 0 0 0 0 0.733333 0 0 0 0.14 0" />
+      <feBlend mode="normal" in2="shape" result="effect1_innerShadow_1815_14326" />
+    </filter>
+    <linearGradient id="paint14_linear_1815_14326" x1="730.436" y1="502.301" x2="730.436" y2="630.377" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#215742" />
+      <stop offset="0.56" stop-color="#144632" />
+      <stop offset="1" stop-color="#0C231B" />
+    </linearGradient>
+    <linearGradient id="paint15_linear_1815_14326" x1="11.0078" y1="556.031" x2="43.3303" y2="759.63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36886A" stop-opacity="0.45" />
+      <stop offset="0.55" stop-color="#038A53" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#0C291D" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="paint16_linear_1815_14326" x1="11.0078" y1="556.031" x2="668.401" y2="556.031" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36F0A5" stop-opacity="0.2" />
+      <stop offset="0.43" stop-color="#90F8C7" />
+      <stop offset="1" stop-color="#52C891" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="41.0234" y="502.301" width="1378.82" height="128.077" rx="25.015" fill="url(#paint14_linear_1815_14326)" />
+    <path d="M11.0078 563.338C141.086 548.329 201.122 556.334 279.168 588.353C378.227 626.376 454.273 632.38 668.401 642.386V660.396H11.0078V563.338Z" fill="url(#paint15_linear_1815_14326)" />
+    <path d="M11.0078 563.338C141.086 548.329 201.122 556.334 279.168 588.353C378.227 626.376 454.273 632.38 668.401 642.386" stroke-width="3.0018" stroke="url(#paint16_linear_1815_14326)" />
+  </g>
+  <g filter="url(#filter5_i_1815_14326)">
+    <rect x="41.6238" y="502.901" width="1377.62" height="126.876" rx="24.4146" stroke="#4BB38F" stroke-opacity="0.75" stroke-width="1.20072" />
+  </g>
+</svg>

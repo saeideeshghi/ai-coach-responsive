@@ -21,6 +21,18 @@ try {
         await page.goto(origin + '/courses')
         await page.evaluate(() => document.fonts.ready)
         const featured = page.getByRole('region', { name: 'دورهٔ منتخب' })
+        if (width === 1672 && height === 941) {
+          const heroTitle = page.getByRole('heading', { level: 1 })
+          const sourceType = [
+            [heroTitle, 44.9067, 'Catalog heading'],
+            [heroTitle.locator('..').locator('p'), 26.6379, 'Catalog subtitle'],
+            [page.getByRole('group', { name: 'وضعیت دوره‌ها' }).getByRole('button').first(), 16.3297, 'Catalog filter'],
+          ]
+          for (const [element, reference, label] of sourceType) {
+            const actual = await element.evaluate(e => parseFloat(getComputedStyle(e).fontSize))
+            assert.ok(Math.abs(actual - reference) < .02, `${label} matches the PDF font size: ${actual} vs ${reference}`)
+          }
+        }
         const image = featured.locator('img')
         await image.evaluate(image => image.decode())
         const imageBounds = await image.boundingBox()

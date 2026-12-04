@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chevron" viewBox="0 0 12 12" fill="none" overflow="visible">
+    <g transform="translate(-259.000000 -35.761700)">
+      <path d="M260 39.2617L265 44.2617L270 39.2617" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 32 32" fill="none" overflow="visible">
+    <g transform="translate(-319.332500 -26.428400)">
+      <path d="M329.333 36.4284H339.999M329.333 41.7617H335.999M347.999 40.4284C347.999 43.2574 346.876 45.9705 344.875 47.9709C342.875 49.9712 340.162 51.0951 337.333 51.0951H327.999L322.666 55.0951V32.4284C322.666 31.7211 322.947 31.0429 323.447 30.5428C323.947 30.0427 324.625 29.7617 325.333 29.7617H337.333C340.162 29.7617 342.875 30.8855 344.875 32.8859C346.876 34.8863 347.999 37.5994 347.999 40.4284Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="bell" viewBox="0 0 32 32" fill="none" overflow="visible">
+    <g transform="translate(-374.000000 -25.096350)">
+      <path d="M387.333 53.763H392.667M398 36.4297C398 34.308 397.157 32.2731 395.657 30.7728C394.157 29.2725 392.122 28.4297 390 28.4297C387.878 28.4297 385.843 29.2725 384.343 30.7728C382.843 32.2731 382 34.308 382 36.4297C382 45.763 378 45.763 378 48.4297H402C402 45.763 398 45.763 398 36.4297Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <circle cx="421" cy="27" r="5" fill="#FF641F" />
+    </g>
+  </symbol>
+  <symbol id="home" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -149.000000)">
+      <path d="M1611.45 161.5L1623.95 151.5L1636.45 161.5H1632.7V175.25H1626.45V166.5H1621.45V175.25H1615.2V161.5H1611.45Z" fill="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="coaching" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -222.000000)">
+      <path d="M1629.95 230.75C1629.95 233.511 1627.71 235.75 1624.95 235.75C1622.19 235.75 1619.95 233.511 1619.95 230.75C1619.95 227.989 1622.19 225.75 1624.95 225.75C1627.71 225.75 1629.95 227.989 1629.95 230.75Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1614.95 248.25V245.75C1614.95 243.098 1616.01 240.554 1617.88 238.679C1619.76 236.804 1622.3 235.75 1624.95 235.75C1627.61 235.75 1630.15 236.804 1632.02 238.679C1633.9 240.554 1634.95 243.098 1634.95 245.75V248.25H1614.95Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="learning" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -294.000000)">
+      <path d="M1617.45 307.75V314L1624.95 317.75L1632.45 314V307.75M1613.7 304L1624.95 299L1636.2 304L1624.95 309L1613.7 304Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="followup" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -366.000000)">
+      <path d="M1613.7 378.5V383.5M1618.7 373.5V388.5M1624.95 368.5V393.5M1631.2 373.5V388.5M1636.2 378.5V383.5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="history" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -438.000000)">
+      <path d="M1636.2 453C1636.2 459.213 1631.17 464.25 1624.95 464.25C1618.74 464.25 1613.7 459.213 1613.7 453C1613.7 446.787 1618.74 441.75 1624.95 441.75C1631.17 441.75 1636.2 446.787 1636.2 453Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1624.95 446.75V453L1629.95 455.5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -797.500000)">
+      <path d="M1622.45 799.5L1621.2 803.25L1617.45 804.5L1613.7 803.25L1612.45 808.25L1616.2 810.75V814.5L1612.45 817L1614.95 822L1618.7 820.75L1622.45 823.25L1623.7 827L1628.7 825.75L1629.95 822L1633.7 820.75L1637.45 822L1638.7 817L1634.95 814.5V810.75L1638.7 808.25L1636.2 803.25L1632.45 804.5L1628.7 802L1627.45 798.25L1622.45 799.5Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1628.7 812C1628.7 814.071 1627.02 815.75 1624.95 815.75C1622.88 815.75 1621.2 814.071 1621.2 812C1621.2 809.929 1622.88 808.25 1624.95 808.25C1627.02 808.25 1628.7 809.929 1628.7 812Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+  <symbol id="profile" viewBox="0 0 30 30" fill="none" overflow="visible">
+    <g transform="translate(-1609.950000 -869.000000)">
+      <path d="M1629.95 877.75C1629.95 880.511 1627.71 882.75 1624.95 882.75C1622.19 882.75 1619.95 880.511 1619.95 877.75C1619.95 874.989 1622.19 872.75 1624.95 872.75C1627.71 872.75 1629.95 874.989 1629.95 877.75Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1614.95 895.25V892.75C1614.95 890.098 1616.01 887.554 1617.88 885.679C1619.76 883.804 1622.3 882.75 1624.95 882.75C1627.61 882.75 1630.15 883.804 1632.02 885.679C1633.9 887.554 1634.95 890.098 1634.95 892.75V895.25H1614.95Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </g>
+  </symbol>
+</svg>

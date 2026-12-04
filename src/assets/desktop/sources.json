@@ -220,5 +220,109 @@
     "asset": "payment-verification-glow.svg",
     "reference": "Doc/Desktop/Coach_Ai/04/35 · Verifying payment.svg",
     "content": "Three blurred decorative ambient glows only; excludes all text, underlying screens and controls"
+  },
+  {
+    "asset": "workspace-home-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/03/26 · Home · Before first session.svg",
+    "content": "Ten decorative source icon symbols with source optical alignment; excludes labels and controls"
+  },
+  {
+    "asset": "workspace-home-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/03/26 · Home · Before first session.svg",
+    "content": "Sidebar base, edge and decorative light strokes only; excludes brand, labels and controls"
+  },
+  {
+    "asset": "workspace-program-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/31 · Package & payment.svg",
+    "content": "Ten decorative source icon symbols with source optical alignment; excludes labels and controls"
+  },
+  {
+    "asset": "workspace-program-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/31 · Package & payment.svg",
+    "content": "Sidebar base, edge and decorative light strokes only; excludes brand, labels and controls"
+  },
+  {
+    "asset": "workspace-learning-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "content": "Ten decorative source icon symbols with source optical alignment; excludes labels and controls"
+  },
+  {
+    "asset": "workspace-learning-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/06/44 · Courses · Not started.svg",
+    "content": "Sidebar base, edge and decorative light strokes only; excludes brand, labels and controls"
+  },
+  {
+    "asset": "workspace-tracking-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/07/49 · Action tracking.svg",
+    "content": "Ten decorative source icon symbols with source optical alignment; excludes labels and controls"
+  },
+  {
+    "asset": "workspace-tracking-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/07/49 · Action tracking.svg",
+    "content": "Sidebar base, edge and decorative light strokes only; excludes brand, labels and controls"
+  },
+  {
+    "asset": "workspace-receipt-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/36a · Paid order receipt.svg",
+    "content": "Ten decorative source icon symbols with source optical alignment; excludes labels and controls"
+  },
+  {
+    "asset": "workspace-receipt-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/36a · Paid order receipt.svg",
+    "content": "Sidebar base, edge and decorative light strokes only; excludes brand, labels and controls"
+  },
+  {
+    "asset": "home-roadmap-before.svg",
+    "reference": "Doc/Desktop/Coach_Ai/03/26 · Home · Before first session.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-roadmap-active.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-roadmap-complete.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/43 · Home · Program completed.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-system-surface.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-activity-surface.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-after-session-surface.svg",
+    "reference": "Doc/Desktop/Coach_Ai/03/30 · Home · After free session.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-completion-surface.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/43 · Home · Program completed.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-complete-activity-surface.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/43 · Home · Program completed.svg",
+    "content": "Decorative panel fill, border and source filter only; no text, markers, statuses or controls"
+  },
+  {
+    "asset": "home-voice.svg",
+    "reference": "Doc/Desktop/Coach_Ai/03/26 · Home · Before first session.svg",
+    "content": "Decorative voice waveform stroke only; excludes the interactive CTA"
+  },
+  {
+    "asset": "home-activity-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/05/41 · Home · Active program.svg",
+    "content": "Six decorative activity/completion icon symbols only; no text or controls",
+    "additionalReferences": [
+      "Doc/Desktop/Coach_Ai/03/30 · Home · After free session.svg",
+      "Doc/Desktop/Coach_Ai/05/43 · Home · Program completed.svg"
+    ]
   }
 ]

@@ -11,7 +11,7 @@ try {
       const page = await browser.newPage({ reducedMotion: 'reduce' })
       for (const [width, height] of [[1280, 595], [1280, 540], [1024, 500], [600, 540]]) {
         await page.setViewportSize({ width, height })
-        for (const route of ['/home', '/courses', '/sessions/sh-18-am']) {
+        for (const route of ['/home', '/program/package', '/courses', '/followup', '/orders/rail/receipt', '/sessions/sh-18-am']) {
           await page.goto(origin + route)
           const rail = page.locator('[data-workspace] > aside')
           await rail.waitFor()
@@ -34,7 +34,7 @@ try {
           await rail.getByRole('button', { name: 'پروفایل', exact: true }).click()
           await page.waitForURL('**/account')
         }
-        console.log(engine.name(), width, height, 'three rail layouts fit and retain account navigation')
+        console.log(engine.name(), width, height, 'six rail layouts fit and retain account navigation')
       }
     } finally { await browser.close() }
   }

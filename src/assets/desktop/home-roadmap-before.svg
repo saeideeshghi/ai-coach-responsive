@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45 379 1359 106" preserveAspectRatio="none" fill="none">
+  <defs>
+    <filter id="filter5_i_1815_11485" x="45" y="379" width="1359" height="106" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+      <feOffset />
+      <feGaussianBlur stdDeviation="14" />
+      <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.964706 0 0 0 0 0.882353 0 0 0 0 0.811765 0 0 0 0.22 0" />
+      <feBlend mode="normal" in2="shape" result="effect1_innerShadow_1815_11485" />
+    </filter>
+    <linearGradient id="paint13_linear_1815_11485" x1="509.107" y1="369.3" x2="511.915" y2="503.644" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202021" />
+      <stop offset="0.25" stop-color="#191A1C" />
+      <stop offset="0.5" stop-color="#141417" />
+      <stop offset="0.75" stop-color="#131417" />
+      <stop offset="1" stop-color="#161619" />
+    </linearGradient>
+  </defs>
+  <g filter="url(#filter5_i_1815_11485)">
+    <path d="M45 406.867C45 391.476 57.4763 379 72.8667 379H1376.13C1391.52 379 1404 391.476 1404 406.867V457.133C1404 472.524 1391.52 485 1376.13 485H72.8667C57.4764 485 45 472.524 45 457.133V406.867Z" fill="url(#paint13_linear_1815_11485)" />
+    <path d="M72.8662 379.7H1376.13C1391.14 379.7 1403.3 391.863 1403.3 406.866V457.134C1403.3 472.137 1391.14 484.3 1376.13 484.3H72.8672C57.8636 484.3 45.7004 472.137 45.7002 457.134V406.866C45.7004 391.863 57.8628 379.7 72.8662 379.7Z" stroke="#494347" stroke-opacity="0.77" stroke-width="1.4" />
+  </g>
+</svg>

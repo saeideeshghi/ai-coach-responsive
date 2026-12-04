@@ -1,10 +1,11 @@
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea'
 import { CompletionMark } from '../../components/CompletionMark'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react'
 import actionClock from '../../assets/program/home-action-clock.svg'
 import documentIcon from '../../assets/coach/summary-document.svg'
 import avatar from '../../assets/coach/summary-profile.png'
-import brandIcon from '../../assets/coach/summary-brand.svg'
+import desktopVoice from '../../assets/desktop/home-voice.svg'
+import activityIcons from '../../assets/desktop/home-activity-icons.svg?no-inline'
 import startBadge from '../../assets/coach/start-badge.svg'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNavigation'
@@ -41,6 +42,23 @@ function ClockIcon() {
     <circle cx="8" cy="8" r="6" stroke="currentColor" />
     <path d="M8 5v3l2 1.5" stroke="currentColor" strokeLinecap="round" />
   </svg>
+}
+
+function HomeActivityIcon({ name }: { name: 'header' | 'document' | 'check' | 'clock' | 'after-document' | 'completion' }) {
+  return <svg aria-hidden="true"><use href={`${activityIcons}#${name}`} /></svg>
+}
+
+function ActivityEntry({ icon, children, status, tone = 'complete' }: {
+  icon: 'document' | 'check' | 'clock'
+  children: ReactNode
+  status: string
+  tone?: 'complete' | 'current' | 'upcoming' | 'review' | 'revision'
+}) {
+  return <li>
+    <span className={styles.activityIcon}><HomeActivityIcon name={icon} /></span>
+    <span className={styles.activityLabel}>{children}</span>
+    <span data-status={tone}>{status}</span>
+  </li>
 }
 
 export function ProgramHome({ completed, preparing, active, starting, preparationReadyAt, onOpenCoach, onStart, onClose, onPreparationEnd, actionStatus, nextAction, progress, onOpenAction, onFollowup, onLearning, onHistory, scenario, onOpenRecords, onChat }: {
@@ -80,6 +98,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
   const ongoingAction = active && !actionUnderReview && !programComplete && !oneSystem && !returning
   const actionTitle = actionStatus === 'revision' ? 'مشاهدهٔ بازخورد کوچ' : actionUnderReview ? 'مشاهدهٔ وضعیت'
     : nextAction ? 'مشاهدهٔ اقدام بعدی' : 'ادامهٔ اقدام'
+  const activityTone = nextAction || oneSystem ? 'complete' : actionStatus === 'revision' ? 'revision' : actionUnderReview ? 'review' : 'current'
   const title = programComplete ? 'مشاهدهٔ گزارش نهایی' : oneSystem ? 'مشاهدهٔ وضعیت سیستم‌ها'
     : returning ? 'ادامهٔ مسیر' : active ? actionTitle : awaitingProgram ? 'مشاهدهٔ جمع‌بندی جلسه'
       : completed ? 'جمع‌بندی و پیشنهاد کوچ' : 'شروع جلسهٔ رایگان با کوچ'
@@ -91,7 +110,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
         : completed ? 'گام بعدی مسیر رشد کسب‌وکارتان را ببینید.' : 'مسیر رشد کسب‌وکارتان را آغاز کنید.'
   return (
     <>
-      <section className={styles.screen} data-preparing={awaitingProgram || undefined} data-active={active || undefined} data-action-review={(actionUnderReview || nextAction || programComplete || oneSystem || returning) || undefined} inert={covered} aria-hidden={covered || undefined}>
+      <section className={styles.screen} data-scenario={scenario} data-preparing={awaitingProgram || undefined} data-active={active || undefined} data-action-review={(actionUnderReview || nextAction || programComplete || oneSystem || returning) || undefined} inert={covered} aria-hidden={covered || undefined}>
         <ScrollArea className={styles.content} contentClassName={styles.homeBackground} ref={homeContent}>
           <header className={styles.hero}>
             <div className={styles.tools}>
@@ -118,8 +137,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
                 <span className={styles.mobileCoachIcon}>{ongoingAction
                   ? <img src={actionClock} alt="" width="42" height="42" />
                   : completed ? <DocumentIcon /> : <VoiceWave />}</span>
-                <span className={styles.desktopCoachIcon}>{ongoingAction
-                  ? <VoiceWave /> : <img src={brandIcon} alt="" width="30" height="30" />}</span>
+                <span className={styles.desktopCoachIcon}><img src={desktopVoice} alt="" width="36" height="36" /></span>
               </span>
               <span className={styles.coachLabel}>{title}</span><ProgramChevron />
             </button>
@@ -157,10 +175,10 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
           </div>}
           {programComplete && <div className={styles.activeCards}>
             <section className={styles.completedBanner}>
-              <h2><CompletionMark />برنامهٔ هفت سیستم تکمیل شد</h2>
+              <h2><span className={styles.mobileCompletionMark}><CompletionMark /></span><span className={styles.desktopCompletionMark}><HomeActivityIcon name="completion" /></span>برنامهٔ هفت سیستم تکمیل شد</h2>
               <p>نتایج، دستاوردها و اولویت‌های بعدی در گزارش نهایی ثبت شده‌اند.</p>
             </section>
-            <section><h2>آخرین فعالیت‌ها</h2><ul><li>تکمیل برنامهٔ جامع هفت سیستم <span>تکمیل شد</span></li></ul></section>
+            <section><h2><span className={styles.desktopActivityClock}><HomeActivityIcon name="header" /></span>آخرین فعالیت‌ها</h2><ul><ActivityEntry icon="check" status="تکمیل شد">تکمیل برنامهٔ جامع هفت سیستم</ActivityEntry></ul></section>
           </div>}
           {active && !programComplete && <div className={styles.activeCards}>
             <section>
@@ -172,12 +190,12 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               </>}
             </section>
             <section>
-              <header><h2><ClockIcon />فعالیت‌های اخیر</h2><button type="button" onClick={onFollowup}>مشاهدهٔ همه</button></header>
+              <header><h2><span className={styles.mobileActivityClock}><ClockIcon /></span><span className={styles.desktopActivityClock}><HomeActivityIcon name="header" /></span>فعالیت‌های اخیر</h2><button type="button" onClick={onFollowup}>مشاهدهٔ همه<span className={styles.activityArrow}><ProgramChevron /></span></button></header>
               <ul>
-                <li>اتمام جلسهٔ رایگان <span>تکمیل شد</span></li>
-                <li>تحلیل وضعیت فعلی تیم <span>تکمیل شد</span></li>
-                <li>مقایسهٔ نقش‌های فعلی با ساختار مطلوب <span>{nextAction || oneSystem ? 'تکمیل شد' : actionStatus === 'revision' ? 'نیازمند اصلاح' : actionUnderReview ? 'در بررسی' : 'در جریان'}</span></li>
-                <li>تعیین شاخص‌های ارزیابی عملکرد <span>{oneSystem ? 'تکمیل شد' : nextAction ? 'در جریان' : 'پیش‌رو'}</span></li>
+                <ActivityEntry icon="document" status="تکمیل شد">اتمام جلسهٔ رایگان</ActivityEntry>
+                <ActivityEntry icon="check" status="تکمیل شد">تحلیل وضعیت فعلی تیم</ActivityEntry>
+                <ActivityEntry icon="document" tone={activityTone} status={nextAction || oneSystem ? 'تکمیل شد' : actionStatus === 'revision' ? 'نیازمند اصلاح' : actionUnderReview ? 'در بررسی' : 'در جریان'}>مقایسهٔ نقش‌های فعلی با ساختار مطلوب</ActivityEntry>
+                <ActivityEntry icon="clock" tone={oneSystem ? 'complete' : nextAction ? 'current' : 'upcoming'} status={oneSystem ? 'تکمیل شد' : nextAction ? 'در جریان' : 'پیش‌رو'}>تعیین شاخص‌های ارزیابی عملکرد</ActivityEntry>
               </ul>
             </section>
           </div>}
@@ -188,7 +206,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
             </svg>فعالیت‌های اخیر</h2>
             <table>
               <thead><tr><th scope="col">فعالیت</th><th scope="col">زمان</th><th scope="col">وضعیت</th></tr></thead>
-              <tbody><tr><td>اتمام جلسهٔ رایگان</td><td>—</td><td><span>تکمیل شد</span></td></tr></tbody>
+              <tbody><tr><td><div className={styles.activityCell}><span className={styles.activityIcon}><HomeActivityIcon name="after-document" /></span><span>اتمام جلسهٔ رایگان</span></div></td><td>—</td><td><span><svg className={styles.activityIcon} aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>تکمیل شد</span></td></tr></tbody>
             </table>
           </section>}
         </ScrollArea>

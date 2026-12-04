@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="paint17_linear_1815_14326" x1="1356.81" y1="527.316" x2="1356.81" y2="599.359" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#52CB95" />
+      <stop offset="1" stop-color="#3CC997" />
+    </linearGradient>
+  </defs>
+  <symbol id="header" viewBox="0 0 32 32" fill="none">
+    <g transform="translate(-1350.82 -613.375)">
+      <path d="M1376.57 629.373C1376.57 634.761 1372.2 639.129 1366.82 639.129C1361.43 639.129 1357.06 634.761 1357.06 629.373C1357.06 623.985 1361.43 619.617 1366.82 619.617C1372.2 619.617 1376.57 623.985 1376.57 629.373Z" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#FF800D" />
+      <path d="M1366.82 623.41V629.914L1371.15 632.082" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#FF800D" />
+    </g>
+  </symbol>
+  <symbol id="document" viewBox="0 0 32 32" fill="none">
+    <g transform="translate(-1350.81 -670.41)">
+      <path d="M1360.39 675.32H1373.23C1374.2 675.32 1374.98 676.104 1374.98 677.071V695.749C1374.98 696.716 1374.2 697.5 1373.23 697.5H1360.39C1359.42 697.5 1358.64 696.716 1358.64 695.749V677.071C1358.64 676.104 1359.42 675.32 1360.39 675.32Z" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+      <path d="M1362.14 681.742H1371.48M1362.14 686.412H1371.48M1362.14 691.081H1371.48" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+    </g>
+  </symbol>
+  <symbol id="check" viewBox="0 0 32 32" fill="none">
+    <g transform="translate(-1350.81 -724.73)">
+      <path d="M1358.05 741.026L1363.89 746.863L1375.57 734.605" stroke-width="3.0018" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+    </g>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 32 32" fill="none">
+    <g transform="translate(-1350.81 -832.5)">
+      <path d="M1377.31 848.51C1377.31 854.313 1372.61 859.016 1366.81 859.016C1361 859.016 1356.3 854.313 1356.3 848.51C1356.3 842.708 1361 838.004 1366.81 838.004C1372.61 838.004 1377.31 842.708 1377.31 848.51Z" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+      <path d="M1366.81 842.09V849.094L1371.48 851.429" stroke-width="1.70102" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+    </g>
+  </symbol>
+  <symbol id="after-document" viewBox="0 0 32 32" fill="none">
+    <g transform="translate(-1350 -617.89)">
+      <path d="M1376.67 628.559L1368.67 620.559H1358C1357.29 620.559 1356.62 620.84 1356.12 621.34C1355.61 621.84 1355.33 622.518 1355.33 623.225V644.559C1355.33 645.266 1355.61 645.944 1356.12 646.444C1356.62 646.944 1357.29 647.225 1358 647.225H1374C1374.71 647.225 1375.39 646.944 1375.89 646.444C1376.39 645.944 1376.67 645.266 1376.67 644.559V628.559ZM1368.67 620.559V628.559H1376.67M1360.67 635.225H1371.33M1360.67 640.559H1368.67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE7" />
+    </g>
+  </symbol>
+  <symbol id="completion" viewBox="0 0 72.0431 72.0431" fill="none">
+    <g transform="translate(-1320.79 -527.316)">
+      <rect x="1320.79" y="527.316" width="72.0431" height="72.0431" rx="16.0096" fill="url(#paint17_linear_1815_14326)" />
+      <path d="M1344.3 564.168L1352.64 572.507L1369.32 554.996" stroke-width="3.0018" stroke-linecap="round" stroke-linejoin="round" stroke="#F8F6F2" />
+    </g>
+  </symbol>
+</svg>
