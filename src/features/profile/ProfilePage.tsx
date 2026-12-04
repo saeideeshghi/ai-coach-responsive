@@ -102,7 +102,10 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
           }}>×</button>}
         </div>
         <div className={styles.results}>
-          {options.length ? <Options label="حوزه‌های فعالیت" items={options} selected={picked ? [picked] : []} onChange={setPicked} />
+          {options.length ? <Options label="حوزه‌های فعالیت" items={options} selected={picked ? [picked] : []} onChange={id => {
+            setPicked(id)
+            if (wide) exit(() => onConfirm(id))
+          }} />
             : <p role="status">حوزه‌ای پیدا نشد.</p>}
         </div>
         <button type="button" className={styles.primary} onClick={() => picked && exit(() => onConfirm(picked))}

@@ -18,7 +18,9 @@ try {
   const search=page.getByRole('searchbox');await search.waitFor()
   assert.equal(await page.getByRole('dialog').count(),width<600?1:0)
   await search.fill('صنعت');await page.getByRole('radio',{name:'صنعت و تولید',exact:true}).check()
-  await page.getByRole('button',{name:'تأیید انتخاب',exact:true}).click();await search.waitFor({state:'hidden'})
+  if(width<600) await page.getByRole('button',{name:'تأیید انتخاب',exact:true}).click()
+  await search.waitFor({state:'hidden'})
+  assert.ok(await page.getByRole('radio',{name:'صنعت و تولید',exact:true}).isChecked())
   await page.getByRole('button',{name:'ادامه',exact:true}).click();await page.waitForURL('**/profile/2')
   console.log('wide/shared profile and account verified',width);await page.close()
  }

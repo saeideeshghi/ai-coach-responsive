@@ -407,3 +407,8 @@
  .courseRoadmap > div p + p { padding-inline-start: calc(24 * var(--raya-wide-unit)); border-inline-start: 1px solid #757374; }
  .syllabus li button { min-block-size: calc(53.08 * var(--raya-wide-unit)); }
 }
+@media (min-width: 1000px) {
+  .courseHero .back { display: none; }
+  .lessonHero > .back { inset-inline-start: 0; inline-size: 32px; block-size: 32px; }
+  .lessonHero > .back svg { inline-size: 16px; block-size: 16px; }
+}

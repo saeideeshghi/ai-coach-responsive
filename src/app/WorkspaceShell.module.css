@@ -212,3 +212,7 @@
 .sidebar nav img, .sidebar nav svg { display: block; inline-size: 28px; block-size: 28px; }
 
 @media (min-width: 600px) { .header button:first-child { flex-direction: row-reverse; font-size: max(16px, calc(24 * var(--raya-wide-unit))); } .header button:not(:first-child) img { inline-size: 28px; block-size: 28px; border-radius: 0; } }
+/* Navigation retains one stable control geometry across desktop destinations. */
+@media (min-width: 1200px) {
+  .shell[data-workspace] { --nav-icon: 24.4946; --nav-height: 66.339; --nav-first-height: 66.339; --nav-second-height: 66.339; --nav-first-after: 0; --nav-gap: 7.145; --nav-padding: 16; --nav-label-gap: 18; --nav-font: 22.45336; --nav-weight: 500; }
+}

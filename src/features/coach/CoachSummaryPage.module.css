@@ -213,3 +213,7 @@
 }
 .wideHome { display: none; }
 @media (min-width: 600px) { .wideHome { display: block; } }
+@media (min-width: 1000px) {
+  .concerns ul { padding-inline-start: calc(44 * var(--raya-wide-unit)); }
+  .concerns li::before { inline-size: calc(9 * var(--raya-wide-unit)); block-size: calc(9 * var(--raya-wide-unit)); }
+}

@@ -148,3 +148,24 @@
   .screen[data-package] .systemLink > span:first-child { min-inline-size: 0; }
   .screen[data-package] .count { padding-inline: 4px; font-size: 11px; }
 }
+@media (min-width: 1000px) {
+  .details { font-weight: 400; }
+  .amount strong { direction: ltr; unicode-bidi: isolate; color: #ff641f; }
+  .screen[data-contents] .systems { padding-block-end: calc(34 * var(--raya-wide-unit)); }
+  .screen[data-contents] .systems li { min-block-size: calc(66 * var(--raya-wide-unit)); }
+  .screen[data-package] .back { inset-block-start: calc(88 * var(--raya-wide-unit)); }
+}
+@media (min-width: 1000px) {
+  .systems { border-width: calc(1.939 * var(--raya-wide-unit)); border-radius: calc(25.5968 * var(--raya-wide-unit)); background: linear-gradient(#161717,#191819 25%,#191818 50%,#141516 75%,#111214); }
+  .systemIcon { inline-size: calc(30.6182 * var(--raya-wide-unit)); block-size: calc(30.6182 * var(--raya-wide-unit)); }
+}
+@media (min-width: 1000px) {
+  .header h1 { font-size: max(24px,calc(36.7419 * var(--raya-wide-unit))); }
+  .header p { font-size: max(14px,calc(21.4328 * var(--raya-wide-unit))); }
+  .systems h2 { font-size: max(20px,calc(35.7213 * var(--raya-wide-unit))); }
+  .caption, .caption span:last-child { font-size: max(14px,calc(20.4121 * var(--raya-wide-unit))); }
+  .systems li { font-size: max(14px,calc(23.474 * var(--raya-wide-unit))); }
+  .details { font-size: max(15px,calc(25.5152 * var(--raya-wide-unit))); }
+  .amount h2 { font-size: max(16px,calc(24.4946 * var(--raya-wide-unit))); }
+  .amount strong { font-size: max(18px,calc(32.6594 * var(--raya-wide-unit))); }
+}

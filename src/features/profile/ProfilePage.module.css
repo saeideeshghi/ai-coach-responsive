@@ -688,3 +688,32 @@
   .screen[data-step='3'] .question { margin-block: 10px 8px; }
   .screen[data-step='3'] .option { min-block-size: 46px; }
 }
+/* Desktop industry controls follow the expanded list, without mobile footer chrome. */
+@media (min-width: 1000px) {
+  .screen { background-size: cover; background-attachment: scroll; }
+  .screen[data-step='1'] .option .wideDescription { color: #b4aaa3; }
+  .screen[data-step='1'] .question p { margin-block-start: calc(22 * var(--raya-wide-unit)); }
+  .more { gap: calc(22 * var(--raya-wide-unit)); padding-inline: calc(30 * var(--raya-wide-unit)); }
+  .screen[data-picker='true'] { padding-inline: 8.9%; }
+  .screen[data-picker='true'] .picker { padding: 0; gap: 0; max-block-size: calc(387.167 * var(--raya-wide-unit)); border-radius: calc(16.5083 * var(--raya-wide-unit)); background: #0e0d0e; grid-template-rows: auto minmax(0,1fr); }
+  .picker .search { margin: 0; padding-inline: 12px 44px; border-radius: 9px; border-color: #9a6a33; min-block-size: calc(59.1952 * var(--raya-wide-unit)); }
+  .picker .close { z-index: 2; inset-block-start: 4px; inset-inline-end: 4px; }
+  .picker .results { padding: 0; margin: 0; }
+  .picker .results .options { gap: 0; }
+  .picker .results .option { min-block-size: calc(53.0716 * var(--raya-wide-unit)); padding: 4px 20px; border-radius: 8px; border-width: 0 0 1px; border-color: #ffffff19; background: #16161633; font-size: max(14px,calc(20 * var(--raya-wide-unit))); }
+  .picker > .primary { display: none; }
+}
+@media (min-width: 1000px) {
+  .screen[data-picker='true'] .question { margin-block: 0; }
+  .screen[data-picker='true'] .question p { margin-block-start: calc(9 * var(--raya-wide-unit)); }
+}
+@media (min-width: 600px) {
+  .picker > .primary { display: none; }
+}
+@media (min-width: 1000px) {
+  .screen[data-step='1'] .question h1 { font-size: calc(42.8655 * var(--raya-wide-unit)); }
+  .screen[data-step='1'] .question p { font-size: calc(25.5152 * var(--raya-wide-unit)); }
+  .screen[data-step='1'] .option .wideDescription { font-size: calc(18.8812 * var(--raya-wide-unit)); }
+  .screen[data-step='1'] .more { font-size: calc(25.5152 * var(--raya-wide-unit)); }
+  .screen[data-step='1'] .primary { font-size: calc(32.6594 * var(--raya-wide-unit)); }
+}

@@ -97,3 +97,22 @@
  .inlineSubmit button:disabled { opacity: .58; }
  .submitBar { display: none; }
 }
+
+@media (min-width: 1000px) {
+  .cards p { font-size: max(15px,calc(24.4946 * var(--raya-wide-unit))); line-height: 1.5; }
+  .cards li label { font-size: max(15px,calc(25.5152 * var(--raya-wide-unit))); line-height: 1.5; min-block-size: calc(64.3 * var(--raya-wide-unit)); }
+  .field textarea { font-size: max(15px,calc(23.474 * var(--raya-wide-unit))); line-height: 1.6; }
+}
+@media (min-width: 1000px) {
+  .heading header { padding-block-end: calc(51.895 * var(--raya-wide-unit)); }
+  .cards { row-gap: calc(24.4946 * var(--raya-wide-unit)); }
+  .cards > :is(section,form), .field, .file { box-sizing: border-box; }
+  .cards > section:first-child { min-block-size: calc(116.349 * var(--raya-wide-unit)); margin-block-end: calc(6.1236 * var(--raya-wide-unit)); }
+  .cards > section:nth-child(2) { min-block-size: calc(180.648 * var(--raya-wide-unit)); }
+  .cards > section:nth-child(3) { min-block-size: calc(325.574 * var(--raya-wide-unit)); }
+  .form { min-block-size: calc(530.716 * var(--raya-wide-unit)); }
+  .field { min-block-size: calc(207.183 * var(--raya-wide-unit)); }
+  .field textarea { min-block-size: calc(160 * var(--raya-wide-unit)); }
+  .field small { font-size: calc(18.3709 * var(--raya-wide-unit)); }
+  .file { min-block-size: calc(66.3395 * var(--raya-wide-unit)); }
+}
