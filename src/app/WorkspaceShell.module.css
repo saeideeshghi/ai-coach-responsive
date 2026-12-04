@@ -216,3 +216,19 @@
 @media (min-width: 1200px) {
   .shell[data-workspace] { --nav-icon: 24.4946; --nav-height: 66.339; --nav-first-height: 66.339; --nav-second-height: 66.339; --nav-first-after: 0; --nav-gap: 7.145; --nav-padding: 16; --nav-label-gap: 18; --nav-font: 22.45336; --nav-weight: 500; }
 }
+/* One desktop rail width across destinations; tablet navigation stays compact. */
+@media (min-width: 1200px) {
+  .shell[data-workspace][data-layout] { --workspace-sidebar: 228.616; }
+  .shell[data-workspace][data-layout] .sidebar { box-sizing: border-box; padding: calc(39.8047 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)) calc(8 * var(--raya-wide-unit)); }
+  .shell[data-workspace][data-layout] .brand { inline-size: calc(62.257 * var(--raya-wide-unit)); block-size: calc(63.2777 * var(--raya-wide-unit)); margin: 0 0 calc(31.228 * var(--raya-wide-unit)); }
+  .shell[data-workspace][data-layout] .sidebar nav { gap: calc(7.145 * var(--raya-wide-unit)); padding: 0; }
+  .shell[data-workspace][data-layout] .sidebar nav button { box-sizing: border-box; block-size: calc(66.339 * var(--raya-wide-unit)); margin: 0; padding: 0 calc(16 * var(--raya-wide-unit)); gap: calc(18 * var(--raya-wide-unit)); font-size: calc(22.45336 * var(--raya-wide-unit)); line-height: calc(36.742 * var(--raya-wide-unit)); font-weight: 500; }
+  .shell[data-workspace][data-layout] .sidebar nav svg { inline-size: calc(24.4946 * var(--raya-wide-unit)); block-size: calc(24.4946 * var(--raya-wide-unit)); }
+  .shell[data-workspace][data-layout] .sidebar nav button::before, .shell[data-workspace][data-layout] .sidebar nav button::after { inset: 0; inline-size: auto; min-inline-size: 0; block-size: auto; }
+}
+@media (min-width: 1200px) and (max-height: 700px) {
+  .shell[data-workspace][data-layout] .sidebar nav button { flex-direction: row; min-block-size: 44px; padding-inline: 6px; gap: 8px; font-size: 14px; line-height: 1.4; }
+}
+@media (min-width: 1200px) {
+  .shell[data-workspace][data-layout] .sidebar { border-inline-end: 1px solid #ffffff24; }
+}

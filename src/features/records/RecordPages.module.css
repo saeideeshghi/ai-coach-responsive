@@ -328,3 +328,11 @@
  .page[data-view='session']:not(:has(video)) .footer { position: absolute; inset-block-end: calc(67.36 * var(--raya-wide-unit)); inset-inline-end: calc(63.277 * var(--raya-wide-unit)); inline-size: calc(526.633 * var(--raya-wide-unit)); padding: 0; }
  .page[data-view='session']:not(:has(video)) .footer > button { min-block-size: calc(73.484 * var(--raya-wide-unit)); font-size: calc(28 * var(--raya-wide-unit)); }
 }
+@media (min-width: 1000px) {
+  .heading[data-history] { inline-size: 100%; max-inline-size: none; min-block-size: calc(230 * var(--raya-wide-unit)); padding-block-start: calc(100 * var(--raya-wide-unit)); background-image: linear-gradient(to left,#0b0c10 31.7%,transparent 40%),url('../../assets/desktop/history-course-hero.webp'),url('../../assets/desktop/history-course-lamp.webp'); background-size: auto,calc(603 * var(--raya-wide-unit)) calc(199 * var(--raya-wide-unit)),calc(363 * var(--raya-wide-unit)) calc(123 * var(--raya-wide-unit)); background-position: center,calc(363 * var(--raya-wide-unit)) top,left top; background-repeat: no-repeat; }
+  .heading[data-history] .calendarButton, .heading[data-history] .back { inset-block-start: max(86px,calc(100 * var(--raya-wide-unit))); }
+}
+@media (min-width: 1000px) {
+  .heading[data-history] { padding-inline: calc(32.93 * var(--raya-wide-unit)) calc(60.217 * var(--raya-wide-unit)); }
+  .heading[data-history] h1 { font-size: max(26px,calc(36.7 * var(--raya-wide-unit))); line-height: 1.4; }
+}

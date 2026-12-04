@@ -3,11 +3,11 @@ import { chromium, firefox } from 'playwright'
 import { preview } from 'vite'
 
 const cases = [
-  { route: '/home', avatar: [41, 18.7617, 46], name: 24, weight: 500, chat: [319.3325,26.428,32], brand: [1590, 20, 61, 62], menu: 22 },
-  { route: '/program/package', avatar: [42.8652, 19.3906, 46.948], name: 24.49458, weight: 400, chat: [326.9338,27.2152,32.6594], brand: [1588.06, 39.8047, 62.257, 63.2777], menu: 22.45336 },
-  { route: '/courses', avatar: [52.0507, 19.3906, 46.948], name: 23.47397, weight: 700, chat: [321.3564,26.6733,30.6182], brand: [1580.15, 39.8047, 62.257, 63.2777], menu: 22.45336 },
-  { route: '/followup', avatar: [51.0312, 17.3515, 47.9686], name: 22.45336, weight: 700, chat: [331.0634,23.08465,30.6182], brand: [1593.41, 39.8047, 62.257, 63.2777], menu: 22.45336 },
-  { route: '/orders/shell/receipt', avatar: [40.8242, 9.1835, 42.8656], name: 23.47397, weight: 700, chat: [325.4374,16.4662,30.6182], brand: [1593.41, 39.8047, 62.257, 63.2777], menu: 22.45336 },
+  { route: '/home', avatar: [41, 18.7617, 46], name: 24, weight: 500, chat: [319.3325,26.428,32], brand: [1593.75,39.8047,62.257,63.2777], menu: 22 },
+  { route: '/program/package', avatar: [42.8652, 19.3906, 46.948], name: 24.49458, weight: 400, chat: [326.9338,27.2152,32.6594], brand: [1593.75,39.8047,62.257,63.2777], menu: 22.45336 },
+  { route: '/courses', avatar: [52.0507, 19.3906, 46.948], name: 23.47397, weight: 700, chat: [321.3564,26.6733,30.6182], brand: [1593.75,39.8047,62.257,63.2777], menu: 22.45336 },
+  { route: '/followup', avatar: [51.0312, 17.3515, 47.9686], name: 22.45336, weight: 700, chat: [331.0634,23.08465,30.6182], brand: [1593.75,39.8047,62.257,63.2777], menu: 22.45336 },
+  { route: '/orders/shell/receipt', avatar: [40.8242, 9.1835, 42.8656], name: 23.47397, weight: 700, chat: [325.4374,16.4662,30.6182], brand: [1593.75,39.8047,62.257,63.2777], menu: 22.45336 },
 ]
 const near = (value, target, label) => assert.ok(Math.abs(value - target) < .6, `${label}: ${value} versus reference ${target}`)
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })

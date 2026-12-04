@@ -717,3 +717,12 @@
   .screen[data-step='1'] .more { font-size: calc(25.5152 * var(--raya-wide-unit)); }
   .screen[data-step='1'] .primary { font-size: calc(32.6594 * var(--raya-wide-unit)); }
 }
+/* Allocate remaining height to the answer, including selected option borders. */
+@media (min-width: 1000px) {
+  .screen:is([data-step='5'],[data-step='6']) { block-size: 100%; min-block-size: 0; }
+  .screen:is([data-step='5'],[data-step='6']) .form { display: grid; min-block-size: 0; grid-template-rows: auto minmax(0,1fr) auto; }
+  .screen[data-step='5'] .options { min-block-size: 0; grid-template-rows: repeat(5,minmax(0,1fr)); }
+  .screen[data-step='5'] .option { min-block-size: 0; padding-block: 4px; }
+  .screen[data-step='6'] .goal { min-block-size: 0; box-sizing: border-box; grid-template-rows: minmax(0,1fr) auto; }
+  .screen[data-step='6'] .goal textarea { min-block-size: 0; block-size: 100%; resize: none; }
+}
