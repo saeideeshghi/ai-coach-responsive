@@ -53,6 +53,11 @@
 .verificationDots { display: flex; direction: ltr; justify-content: center; gap: 12px; margin-block-end: 20px; }
 .verificationDots i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: #a69a93; }
 .verificationDots i:first-child { background: #ff641f; }
+@media (min-width: 1000px) {
+ .verificationDots { gap: calc(23 * var(--raya-wide-unit)); margin-block-end: calc(21.2 * var(--raya-wide-unit)); }
+ .verificationDots i { inline-size: calc(14 * var(--raya-wide-unit)); block-size: calc(14 * var(--raya-wide-unit)); background: #a3a19f; }
+ .verificationDots i:first-child { background: #ff800d; }
+}
 
 .receiptHeader { text-align: center; }
 .receiptHeader h1 { margin: 0; font: 700 23px / 36px var(--raya-font-family); }

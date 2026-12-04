@@ -205,5 +205,20 @@
     "asset": "../profile/background-desktop.svg",
     "reference": "Doc/Desktop/Coach_Ai/02/14.1 · Profiling · Industry.svg",
     "content": "Decorative background layers only"
+  },
+  {
+    "asset": "workspace-record-icons.svg",
+    "reference": "Doc/Desktop/Coach_Ai/09/64 · Notifications.svg",
+    "content": "Ten source-derived decorative icon symbols; no text, panels or controls"
+  },
+  {
+    "asset": "workspace-record-background.svg",
+    "reference": "Doc/Desktop/Coach_Ai/09/64 · Notifications.svg",
+    "content": "Sidebar base gradient, edge and decorative light strokes only; no brand, text or controls"
+  },
+  {
+    "asset": "payment-verification-glow.svg",
+    "reference": "Doc/Desktop/Coach_Ai/04/35 · Verifying payment.svg",
+    "content": "Three blurred decorative ambient glows only; excludes all text, underlying screens and controls"
   }
 ]

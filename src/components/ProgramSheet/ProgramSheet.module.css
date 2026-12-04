@@ -162,13 +162,33 @@
  .sheet[data-billing] { inline-size: min(calc(999.175 * var(--raya-wide-unit)),100%); border-radius: calc(46 * var(--raya-wide-unit)); border-color: #ad7d60; }
  .sheet[data-sheet='paid'] { min-block-size: min(calc(421.511 * var(--raya-wide-unit)),calc(var(--raya-app-height) - 48px)); }
  .sheet[data-billing][data-sheet='paid'] h2 { font-size: max(30px,calc(52 * var(--raya-wide-unit))); line-height: 1.4; }
- .sheet:is([data-sheet='redirecting'], [data-sheet='verifying']) { inline-size: min(calc(828 * var(--raya-wide-unit)),100%); min-block-size: min(calc(425 * var(--raya-wide-unit)),calc(var(--raya-app-height) - 48px)); border-radius: calc(55 * var(--raya-wide-unit)); background: linear-gradient(90deg,#873b17b5,#19191ae8 40%,#3e2f27d6); }
- .sheet[data-billing][data-sheet='redirecting'] h2 { font-size: max(28px,calc(46 * var(--raya-wide-unit))); line-height: 1.4; }
- .sheet[data-billing][data-sheet='verifying'] h2 { font-size: max(30px,calc(60 * var(--raya-wide-unit))); line-height: 1.4; }
+ .sheet:is([data-sheet='redirecting'], [data-sheet='verifying']) { inline-size: min(calc(828 * var(--raya-wide-unit)),100%); min-block-size: min(calc(425 * var(--raya-wide-unit)),calc(var(--raya-app-height) - 48px)); translate: calc(17 * var(--raya-wide-unit)) calc(2 * var(--raya-wide-unit)); border: 0; border-radius: calc(55 * var(--raya-wide-unit)); background: linear-gradient(90deg,rgb(135 59 23 / .142),rgb(25 25 26 / .182) 40%,rgb(62 47 39 / .168)); box-shadow: 0 calc(12 * var(--raya-wide-unit)) calc(47 * var(--raya-wide-unit)) #0004; }
+ .sheet:is([data-sheet='redirecting'], [data-sheet='verifying'])::before { position: absolute; content: ''; pointer-events: none; inset: 0; box-sizing: border-box; padding: calc(1.55 * var(--raya-wide-unit)); border-radius: inherit; background: linear-gradient(90deg,#c17c56b5,#f1e8e396 38%,#6c625ea1 80%,#c29278bd); mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude; }
+ .sheet:is([data-sheet='redirecting'], [data-sheet='verifying']) .wideClose { display: none; }
+ .sheet:is([data-sheet='redirecting'], [data-sheet='verifying']) > [role='status'] { font-size: max(14px,calc(25.8 * var(--raya-wide-unit))); line-height: 1.5; }
+ .sheet[data-billing][data-sheet='redirecting'] h2 { font-size: max(28px,calc(45 * var(--raya-wide-unit))); line-height: 1.4; }
+ .sheet[data-billing][data-sheet='verifying'] h2 { font-size: max(30px,calc(52 * var(--raya-wide-unit))); line-height: 1.4; }
+ .sheet[data-billing][data-sheet='redirecting'] > p { font-size: max(14px,calc(25 * var(--raya-wide-unit))); }
+ .sheet[data-billing][data-sheet='verifying'] > p { font-size: max(14px,calc(29 * var(--raya-wide-unit))); }
  .sheet:is([data-billing], [data-sheet^='action-'], [data-sheet='preparing']) .badge { display: none; }
  .sheet:is([data-billing], [data-sheet^='action-'], [data-sheet='preparing']) h2 { margin: 0; font-size: max(24px, calc(36 * var(--raya-wide-unit))); line-height: 1.5; }
  .sheet:is([data-billing], [data-sheet^='action-'], [data-sheet='preparing']) > p { max-inline-size: none; margin: 0; font-size: max(14px, calc(24 * var(--raya-wide-unit))); line-height: 1.7; }
  .sheet[data-sheet^='action-']::after { display: none; }
  .sheet[data-sheet^='action-'] > p { font-size: max(14px, calc(21 * var(--raya-wide-unit))); }
  .sheet[data-sheet^='action-'] > :last-child { margin-block-start: calc(22 * var(--raya-wide-unit)); align-self: stretch; }
+ /* Source layers are composed into the scrim so the live page remains underneath. */
+ .overlay:has(.sheet[data-sheet='redirecting']) { --sheet-scrim: rgb(22 22 24 / .5212); --sheet-blur: 16px; }
+ .overlay:has(.sheet[data-sheet='verifying']) { --sheet-scrim: rgb(22 22 24 / .8113); --sheet-blur: 16px; }
+ .overlay:has(.sheet[data-sheet='verifying']) [data-sheet-backdrop]::after { position: absolute; content: ''; pointer-events: none; inset: 0; background: url('../../assets/desktop/payment-verification-glow.svg') center / 100% 100% no-repeat; }
+}
+
+@media (min-width: 1000px) {
+ /* Source text slots use the actual Kahroba ink bounds. Growing text can
+    expand the rows instead of overlapping the description or progress. */
+ .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) { --waiting-title-top: calc(90 * var(--raya-wide-unit)); --waiting-copy-top: calc(162 * var(--raya-wide-unit)); --waiting-status-top: calc(269.4 * var(--raya-wide-unit)); display: grid; align-items: start; justify-content: normal; gap: 0; padding-block: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: var(--waiting-title-top) minmax(calc(var(--waiting-copy-top) - var(--waiting-title-top)),max-content) minmax(calc(var(--waiting-status-top) - var(--waiting-copy-top)),max-content) max-content minmax(0,1fr); }
+ .sheet[data-sheet='verifying'] { --waiting-title-top: calc(78 * var(--raya-wide-unit)); --waiting-copy-top: calc(176 * var(--raya-wide-unit)); --waiting-status-top: calc(257 * var(--raya-wide-unit)); }
+ .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) h2 { grid-row: 2; }
+ .sheet[data-billing][data-sheet='verifying'] h2 { margin-inline-start: calc(18 * var(--raya-wide-unit)); }
+ .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) > p { grid-row: 3; }
+ .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) > [role='status'] { grid-row: 4; margin: 0; }
 }

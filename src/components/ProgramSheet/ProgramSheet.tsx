@@ -32,7 +32,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
     <div className={styles.overlay + ' ' + motion.overlay} data-entrance={entry}
       data-motion={closing ? 'closing' : undefined}
       data-action-status={variant.startsWith('action-') || undefined} aria-hidden={covered || undefined}>
-      <div ref={backdrop} className={motion.backdrop} aria-hidden="true" />
+      <div ref={backdrop} className={motion.backdrop} data-sheet-backdrop="" aria-hidden="true" />
       <section ref={panel} inert={closing || covered} className={styles.sheet + ' ' + motion.panel} data-sheet={variant} data-billing={billing || undefined} role="dialog" aria-modal="true"
         aria-labelledby={titleId} aria-describedby={titleId + '-description'}
         onKeyDown={(event) => {

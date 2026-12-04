@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228.616" height="941" viewBox="1443.38 0 228.616 941" preserveAspectRatio="none" fill="none">
+  <defs>
+    <clipPath id="clip4_1815_16077">
+      <rect width="228.616" height="197.998" fill="white" transform="translate(1443.38 663.395)" />
+    </clipPath>
+    <clipPath id="clip5_1815_16077">
+      <rect width="228.616" height="197.998" fill="white" transform="translate(1443.38 663.395)" />
+    </clipPath>
+    <clipPath id="clip6_1815_16077">
+      <rect width="228.616" height="197.998" fill="white" transform="translate(1443.38 663.395)" />
+    </clipPath>
+    <clipPath id="clip7_1815_16077">
+      <rect width="228.616" height="197.998" fill="white" transform="translate(1443.38 663.395)" />
+    </clipPath>
+    <clipPath id="clip8_1815_16077">
+      <rect width="228.616" height="197.998" fill="white" transform="translate(1443.38 663.395)" />
+    </clipPath>
+    <filter id="filter6_f_1815_16077" x="1415.83" y="635.838" width="283.728" height="253.109" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="13.7782" result="effect1_foregroundBlur_1815_16077" />
+    </filter>
+    <filter id="filter7_f_1815_16077" x="1434.4" y="654.413" width="246.578" height="215.959" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="4.49067" result="effect1_foregroundBlur_1815_16077" />
+    </filter>
+    <linearGradient id="paint10_linear_1815_16077" x1="1443.39" y1="831.938" x2="1631.68" y2="658.413" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AD4717" stop-opacity="0.48" />
+      <stop offset="0.27" stop-color="#EB6218" stop-opacity="0.81" />
+      <stop offset="0.51" stop-color="#E1580D" />
+      <stop offset="0.75" stop-color="#F4812B" />
+      <stop offset="1" stop-color="#A94314" stop-opacity="0.78" />
+    </linearGradient>
+    <linearGradient id="paint8_linear_1815_16077" x1="1557.69" y1="0" x2="1557.69" y2="960.392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#191717" />
+      <stop offset="0.6" stop-color="#161616" />
+      <stop offset="1" stop-color="#171516" />
+    </linearGradient>
+    <radialGradient id="paint9_radial_1815_16077" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1590.71 764.847) scale(172.732 98.9989)">
+      <stop stop-color="#A64B20" stop-opacity="0.42" />
+      <stop offset="0.37" stop-color="#923B17" stop-opacity="0.28" />
+      <stop offset="0.72" stop-color="#552918" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#43251B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="1443.38" width="228.616" height="960.392" fill="url(#paint8_linear_1815_16077)" />
+  <rect x="1443.38" width="1.02061" height="960.392" fill="#EEE4DB" fill-opacity="0.11" />
+  <g clip-path="url(#clip4_1815_16077)">
+    <g clip-path="url(#clip5_1815_16077)">
+      <path d="M1590.71 863.845C1686.11 863.845 1763.45 819.522 1763.45 764.847C1763.45 710.171 1686.11 665.848 1590.71 665.848C1495.32 665.848 1417.98 710.171 1417.98 764.847C1417.98 819.522 1495.32 863.845 1590.71 863.845Z" fill="url(#paint9_radial_1815_16077)" />
+    </g>
+    <g opacity="0.77" filter="url(#filter6_f_1815_16077)">
+      <g clip-path="url(#clip6_1815_16077)">
+        <path d="M1433.22 849.12C1448.19 763.073 1555.68 722.115 1690.29 697.758" stroke-width="26.5358" stroke-linecap="round" stroke="#ED5815" stroke-opacity="0.68" />
+      </g>
+    </g>
+    <g opacity="0.89" filter="url(#filter7_f_1815_16077)">
+      <g clip-path="url(#clip7_1815_16077)">
+        <path d="M1433.22 849.12C1448.19 763.073 1555.68 722.115 1690.29 697.758" stroke-width="8.47104" stroke-linecap="round" stroke="#FF6913" stroke-opacity="0.88" />
+      </g>
+    </g>
+    <g clip-path="url(#clip8_1815_16077)">
+      <path d="M1433.22 849.12C1448.19 763.073 1555.68 722.115 1690.29 697.758" stroke-width="2.95976" stroke-linecap="round" stroke="url(#paint10_linear_1815_16077)" stroke-opacity="0.99" />
+    </g>
+  </g>
+</svg>

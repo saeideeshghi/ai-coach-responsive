@@ -246,7 +246,9 @@
  .page[data-view='calendar'] .heading p { margin-block-start: 0; font-size: max(16px,calc(24 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
  .page[data-view='calendar'] .heading .back { inset-inline-start: 12px; inset-block-start: 76px; }
  .page[data-view='calendar'] .content { padding-inline: calc(45.826 * var(--raya-wide-unit)) calc(41.826 * var(--raya-wide-unit)); }
- .page[data-view='session'] { position: relative; background: url('../../assets/desktop/session-background.svg') left bottom / max(100%,calc(1672 * var(--raya-wide-unit))) calc(100% + 84 * var(--raya-wide-unit)) no-repeat,#101113; }
+ /* The session and account/report source frames share these decorative layers. */
+ .page:is([data-view='session'],[data-view='account'],[data-view='account-edit'],[data-view='notifications'],[data-view='report'],[data-view='report-details']) { background: url('../../assets/desktop/session-background.svg') left bottom / max(100%,calc(1672 * var(--raya-wide-unit))) calc(100% + 84 * var(--raya-wide-unit)) no-repeat,#101113; }
+ .page[data-view='session'] { position: relative; }
  .page[data-view='session'] .content { grid-template-columns: minmax(0,763.414fr) minmax(0,526.633fr); padding: 0 calc(65.59 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)) calc(63.277 * var(--raya-wide-unit)); gap: calc(20.412 * var(--raya-wide-unit)) calc(24.495 * var(--raya-wide-unit)); }
  .page[data-view='session'] .heading { inline-size: 100%; padding-inline: calc(104 * var(--raya-wide-unit)) calc(63.277 * var(--raya-wide-unit)); padding-block-end: calc(60 * var(--raya-wide-unit)); }
  .page[data-view='session'] .heading:not([data-history]) { padding-block-start: calc(48 * var(--raya-wide-unit)); }

@@ -23,6 +23,11 @@ try {
                 const bounds = button.getBoundingClientRect()
                 return bounds.left >= outer.left - 1 && bounds.right <= outer.right + 1
                   && bounds.top >= outer.top - 1 && bounds.bottom <= outer.bottom + 1
+                  && [...button.querySelectorAll('img,svg,span')].every(child => {
+                    const inner = child.getBoundingClientRect()
+                    return inner.left >= bounds.left - 1 && inner.right <= bounds.right + 1
+                      && inner.top >= bounds.top - 1 && inner.bottom <= bounds.bottom + 1
+                  })
               })
           })
           assert.ok(fits, `${engine.name()} ${width}×${height} ${route}: every workspace control fits without either scroll direction`)
