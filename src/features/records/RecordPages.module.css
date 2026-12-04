@@ -353,3 +353,10 @@
 @media (min-width: 1000px) {
   .heading[data-history] { background-color: #0b0c10; background-position: center,calc(363 * var(--raya-wide-unit)) top,left calc(76 * var(--raya-wide-unit)); }
 }
+/* Frame 58 artwork scales to the content width, independently of window height. */
+@media (min-width: 1000px) {
+  .heading[data-history] { background: #0b0c10 url('../../assets/desktop/history-hero-scene.svg') left top / 100% calc(199 * var(--raya-wide-unit)) no-repeat; }
+}
+@media (min-width: 1000px) {
+  .heading[data-history] { aspect-ratio: 1443.38 / 230; background-size: 100% auto; }
+}

@@ -82,3 +82,10 @@
  .lessonContent button:last-child { border-color: #e6dfdb45; background: linear-gradient(#1c1d20,#161719); color: #f4eee7; }
 }
 @media (min-width: 600px) { .hero > button { display: none; } }
+@media (min-width: 1000px) {
+  .hero::before { background: url('../../assets/desktop/history-hero-scene.svg') left top / 100% 100% no-repeat; }
+}
+@media (min-width: 1000px) {
+  .hero { min-block-size: auto; aspect-ratio: 1443.38 / 184.121; }
+  .hero::before { block-size: auto; aspect-ratio: 1443.38 / 199; background-size: 100% auto; }
+}
