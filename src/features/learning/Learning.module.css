@@ -282,7 +282,7 @@
   .metadata span + span { padding-inline-end: calc(36 * var(--raya-wide-unit)); border-inline-end: 1px solid #b2a08d; }
   .progressRow { grid-column: 2; grid-row: 3; align-self: end; font-size: max(12px,calc(22 * var(--raya-wide-unit))); line-height: 1.5; }
   .progressRow progress { block-size: max(6px,calc(10 * var(--raya-wide-unit))); }
-  .pill { position: absolute; inset-inline-start: calc(40 * var(--raya-wide-unit)); inset-block-end: calc(40 * var(--raya-wide-unit)); box-sizing: border-box; justify-content: center; inline-size: calc(145 * var(--raya-wide-unit)); min-block-size: max(30px,calc(36 * var(--raya-wide-unit))); padding-inline: 8px; font-size: max(12px,calc(18 * var(--raya-wide-unit))); line-height: 1.5; background: linear-gradient(90deg,#ff650a,#ff8b16); }
+  .pill { position: absolute; inset-inline-start: calc(40 * var(--raya-wide-unit)); inset-block-end: calc(40 * var(--raya-wide-unit)); box-sizing: border-box; justify-content: center; inline-size: max-content; min-inline-size: calc(145 * var(--raya-wide-unit)); white-space: nowrap; flex-wrap: nowrap; min-block-size: max(30px,calc(36 * var(--raya-wide-unit))); padding-inline: 12px; font-size: max(12px,calc(18 * var(--raya-wide-unit))); line-height: 1.5; background: linear-gradient(90deg,#ff650a,#ff8b16); }
   .pill svg { inline-size: 12px; block-size: 12px; }
   .filters { min-block-size: calc(65 * var(--raya-wide-unit)); background: linear-gradient(#242728,#1c1f20); }
   .filters button { position: relative; font-size: max(14px,calc(16.3297 * var(--raya-wide-unit))); font-weight: 600; }
@@ -352,7 +352,7 @@
   .badge { position: static; margin-block-end: 6px; inline-size: fit-content; }
   .metadata { gap: 8px; flex-wrap: wrap; font-size: 13px; }
   .metadata span + span { padding-inline-end: 8px; }
-  .pill { inset-inline-start: 24px; inset-block-end: 24px; inline-size: 100px; }
+  .pill { inset-inline-start: 24px; inset-block-end: 24px; min-inline-size: 100px; }
   .courses { margin-inline: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .cardCopy .courseEnglish { font-size: 27px; }
   .lessonBody { grid-template-columns: minmax(0,1fr); padding: 30px 20px; }
@@ -411,4 +411,15 @@
   .courseHero .back { display: none; }
   .lessonHero > .back { inset-inline-start: 0; inline-size: 32px; block-size: 32px; }
   .lessonHero > .back svg { inline-size: 16px; block-size: 16px; }
+}
+
+/* Edited frame 44b draws its banner in a 1434px content canvas.
+   Scale the photo with that canvas width, independently of window height. */
+@media (min-width: 1000px) {
+  .catalog { container-type: inline-size; }
+  .courseHero { block-size: calc(211.265 * var(--raya-wide-unit)); }
+  .courseHero .heroArtwork img { left: -22.105997cqi; top: -3.556485cqi; inline-size: 91.352859cqi; block-size: 51.464435cqi; }
+  .courseHero::after { background: url('../../assets/desktop/learning-hero-shading.svg') left top / 100% 100% no-repeat; }
+  .featured { border-width: calc(1.55 * var(--raya-wide-unit)); border-color: transparent; box-shadow: 0 0 calc(12 * var(--raya-wide-unit)) rgb(222 120 51 / .18), inset 0 0 calc(18 * var(--raya-wide-unit)) rgb(255 192 151 / .32); }
+  .featured::before { content: ''; position: absolute; pointer-events: none; inset: calc(-1.55 * var(--raya-wide-unit)); padding: calc(1.55 * var(--raya-wide-unit)); border-radius: inherit; background: linear-gradient(90deg,rgb(228 172 122 / .92),rgb(176 162 160 / .48) 52%,rgb(143 107 80 / .6)); mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude; }
 }

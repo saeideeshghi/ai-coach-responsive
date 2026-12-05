@@ -87,7 +87,7 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
             exit(onClose)
           }
         }}>
-        <button type="button" className={styles.close} aria-label="بستن انتخابگر صنعت" onClick={() => exit(onClose)}>×</button>
+        <button type="button" className={styles.close} aria-label="بستن انتخابگر صنعت" onClick={() => exit(onClose)}>{wide && query.trim() ? '⌃' : '×'}</button>
         <header>
           <h2 id="industry-title" ref={heading} tabIndex={-1}>انتخاب نوع کسب‌وکار</h2>
           <p>حوزهٔ فعالیت کسب‌وکار خود را انتخاب کنید.</p>
@@ -167,7 +167,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
   }
 
   return (
-    <section className={styles.screen} data-picker={picker} data-step={step}>
+    <section className={styles.screen} data-picker={picker} data-search={picker && Boolean(query.trim()) || undefined} data-step={step}>
       <div className={styles.top} inert={picker && !wide}>
         <button type="button" className={styles.back} onClick={picker ? onClosePicker : onBack} aria-label="بازگشت">
           <img src={back} alt="" width="10" height="16" />

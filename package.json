@@ -1,7 +1,7 @@
 {
   "name": "raya-app",
   "private": true,
-  "version": "0.1.15",
+  "version": "0.1.16",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test:browser": "npm run build && node tests/opening.browser.mjs",
     "test:display": "npm run build && node tests/display-browser.mjs && node tests/mobile-density.browser.mjs",
-    "test:wide": "npm run build && node tests/wide-layout.browser.mjs && node tests/workspace.browser.mjs && node tests/workspace-families.browser.mjs && node tests/wide-session-default.browser.mjs && node tests/wide-correction.browser.mjs && node tests/wide-confirmations.browser.mjs && node tests/wide-signup-fit.browser.mjs",
+    "test:wide": "npm run build && node tests/wide-layout.browser.mjs && node tests/workspace.browser.mjs && node tests/workspace-return.browser.mjs && node tests/workspace-families.browser.mjs && node tests/wide-session-default.browser.mjs && node tests/wide-correction.browser.mjs && node tests/wide-confirmations.browser.mjs && node tests/wide-signup-fit.browser.mjs",
     "test:desktop": "npm run build && node tests/desktop-room.browser.mjs && node tests/desktop-reference.browser.mjs && node tests/desktop-populated.browser.mjs && node tests/desktop-dialog-layer.browser.mjs && node tests/desktop-requested-fixes.browser.mjs && node tests/desktop-shell-fit.browser.mjs",
     "test:media": "npm run build && node tests/lesson-media.browser.mjs",
     "test:responsive": "npm run build && node tests/responsive-routes.browser.mjs",
@@ -18,6 +18,7 @@
     "test:records": "npm run build && node tests/account-preferences.browser.mjs && node tests/account-desktop-spacing.browser.mjs && node tests/report-layout.browser.mjs && node tests/session-history-layout.browser.mjs && node tests/workspace-reference.browser.mjs && node tests/workspace-rail.browser.mjs",
     "test:learning": "npm run build && node tests/learning-layout.browser.mjs && node tests/lesson-media.browser.mjs",
     "test:payment": "npm run build && node tests/payment-waiting.browser.mjs && node tests/desktop-dialog-layer.browser.mjs && node tests/desktop-requested-fixes.browser.mjs && node tests/desktop-shell-fit.browser.mjs",
+    "test:profiling": "npm run build && node tests/profiling-reference.browser.mjs && node tests/wide-layout.browser.mjs",
     "test:home": "npm run build && node tests/home-reference.browser.mjs && node tests/wide-session-default.browser.mjs && node tests/wide-confirmations.browser.mjs"
   },
   "dependencies": {

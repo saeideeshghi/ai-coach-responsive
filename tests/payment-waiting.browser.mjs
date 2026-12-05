@@ -30,18 +30,27 @@ try {
           const bounds = await dialog.boundingBox()
           assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width + 1 && bounds.y + bounds.height <= height + 1)
           if (width === 1672) {
-            near(bounds.x, 439, 'Waiting panel horizontal source placement')
-            near(bounds.y, 260, 'Waiting panel vertical source placement')
-            near(bounds.width, 828, 'Waiting panel source width')
-            near(bounds.height, 425, 'Waiting panel source height')
-            near(await dialog.getByRole('heading').evaluate(element => parseFloat(getComputedStyle(element).fontSize)), fontSize, 'PDF-specified waiting title size')
-            near((await dialog.getByRole('heading').boundingBox()).y, fontSize === 45 ? 350 : 338, 'Title slot aligned with the source ink')
-            near((await dialog.locator(':scope > p').boundingBox()).y, fontSize === 45 ? 422 : 436, 'Description slot aligned with the source ink')
-            near((await dialog.getByRole('status').boundingBox()).y, fontSize === 45 ? 529.4 : 517, 'Source progress group slot')
+            // Firefox quantizes intermediate CSS lengths; measure the reference unit.
+            const unit = await dialog.evaluate(element => {
+              const probe = document.createElement('span')
+              probe.style.cssText = 'position:absolute;width:calc(1000 * var(--raya-wide-unit))'
+              element.append(probe)
+              const value = probe.getBoundingClientRect().width / 1000
+              probe.remove()
+              return value
+            })
+            near(bounds.x, width / 2 - 397 * unit, 'Waiting panel horizontal source placement')
+            near(bounds.y, height / 2 - 210.5 * unit, 'Waiting panel vertical source placement')
+            near(bounds.width, 828 * unit, 'Waiting panel source width')
+            near(bounds.height, 425 * unit, 'Waiting panel source height')
+            near(await dialog.getByRole('heading').evaluate(element => parseFloat(getComputedStyle(element).fontSize)), fontSize * unit, 'PDF-specified waiting title size')
+            near((await dialog.getByRole('heading').boundingBox()).y, bounds.y + (fontSize === 45 ? 90 : 78) * unit, 'Title slot aligned with the source ink')
+            near((await dialog.locator(':scope > p').boundingBox()).y, bounds.y + (fontSize === 45 ? 162 : 176) * unit, 'Description slot aligned with the source ink')
+            near((await dialog.getByRole('status').boundingBox()).y, bounds.y + (fontSize === 45 ? 269.4 : 257) * unit, 'Source progress group slot')
             if (fontSize === 52) {
               const dots = dialog.getByRole('status').locator('i')
               assert.equal(await dots.count(), 3)
-              near((await dots.first().boundingBox()).width, 14, 'Source verification indicator diameter')
+              near((await dots.first().boundingBox()).width, 14 * unit, 'Source verification indicator diameter')
             }
             const fill = await dialog.evaluate(element => getComputedStyle(element).backgroundImage)
             const alphas = [...fill.matchAll(/rgba\([^)]*[,/]\s*([\d.]+)\)/g)].map(match => Number(match[1]))

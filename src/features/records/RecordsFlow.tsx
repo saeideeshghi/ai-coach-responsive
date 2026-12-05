@@ -21,13 +21,16 @@ export function RecordsFlow({ route, scenario, nav, summary, go, backTo }: {
 }) {
   const destination = navigationOrigin()
   const originPath = pathOf(destination)
+  const workspaceParent = originPath === paths.home || originPath === paths.courses || originPath === paths.followup
+    || originPath === paths.progress || originPath === paths.package || originPath === paths.packageContents
+    || originPath === recordPaths.history || originPath === recordPaths.calendar
   switch (route.view) {
     case 'history':
       return <HistoryPage onSummary={() => go(summary)} nav={nav} courses={demoCourses} progress={demoLearning} onLesson={(courseId, lessonId) => go(courseAddress(courseId, lessonId))} onBack={() => backTo(destination && originPath !== recordPaths.history ? destination : paths.home)}
         onCalendar={() => go(recordPaths.calendar)} />
     case 'calendar':
       return <CalendarPage month={route.month} day={route.day}
-        onBack={() => backTo(destination && originPath === paths.home ? destination : recordPaths.history)}
+        onBack={() => backTo(destination && workspaceParent && originPath !== recordPaths.calendar ? destination : recordPaths.history)}
         onSelect={(month, day) => go(calendarAddress(month, day), 'replace')} onOpen={id => go(sessionAddress(id))} />
     case 'session':
       return <SessionDetailsPage key={route.id} id={route.id}
@@ -45,11 +48,11 @@ export function RecordsFlow({ route, scenario, nav, summary, go, backTo }: {
         course: paths.courses,
         progress: paths.followup,
       }
-      return <NotificationsPage onBack={() => backTo(destination && originPath === paths.home ? destination : paths.home)}
+      return <NotificationsPage onBack={() => backTo(destination && (workspaceParent || originPath === recordPaths.account) ? destination : paths.home)}
         onSettings={() => go(recordPaths.account)} onOpen={id => go(targets[id])} />
     }
     case 'account':
-      return <AccountPage onBack={() => backTo(destination && (originPath === recordPaths.notifications || originPath === paths.home) ? destination : paths.home)}
+      return <AccountPage onBack={() => backTo(destination && (workspaceParent || originPath === recordPaths.notifications) ? destination : paths.home)}
         onEdit={() => go(recordPaths.editAccount)} onPassword={() => go(paths.recovery)} onLogout={() => go(paths.signin, 'replace')} />
     case 'editAccount':
       return <AccountEditPage onBack={() => backTo(recordPaths.account)} />

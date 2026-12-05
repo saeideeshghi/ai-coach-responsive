@@ -37,6 +37,13 @@
   .app { --raya-app-height: 100dvh; }
 }
 
+@media (min-width: 1200px) {
+  .app {
+    /* Fit the 1672 × 941 reference to both available dimensions. */
+    --raya-wide-unit: clamp(0.52px, min(calc(var(--raya-app-height) / 941), calc(100vw / 1672)), 1px);
+  }
+}
+
 @media not all and (min-width: 600px) {
   .app {
     position: fixed;

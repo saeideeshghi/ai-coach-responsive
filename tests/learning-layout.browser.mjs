@@ -23,6 +23,14 @@ try {
         const featured = page.getByRole('region', { name: 'دورهٔ منتخب' })
         if (width === 1672 && height === 941) {
           const heroTitle = page.getByRole('heading', { level: 1 })
+          const unit = await heroTitle.evaluate(el => {
+            const probe = document.createElement('span')
+            probe.style.cssText = 'position:absolute;width:calc(1000 * var(--raya-wide-unit))'
+            el.append(probe)
+            const value = probe.getBoundingClientRect().width / 1000
+            probe.remove()
+            return value
+          })
           const sourceType = [
             [heroTitle, 44.9067, 'Catalog heading'],
             [heroTitle.locator('..').locator('p'), 26.6379, 'Catalog subtitle'],
@@ -30,7 +38,7 @@ try {
           ]
           for (const [element, reference, label] of sourceType) {
             const actual = await element.evaluate(e => parseFloat(getComputedStyle(e).fontSize))
-            assert.ok(Math.abs(actual - reference) < .02, `${label} matches the PDF font size: ${actual} vs ${reference}`)
+            assert.ok(Math.abs(actual - reference * unit) < .02, `${label} matches the PDF font size: ${actual} vs ${reference * unit}`)
           }
         }
         const image = featured.locator('img')

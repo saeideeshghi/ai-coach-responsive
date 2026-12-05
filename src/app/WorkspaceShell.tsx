@@ -45,24 +45,24 @@ export function WorkspaceShell({ active, current, go, onCoaching, children, imme
   const wide = useWideLayout()
   const records = layout === 'records'
   const family: ArtworkFamily = records ? 'records' : layout === 'home' ? 'home' : layout === 'courses' ? 'learning' : ['action', 'followup', 'progress'].includes(layout) ? 'tracking' : layout === 'receipt' ? 'receipt' : 'program'
-  return <div className={styles.shell} data-workspace={active || undefined} data-layout={layout} data-artwork={family} data-immersive={immersive || undefined} data-overlay-header={overlayHeader || undefined}>
+  return <div className={styles.shell} data-workspace={active || undefined} data-layout={layout} data-section={current} data-artwork={family} data-immersive={immersive || undefined} data-overlay-header={overlayHeader || undefined}>
     {active && wide && <>
       <aside className={styles.sidebar}>
         <button className={styles.brand} aria-label="خانه" onClick={() => go('/home')}><img src={brand} alt="Ai Coach" /></button>
         <nav aria-label="منوی فضای کاری">
           {destinations.map(([id, label, path]) => <button key={id} data-destination={id} aria-current={current === id ? 'page' : undefined} onClick={() => { if (id === 'coaching') onCoaching(); else if (path) go(path) }}>
-            <span aria-hidden="true"><WorkspaceIcon name={id} family="program" /></span><span>{label}</span>
+            <span aria-hidden="true"><WorkspaceIcon name={id} family="records" /></span><span>{label}</span>
           </button>)}
         </nav>
         <div className={styles.secondary}>
-          <button onClick={() => go('/account')}><WorkspaceIcon name="settings" family={family} /><span>تنظیمات</span></button>
-          <button aria-current={current === 'account' ? 'page' : undefined} onClick={() => go('/account')}><WorkspaceIcon name="profile" family={family} /><span>پروفایل</span></button>
+          <button onClick={() => go('/account')}><WorkspaceIcon name="settings" family="records" /><span>تنظیمات</span></button>
+          <button aria-current={current === 'account' ? 'page' : undefined} onClick={() => go('/account')}><WorkspaceIcon name="profile" family="records" /><span>پروفایل</span></button>
         </div>
       </aside>
       {!immersive && <header className={styles.header}>
-        <button onClick={() => go('/account')}><img src={avatar} alt="" /><span>سامان عزیز</span><WorkspaceIcon name="chevron" family={family} className={styles.profileChevron} /></button>
-        <button aria-label="گفت‌وگو با کوچ" onClick={onCoaching}><WorkspaceIcon name="chat" family={family} className={styles.chatIcon} /></button>
-        <button aria-label="اعلان‌ها" onClick={() => go('/notifications')}><WorkspaceIcon name="bell" family={family} />{records && <span className={styles.notificationDot} aria-hidden="true" />}</button>
+        <button onClick={() => go('/account')}><img src={avatar} alt="" /><span>سامان عزیز</span><WorkspaceIcon name="chevron" family="home" className={styles.profileChevron} /></button>
+        <button aria-label="گفت‌وگو با کوچ" onClick={onCoaching}><WorkspaceIcon name="chat" family="records" className={styles.chatIcon} /></button>
+        <button aria-label="اعلان‌ها" onClick={() => go('/notifications')}><WorkspaceIcon name="bell" family="records" /><span className={styles.notificationDot} aria-hidden="true" /></button>
       </header>}
     </>}
     <div className={styles.content}>{children}</div>

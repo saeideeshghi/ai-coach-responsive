@@ -139,7 +139,7 @@
 }
 
 /* Keep the purchase controls visible when the workspace has limited height. */
-@media (min-width: 600px) and (max-height: 700px) {
+@media (600px <= width < 1200px) and (max-height: 700px) {
   .screen[data-package] { padding-block: calc(38 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit)); gap: calc(18 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)); }
   .screen[data-package] .header { margin-block-end: 0; }
   .screen[data-package] .details { min-block-size: max(44px,calc(54 * var(--raya-wide-unit))); margin-block-start: calc(16 * var(--raya-wide-unit)); }
@@ -168,4 +168,13 @@
   .details { font-size: max(15px,calc(25.5152 * var(--raya-wide-unit))); }
   .amount h2 { font-size: max(16px,calc(24.4946 * var(--raya-wide-unit))); }
   .amount strong { font-size: max(18px,calc(32.6594 * var(--raya-wide-unit))); }
+}
+
+/* Preserve the offer's vertical rhythm from frame 31 at short desktop sizes. */
+@media (min-width: 1200px) {
+  .screen[data-package] { padding-block-start: calc(76.6 * var(--raya-wide-unit)); padding-block-end: calc(24 * var(--raya-wide-unit)); }
+  .screen[data-package] .header { margin-inline-start: calc(18 * var(--raya-wide-unit)); }
+  .screen[data-package] .back { inline-size: calc(32 * var(--raya-wide-unit)); block-size: calc(32 * var(--raya-wide-unit)); }
+  .screen[data-package]:not([data-contents]) .caption { margin-block-end: calc(13.66 * var(--raya-wide-unit)); }
+  .screen[data-package] .footer p { margin-block-start: calc(5 * var(--raya-wide-unit)); font-size: max(10px,calc(12 * var(--raya-wide-unit))); line-height: max(14px,calc(18 * var(--raya-wide-unit))); }
 }

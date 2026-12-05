@@ -12,7 +12,7 @@ export function OrderReview({ covered = false, onBack, onPay }: {
   useEffect(() => { if (!covered) title.current?.focus({ preventScroll: true }) }, [covered])
 
   return (
-    <section className={shell.screen} data-checkout-review inert={covered} aria-hidden={covered || undefined}
+    <section className={`${shell.screen} ${styles.screen}`} data-checkout-review inert={covered} aria-hidden={covered || undefined}
       aria-labelledby="order-review-title">
       <div className={styles.step}>
         <button type="button" className={shell.back} aria-label="بازگشت به بسته" onClick={onBack}>

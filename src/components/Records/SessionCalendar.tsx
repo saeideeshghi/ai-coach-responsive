@@ -50,6 +50,8 @@ export function SessionCalendar({
   const selected = month.sessions.filter(({ day }) => day === selectedDay)
   const days = Array.from({ length: month.days }, (_, index) => index + 1)
   const trailingDays = (7 - (month.leadingDays + month.days) % 7) % 7
+  const monthName = month.label.replace(/\s+[\d۰-۹٠-٩]+$/, '')
+  const year = month.label.slice(monthName.length)
 
   return (
     <div className={styles.calendar}>
@@ -114,7 +116,7 @@ export function SessionCalendar({
       </section>
       <div className={styles.results}>
       <h2 className={styles.result} aria-live="polite">
-        <span>{weekdays[(month.leadingDays + selectedDay - 1) % 7]}، {number.format(selectedDay)} {month.label}</span>
+        <span>{weekdays[(month.leadingDays + selectedDay - 1) % 7]}، {number.format(selectedDay)} {monthName}<span className={styles.selectedYear}>{year}</span></span>
         <small>{number.format(selected.length)} جلسه</small>
       </h2>
       {selected.length ? (
