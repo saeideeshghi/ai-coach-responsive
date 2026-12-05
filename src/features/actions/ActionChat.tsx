@@ -55,7 +55,7 @@ export function ActionChat({ action, service, onBack, isNextActionPreview }: {
     <ActionPageHeading title="گفت‌وگو با کوچ" onBack={onBack} />
     <ActionIdentity action={action} />
     <ScrollArea className={styles.messages} viewportClassName={styles.messagePadding} role="log" aria-label="پیام‌های گفت‌وگو" ref={log} tabIndex={0}>
-      {messages.map(message => <div key={message.id} className={styles.message} data-author={message.author}>
+      {messages.map((message, index) => <div key={message.id} className={styles.message} data-author={message.author} data-continuation={message.author === 'coach' && messages[index - 1]?.author === 'coach' || undefined}>
         {message.author === 'coach' && <span className={styles.avatar}><img src={brand} alt="" width="22" height="22" /></span>}
         <div>
           <p>{message.text}</p>

@@ -504,3 +504,13 @@
  .screen[data-scenario='complete'] .activeCards li { padding-inline-start: calc(11.78 * var(--raya-wide-unit)); gap: calc(40 * var(--raya-wide-unit)); }
  .screen[data-scenario='complete'] .activeCards li > span:last-child { background: #113427; color: #18e4aa; }
 }
+
+/* Frame 41 keeps the current-system metadata centered between its dividers. */
+@media (min-width: 1200px) {
+ .activeCards > section:first-child:not(.completedBanner) { gap: calc(18 * var(--raya-wide-unit)); }
+ .activeCards > section:first-child:not(.completedBanner) > p { text-align: center; padding-inline: calc(20 * var(--raya-wide-unit)); font-size: calc(16.6099 * var(--raya-wide-unit)); }
+ .activeCards > section:first-child > header h2 { font-size: calc(18.0108 * var(--raya-wide-unit)); }
+ .activeCards > section:first-child > strong { font-size: calc(20 * var(--raya-wide-unit)); }
+ .activeCards > section:first-child > small { font-size: calc(17.8107 * var(--raya-wide-unit)); }
+ .activeCards > section:first-child > header > small { font-size: calc(17.5105 * var(--raya-wide-unit)); }
+}

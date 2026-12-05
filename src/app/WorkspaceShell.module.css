@@ -239,7 +239,7 @@
   .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button { display: flex; flex-direction: row; align-items: center; justify-content: start; box-sizing: border-box; block-size: calc(66.1354 * var(--raya-wide-unit)); min-block-size: 0; margin: 0; padding: 0 calc(15.19 * var(--raya-wide-unit)); gap: calc(24.4946 * var(--raya-wide-unit)); border: calc(1.22473 * var(--raya-wide-unit)) solid transparent; border-radius: calc(23.8822 * var(--raya-wide-unit)); background: transparent; color: #f4eee7; font-size: calc(22.45336 * var(--raya-wide-unit)); line-height: calc(36.742 * var(--raya-wide-unit)); font-weight: 600; }
   .shell[data-workspace][data-layout] .sidebar nav button:first-child { font-weight: 500; }
   .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button svg { inline-size: calc(24.4946 * var(--raya-wide-unit)); block-size: calc(24.4946 * var(--raya-wide-unit)); }
-  .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current] { border-color: transparent; background: linear-gradient(#181617,#181617) padding-box,linear-gradient(90deg,#5d514b80,#ff7615e6) border-box; color: #f4eee7; }
+  .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current] { border-color: transparent; border-width: var(--raya-wide-unit); border-radius: calc(16 * var(--raya-wide-unit)); background: linear-gradient(#171617,#171617) padding-box,linear-gradient(270deg,#ad5824c4 0%,#82401fb8 23%,#44281d8f 57%,#18161630 100%) border-box; color: #f4eee7; }
   .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current] svg { color: #ff800d; fill: none; }
   .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button::before, .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button::after { display: none; }
 }
@@ -258,4 +258,11 @@
 @media (600px <= width < 1200px) and (max-height: 650px) {
   .shell[data-layout] .sidebar nav button { min-block-size: 38px; padding-block: 1px; gap: 1px; font-size: 12px; }
   .shell[data-layout] .sidebar nav svg { inline-size: 18px; block-size: 18px; }
+}
+
+/* Frame 41 active treatment is a stroke-only SVG, with no background fill. */
+@media (min-width: 1200px) {
+ .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current] { background: transparent; }
+ .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current]::before { display: block; content: ''; position: absolute; pointer-events: none; inset: calc(-1 * var(--raya-wide-unit)); padding: 0; inline-size: auto; min-inline-size: 0; block-size: auto; background: url('../assets/desktop/workspace-home-active.svg') center / 100% 100% no-repeat; mask: none; }
+ .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button { position: relative; }
 }

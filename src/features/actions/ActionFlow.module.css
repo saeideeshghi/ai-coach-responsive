@@ -405,3 +405,78 @@
 @media (min-width: 1000px) and (min-height: 700px) {
  .screen[data-detail]:has(.detailCards) { display: grid; grid-template-rows: minmax(0, max-content) auto; align-content: start; }
 }
+
+/* Keep tracking summaries readable when the desktop canvas scales down. */
+@media (min-width: 1000px) {
+ .trackingCards .system h2, .trackingCards .current h3 { line-height: 1.65; margin-block: 6px; }
+ .trackingCards .system > p, .trackingCards .current > p { line-height: 1.65; margin-block: 4px; }
+ .trackingCards .system progress { margin-block-start: max(12px,calc(22 * var(--raya-wide-unit))); }
+ .trackingCards .cardActions { padding-block-start: 8px; }
+ .trackingCards .cardActions button:first-child { position: relative; padding-inline: 32px; }
+ .trackingCards .cardActions button:first-child > svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+ .trackingCards .actionList header { box-sizing: border-box; min-block-size: max(48px,calc(58 * var(--raya-wide-unit))); padding-block-end: 8px; }
+}
+
+@media (min-width: 1000px) {
+ .trackingCards .actionList header h2 { display: grid; grid-template-columns: calc(28 * var(--raya-wide-unit)) minmax(0,1fr); align-items: center; gap: calc(6 * var(--raya-wide-unit)); }
+ .trackingCards .actionList header h2::before { content: ''; justify-self: center; flex: none; inline-size: calc(12 * var(--raya-wide-unit)); block-size: calc(12 * var(--raya-wide-unit)); border-radius: 50%; background: #ff7909; }
+ .trackingCards .cardActions button:last-child { position: relative; padding-inline: 32px; }
+ .trackingCards .cardActions button:last-child > svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+}
+
+@media (min-width: 1000px) {
+ .trackingCards .actionList li > :is(div,button) { padding-inline: 0; }
+ .trackingCards .rowIndex { justify-self: stretch; text-align: center; }
+}
+
+/* Give tracking titles breathing room without moving the marker/index column. */
+@media (min-width: 1000px) {
+ .trackingCards .actionList header h2 { column-gap: max(14px,calc(22 * var(--raya-wide-unit))); }
+ .trackingCards .actionList .rowTitle { padding-inline-start: max(10px,calc(16 * var(--raya-wide-unit))); }
+}
+
+/* Frame 52: the conversation occupies the left column; its divider spans the screen. */
+@media (min-width: 1000px) {
+  .chatScreen {
+    position: relative;
+    grid-template-columns: minmax(0, 480fr) minmax(0, 1150fr);
+    padding: calc(20 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit));
+    border: 1px solid #303334;
+    border-radius: calc(14 * var(--raya-wide-unit));
+    background: radial-gradient(ellipse at 9% 13%, #64300e99, transparent 27%), radial-gradient(ellipse at 98% 86%, #76380c88, transparent 25%), #121619;
+    overflow: hidden;
+  }
+  .chatScreen::before {
+    content: ''; position: absolute; pointer-events: none;
+    inset-block: calc(20 * var(--raya-wide-unit));
+    inset-inline-start: 31.1%; border-inline-start: 1px solid #ffffff24;
+  }
+  .chatScreen .pageHeader { padding: calc(126 * var(--raya-wide-unit)) calc(28 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit)); }
+  .chatScreen .identity { padding: calc(20 * var(--raya-wide-unit)) calc(28 * var(--raya-wide-unit)); }
+  .chatScreen .identity strong { color: #ff7909; font-size: calc(34 * var(--raya-wide-unit)); line-height: 1.65; }
+  .chatScreen .identity p { font-size: calc(27 * var(--raya-wide-unit)); line-height: 1.7; }
+  .chatScreen .identity h2 { margin-block: calc(28 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); padding-block-start: calc(12 * var(--raya-wide-unit)); border-block-start: 1px solid #ffffff30; font-size: calc(46 * var(--raya-wide-unit)); line-height: 1.45; }
+  .chatScreen .messages { border: 0; }
+  .chatScreen .messagePadding { padding: calc(46 * var(--raya-wide-unit)) calc(88 * var(--raya-wide-unit)) calc(12 * var(--raya-wide-unit)) calc(76 * var(--raya-wide-unit)); }
+  .chatScreen .message { gap: calc(30 * var(--raya-wide-unit)); margin-block-end: calc(26 * var(--raya-wide-unit)); }
+  .chatScreen .message p { font-size: calc(28 * var(--raya-wide-unit)); line-height: 1.8; padding: calc(24 * var(--raya-wide-unit)) calc(34 * var(--raya-wide-unit)); background: linear-gradient(120deg, #261c1699, #111619aa); }
+  .chatScreen .message[data-continuation] .avatar { visibility: hidden; }
+  .chatScreen .avatar { background: #151718; }
+  .chatScreen .avatar img { filter: none; }
+  .chatScreen .attachment { box-sizing: border-box; inline-size: 82%; min-block-size: calc(124 * var(--raya-wide-unit)); margin-block-start: calc(22 * var(--raya-wide-unit)); padding: calc(20 * var(--raya-wide-unit)) calc(32 * var(--raya-wide-unit)); border: 2px solid #ffffff30; border-radius: calc(34 * var(--raya-wide-unit)); background: linear-gradient(120deg,#201a18,#171c1f); }
+  .chatScreen .attachment img { box-sizing: content-box; padding: calc(22 * var(--raya-wide-unit)); border-radius: calc(26 * var(--raya-wide-unit)); background: #49290f; inline-size: calc(32 * var(--raya-wide-unit)); block-size: calc(44 * var(--raya-wide-unit)); }
+  .chatScreen .attachment small { margin-block-start: calc(20 * var(--raya-wide-unit)); }
+  .chatScreen .suggestions { justify-content: flex-start; gap: calc(30 * var(--raya-wide-unit)); inline-size: calc(100% - 78 * var(--raya-wide-unit)); }
+  .chatScreen .suggestions button { font-size: calc(30 * var(--raya-wide-unit)); padding-inline: calc(40 * var(--raya-wide-unit)); }
+  .chatScreen .composer { inline-size: calc(100% - 78 * var(--raya-wide-unit)); border: 2px solid #ffffff38; background: #171819; margin-block: calc(8 * var(--raya-wide-unit)) calc(66 * var(--raya-wide-unit)); gap: calc(22 * var(--raya-wide-unit)); padding-inline: calc(22 * var(--raya-wide-unit)) calc(10 * var(--raya-wide-unit)); }
+  .chatScreen .composer input { font-size: calc(32 * var(--raya-wide-unit)); }
+  .chatScreen .composer button[type='submit'] img { inline-size: calc(38 * var(--raya-wide-unit)); block-size: calc(38 * var(--raya-wide-unit)); }
+}
+@media (min-width: 1000px) {
+  .chatScreen .identity strong { font-size: calc(30 * var(--raya-wide-unit)); }
+  .chatScreen .identity p { font-size: calc(23 * var(--raya-wide-unit)); }
+  .chatScreen .identity h2 { font-size: calc(42 * var(--raya-wide-unit)); }
+  .chatScreen .avatar img { filter: brightness(0) saturate(100%) invert(50%) sepia(75%) saturate(1863%) hue-rotate(339deg); }
+  .chatScreen .attachment { margin-inline-end: auto; }
+  .chatScreen .suggestions button { background: linear-gradient(120deg,#30251d,#201e1c); }
+}

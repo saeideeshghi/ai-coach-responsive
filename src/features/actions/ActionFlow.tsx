@@ -1,3 +1,4 @@
+import workspaceIcons from '../../assets/desktop/workspace-record-icons.svg?no-inline'
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea'
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -54,18 +55,8 @@ export function ActionBadge({ kind, animated = false }: { kind: 'check' | 'clock
   </span>
 }
 
-function HomeReturnArrow() {
-  return <svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="none">
-    <path d="M14.167 8.5H2.833M7.083 12.75 2.833 8.5l4.25-4.25"
-      stroke="currentColor" strokeWidth="1.16875" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-}
-
 function ConversationIcon() {
-  return <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
-    strokeLinecap="round" strokeLinejoin="round">
-    <path d="M14.2 7.6a6.1 6.1 0 0 1-8.5 5.7L2 14l.9-3.1a6.1 6.1 0 1 1 11.3-3.3Z" /><path d="M5.5 7.6h5" />
-  </svg>
+  return <svg aria-hidden="true" width="14" height="14" viewBox="0 0 30.6182 30.6182" fill="none"><use href={workspaceIcons + '#chat'} /></svg>
 }
 
 function StatusSheet({ view, action, review, nextAction, onTracking, onOpen }: Pick<ActionFlowProps, 'action' | 'review' | 'nextAction' | 'onTracking' | 'onOpen'> & {
@@ -145,7 +136,7 @@ function Tracking({ action, titles, active, status, covered, nav, onHome, onOpen
             <button type="button" onClick={openAction}>{revision ? 'مشاهدهٔ بازخورد' : needsReview ? 'مشاهدهٔ وضعیت' : nextAvailable ? 'ادامهٔ اقدام بعدی' : 'ادامهٔ اقدام'}<ProgramChevron /></button>
             <button type="button" onClick={needsReview ? onHome : () => onOpen(action.id, 'chat')}>
               <span>{needsReview ? 'بازگشت به خانه' : 'گفت‌وگو با کوچ'}</span>
-              {needsReview ? <HomeReturnArrow /> : <ConversationIcon />}
+              <ProgramChevron />
             </button>
           </div>
         </section>
