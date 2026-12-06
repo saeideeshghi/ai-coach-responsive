@@ -480,3 +480,14 @@
   .chatScreen .attachment { margin-inline-end: auto; }
   .chatScreen .suggestions button { background: linear-gradient(120deg,#30251d,#201e1c); }
 }
+
+.sheetActions > :is(.primary, .secondary) { padding-inline: 44px; }
+.sheetActions > :is(.primary, .secondary) svg { left: 16px; }
+
+/* Reserve a separate slot for the arrow so confirmation labels stay readable. */
+.sheetActions > :is(.primary, .secondary) { min-inline-size: 0; white-space: nowrap; padding-inline: 32px; }
+.sheetActions > :is(.primary, .secondary) svg { left: 12px; inline-size: 14px; block-size: 14px; inset-block-start: calc(50% - 7px); }
+@media (min-width: 1000px) {
+ .sheetActions { gap: calc(20 * var(--raya-wide-unit)); }
+ .sheetActions > :is(.primary, .secondary) { font-size: clamp(14px,calc(26 * var(--raya-wide-unit)),26px); }
+}

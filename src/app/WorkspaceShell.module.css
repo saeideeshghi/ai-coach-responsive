@@ -266,3 +266,6 @@
  .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button[aria-current]::before { display: block; content: ''; position: absolute; pointer-events: none; inset: calc(-1 * var(--raya-wide-unit)); padding: 0; inline-size: auto; min-inline-size: 0; block-size: auto; background: url('../assets/desktop/workspace-home-active.svg') center / 100% 100% no-repeat; mask: none; }
  .shell[data-workspace][data-layout] .sidebar :is(nav,.secondary) button { position: relative; }
 }
+@media (min-width: 1000px) {
+ .shell[data-layout='records']:is([data-section='history'],[data-section='followup']) .header::after { display: none; }
+}

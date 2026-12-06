@@ -94,16 +94,17 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
   const homeContent = useRef<HTMLDivElement>(null)
   const covered = starting || preparationReadyAt !== undefined
   const awaitingProgram = preparing && !active
+  const actionsComplete = progress.completed === progress.total
   const actionUnderReview = actionStatus !== 'current'
   const ongoingAction = active && !actionUnderReview && !programComplete && !oneSystem && !returning
   const actionTitle = actionStatus === 'revision' ? 'مشاهدهٔ بازخورد کوچ' : actionUnderReview ? 'مشاهدهٔ وضعیت'
     : nextAction ? 'مشاهدهٔ اقدام بعدی' : 'ادامهٔ اقدام'
-  const activityTone = nextAction || oneSystem ? 'complete' : actionStatus === 'revision' ? 'revision' : actionUnderReview ? 'review' : 'current'
-  const title = programComplete ? 'مشاهدهٔ گزارش نهایی' : oneSystem ? 'مشاهدهٔ وضعیت سیستم‌ها'
+  const activityTone = progress.completed >= 2 || oneSystem ? 'complete' : actionStatus === 'revision' ? 'revision' : actionUnderReview ? 'review' : 'current'
+  const title = programComplete ? 'مشاهدهٔ گزارش نهایی' : actionsComplete ? 'مشاهدهٔ نتایج' : oneSystem ? 'مشاهدهٔ وضعیت سیستم‌ها'
     : returning ? 'ادامهٔ مسیر' : active ? actionTitle : awaitingProgram ? 'مشاهدهٔ جمع‌بندی جلسه'
       : completed ? 'جمع‌بندی و پیشنهاد کوچ' : 'شروع جلسهٔ رایگان با کوچ'
   const introduction = programComplete ? 'برنامهٔ هفت سیستم شما به پایان رسید.' : returning ? 'از همان اقدام قبلی ادامه دهید.'
-    : active ? actionStatus === 'revision' ? 'بازخورد کوچ برای اقدام شما آماده است.'
+    : actionsComplete ? 'اقدام‌ها تأیید شده‌اند؛ وضعیت آموزش‌ها و نتیجهٔ برنامه را ببینید.' : active ? actionStatus === 'revision' ? 'بازخورد کوچ برای اقدام شما آماده است.'
       : actionStatus === 'review' ? 'گزارش برای کوچ ارسال شده است.'
         : nextAction && actionStatus === 'current' ? 'اقدام بعدی در همین زیرسیستم آماده است.' : 'اقدام فعلی برنامهٔ کوچینگ را ادامه دهید.'
       : awaitingProgram ? 'پرداخت تأیید شد و برنامه در حال آماده‌سازی است.'
@@ -142,7 +143,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               <span className={styles.coachLabel}>{title}</span><ProgramChevron />
             </button>
           </header>
-          <section className={styles.roadmap} data-finished={programComplete || undefined} aria-label="راهنمای مسیر شما">
+          <section className={styles.roadmap} data-finished={programComplete || undefined} data-actions-complete={actionsComplete || undefined} aria-label="راهنمای مسیر شما">
             <h2>
               <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15" stroke="currentColor"
@@ -152,13 +153,13 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
             </h2>
             <ol>
               {milestones.map((milestone, index) => <li key={milestone}
-                aria-current={!programComplete && index === (active ? 1 : 0) ? 'step' : undefined}>
-                <span className={styles.marker} data-completed={programComplete || (completed && index === 0) || (active && index === 1)}
+                aria-current={!programComplete && index === (active ? actionsComplete ? 3 : 2 : 0) ? 'step' : undefined}>
+                <span className={styles.marker} data-completed={programComplete || (completed && index === 0) || (active && index <= (actionsComplete ? 2 : 1))}
                   aria-hidden="true">
-                  {(programComplete || index === 0 || (active && index === 1)) && <svg className={index === 0 && !completed && !programComplete ? styles.currentCheck : undefined} viewBox="0 0 12 12" width="10" height="10" fill="none">
+                  {(programComplete || index === 0 || (active && index <= (actionsComplete ? 2 : 1))) && <svg className={index === 0 && !completed && !programComplete ? styles.currentCheck : undefined} viewBox="0 0 12 12" width="10" height="10" fill="none">
                     <path d="m2 6 2.5 2.5L10 3" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>}
-                </span>{milestone}
+                </span><button type="button" className={styles.milestoneLink} onClick={index >= 2 ? onFollowup : onOpenCoach}>{milestone}</button>
               </li>)}
             </ol>
           </section>
@@ -182,7 +183,7 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
           </div>}
           {active && !programComplete && <div className={styles.activeCards}>
             <section>
-              <header><h2>{oneSystem ? 'آخرین سیستم تکمیل‌شده' : 'سیستم جاری'}</h2><small>{oneSystem ? '۱' : '۰'} از ۷ سیستم تکمیل شده</small></header>
+              <header><h2>{progress.completed === progress.total ? 'زیرسیستم تکمیل‌شده' : oneSystem ? 'آخرین سیستم تکمیل‌شده' : 'سیستم جاری'}</h2><small>{oneSystem ? '۱' : '۰'} از ۷ سیستم تکمیل شده</small></header>
               <strong>مبانی سیستم مدیریت کسب‌وکار</strong>
               {!oneSystem && <>
                 <p>زیرسیستم · توافق‌نامه‌های نقش، مسئولیت و نتایج مورد انتظار</p>
@@ -194,8 +195,8 @@ export function ProgramHome({ completed, preparing, active, starting, preparatio
               <ul>
                 <ActivityEntry icon="document" status="تکمیل شد">اتمام جلسهٔ رایگان</ActivityEntry>
                 <ActivityEntry icon="check" status="تکمیل شد">تحلیل وضعیت فعلی تیم</ActivityEntry>
-                <ActivityEntry icon="document" tone={activityTone} status={nextAction || oneSystem ? 'تکمیل شد' : actionStatus === 'revision' ? 'نیازمند اصلاح' : actionUnderReview ? 'در بررسی' : 'در جریان'}>مقایسهٔ نقش‌های فعلی با ساختار مطلوب</ActivityEntry>
-                <ActivityEntry icon="clock" tone={oneSystem ? 'complete' : nextAction ? 'current' : 'upcoming'} status={oneSystem ? 'تکمیل شد' : nextAction ? 'در جریان' : 'پیش‌رو'}>تعیین شاخص‌های ارزیابی عملکرد</ActivityEntry>
+                <ActivityEntry icon="document" tone={activityTone} status={progress.completed >= 2 || oneSystem ? 'تکمیل شد' : actionStatus === 'revision' ? 'نیازمند اصلاح' : actionUnderReview ? 'در بررسی' : 'در جریان'}>مقایسهٔ نقش‌های فعلی با ساختار مطلوب</ActivityEntry>
+                <ActivityEntry icon="clock" tone={progress.completed >= 3 || oneSystem ? 'complete' : nextAction ? 'current' : 'upcoming'} status={progress.completed >= 3 || oneSystem ? 'تکمیل شد' : nextAction ? 'در جریان' : 'پیش‌رو'}>تعیین شاخص‌های ارزیابی عملکرد</ActivityEntry>
               </ul>
             </section>
           </div>}

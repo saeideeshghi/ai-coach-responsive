@@ -1,3 +1,4 @@
+import { sessionStore, isStoredTimestamp } from '../lib/sessionStore'
 import type { ActionItem, ActionMessage, ActionReview, ActionRevision, ActionService } from '../features/actions/action'
 
 export const demoAction: ActionItem = {
@@ -40,22 +41,33 @@ export const demoActionTitles = [
   'بازبینی نتیجه و اصلاح نقش‌ها',
 ] as const
 
+export const demoProgramActions: readonly ActionItem[] = [demoAction, demoNextAction,
+  ...[
+    ['responsibility-plan', 'طراحی برنامهٔ اجرایی مسئولیت‌ها', 'برای هر مسئولیت، مسئول اصلی و موعد اجرا را مشخص کنید.', 'برنامهٔ اجرایی مسئولیت‌ها و موعدهای آن‌ها.'],
+    ['responsibility-pilot', 'اجرای آزمایشی تقسیم مسئولیت‌ها', 'تقسیم مسئولیت‌ها را در یک دورهٔ کوتاه اجرا و نتیجه را ثبت کنید.', 'گزارش اجرای آزمایشی و مسائل مشاهده‌شده.'],
+    ['review-roles', 'بازبینی نتیجه و اصلاح نقش‌ها', 'نتیجهٔ اجرا را با شاخص‌ها مقایسه و نقش‌های مبهم را اصلاح کنید.', 'نسخهٔ بازبینی‌شدهٔ نقش‌ها و نتیجهٔ ارزیابی.'],
+  ].map(([id, title, instruction, output], index) => ({
+    ...demoAction, id, title, position: index + 4,
+    reason: instruction, steps: [instruction, 'نتیجه را مستند کنید و برای بررسی کوچ بفرستید.'], output, notes: instruction,
+  })),
+]
+
 const welcomeMessage = 'سلام سامان. در مقایسهٔ نقش‌های فعلی با ساختار مطلوب، روی کدام بخش کار می‌کنی؟'
 const nextActionMessage = 'برای هر نقش، یک شاخص قابل اندازه‌گیری تعریف کنیم. از کدام نقش می‌خواهی شروع کنی؟'
 const actionKey = (id: string, field: string) => 'raya-demo-action:' + id + ':' + field
 
 type StoredReview = ActionReview & { dueAt?: number; revision?: ActionRevision }
-const reviewDelay = 20_000
+const reviewDelay = 1_500
 
 function readReview(id: string): StoredReview {
-  const saved = sessionStorage.getItem(actionKey(id, 'review'))
+  const saved = sessionStore.getItem(actionKey(id, 'review'))
   if (saved === '1') return { status: 'review', revised: false }
   if (saved) {
     try {
       const review = JSON.parse(saved) as Partial<StoredReview> | null
       if (review && typeof review.revised === 'boolean' &&
         (review.status === 'current' || review.status === 'review' || review.status === 'revision' || review.status === 'approved') &&
-        (review.dueAt === undefined || Number.isSafeInteger(review.dueAt))) {
+        (review.dueAt === undefined || isStoredTimestamp(review.dueAt))) {
         return { ...review, status: review.status, revised: review.revised }
       }
     } catch {
@@ -66,7 +78,7 @@ function readReview(id: string): StoredReview {
 }
 
 function saveReview(id: string, review: StoredReview) {
-  sessionStorage.setItem(actionKey(id, 'review'), JSON.stringify(review))
+  sessionStore.setItem(actionKey(id, 'review'), JSON.stringify(review))
   return review
 }
 
@@ -83,7 +95,7 @@ export const demoActions: ActionService = {
     saveReview(id, { status: 'review', revised: Boolean(revision), dueAt: Date.now() + reviewDelay, revision })
   },
   messages(id) {
-    const saved = sessionStorage.getItem(actionKey(id, 'messages'))
+    const saved = sessionStore.getItem(actionKey(id, 'messages'))
     if (saved) {
       try {
         const messages = JSON.parse(saved) as Partial<ActionMessage>[] | null
@@ -91,7 +103,7 @@ export const demoActions: ActionService = {
           typeof message.id === 'string' && typeof message.text === 'string' &&
           (message.author === 'user' || message.author === 'coach') &&
           (message.attachment === undefined || typeof message.attachment === 'boolean') &&
-          (message.sentAt === undefined || (Number.isSafeInteger(message.sentAt) && message.sentAt >= 0)))) {
+          (message.sentAt === undefined || isStoredTimestamp(message.sentAt)))) {
           return messages as ActionMessage[]
         }
       } catch {
@@ -113,7 +125,7 @@ export const demoActions: ActionService = {
         ? 'الگوی مقایسه نقش‌ها را براساس شرایط تیم خودت تکمیل کن.'
         : 'از مسئولیت‌هایی شروع کن که بین دو یا چند نفر مشترک‌اند. برای هر مورد، نقش فعلی و نقش مطلوب را در یک جدول بنویس.' },
     ]
-    sessionStorage.setItem(actionKey(id, 'messages'), JSON.stringify(next))
+    sessionStore.setItem(actionKey(id, 'messages'), JSON.stringify(next))
     return next
   },
 }

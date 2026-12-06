@@ -1,3 +1,4 @@
+import { sessionStore } from '../../lib/sessionStore'
 export type Option = { id: string; label: string; description?: string; wideDescription?: string; icon?: string }
 type Question = { group: string; lines: readonly string[]; hint?: readonly string[]; options?: readonly Option[] }
 
@@ -96,7 +97,7 @@ const storageKey = 'raya-profile-v2'
 
 export function loadDraft(): ProfileDraft {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? 'null')
+    const saved = JSON.parse(sessionStore.getItem(storageKey) ?? 'null')
     if (!saved || typeof saved !== 'object') return emptyDraft
 
     const answers: Record<number, string> = {}
@@ -119,11 +120,7 @@ export function loadDraft(): ProfileDraft {
 }
 
 export function storeDraft(value: ProfileDraft) {
-  try {
-    sessionStorage.setItem(storageKey, JSON.stringify(value))
-  } catch {
-    // The form still keeps its draft in memory when storage is unavailable.
-  }
+  sessionStore.setItem(storageKey, JSON.stringify(value))
 }
 
 export function hasAnswer(draft: ProfileDraft, step: number) {

@@ -1,3 +1,4 @@
+import { sessionStore } from '../lib/sessionStore'
 import type { CheckoutService, Order, PaymentOutcome, PaymentStatus } from '../features/program/checkout'
 
 const key = 'raya-demo-package-order'
@@ -7,7 +8,7 @@ const statuses: readonly PaymentStatus[] = [...outcomes, 'redirecting', 'verifyi
 
 function readOrder(): Order | undefined {
   try {
-    const stored = sessionStorage.getItem(key)
+    const stored = sessionStore.getItem(key)
     if (!stored) return
     const order = JSON.parse(stored) as Partial<Order> | null
     if (!order || typeof order.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(order.id)) return
@@ -21,7 +22,7 @@ function readOrder(): Order | undefined {
 }
 
 function save(order: Order) {
-  sessionStorage.setItem(key, JSON.stringify(order))
+  sessionStore.setItem(key, JSON.stringify(order))
   return order
 }
 

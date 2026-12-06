@@ -1,3 +1,4 @@
+import { sessionStore } from '../lib/sessionStore'
 import { flushSync } from 'react-dom'
 import { lazy, Suspense, useEffect, useReducer, useRef } from 'react'
 import { OpeningSplash } from '../components/OpeningSplash/OpeningSplash'
@@ -15,11 +16,11 @@ import { RecordsFlow } from '../features/records/RecordsFlow'
 import { RecordPage } from '../features/records/RecordPage'
 import { recordPaths } from './recordsRoute'
 import { ProgramProgressPage } from '../features/actions/ProgramProgressPage'
-import { programScenario, programScenarioKey } from '../fixtures/programProgress'
+import { programScenario, programScenarioKey, demoProgramProgress } from '../fixtures/programProgress'
 import { ActionFlow } from '../features/actions/ActionFlow'
 import type { ActionView } from '../features/actions/action'
 import { actionProgress } from '../features/actions/action'
-import { demoAction, demoActions, demoActionTitles, demoNextAction } from '../fixtures/actions'
+import { demoActions, demoActionTitles, demoNextAction, demoProgramActions } from '../fixtures/actions'
 import { demoCheckout } from '../fixtures/checkout'
 import { demoSystems } from '../fixtures/program'
 import { ProgramHome } from '../features/program/ProgramHome'
@@ -45,18 +46,20 @@ export function App() {
   const preparationMotion = route.page === 'home' && route.preparationMotion && program.readyAt !== undefined
   const demo = route.page === 'home' ? new URLSearchParams(window.location.search).get('demo') : null
   const requestedScenario = programScenario(demo)
-  const scenario = demo === 'reset' ? undefined : requestedScenario ?? programScenario(sessionStorage.getItem(programScenarioKey))
+  const programProgress = demoProgramProgress()
+  const scenario = demo === 'reset' ? undefined : requestedScenario ?? (programProgress.complete ? 'complete' : programScenario(sessionStore.getItem(programScenarioKey)))
   const active = program.status === 'active' || Boolean(scenario)
   const canWatch = program.status !== 'unpaid' || Boolean(scenario)
 
   useEffect(() => {
-    if (demo === 'reset') sessionStorage.removeItem(programScenarioKey)
-    else if (requestedScenario) sessionStorage.setItem(programScenarioKey, requestedScenario)
+    if (demo === 'reset') sessionStore.removeItem(programScenarioKey)
+    else if (requestedScenario) sessionStore.setItem(programScenarioKey, requestedScenario)
   }, [demo, requestedScenario])
-  const trackingAction = demoActions.read(demoAction.id).status === 'approved' ? demoNextAction : demoAction
+  const trackingAction = demoProgramActions.find(item => demoActions.read(item.id).status !== 'approved') ?? demoProgramActions[demoProgramActions.length - 1]
   const trackingReview = demoActions.read(trackingAction.id)
+  const actionsComplete = programProgress.actionsComplete
   const selectedAction = route.page === 'action'
-    ? [demoAction, demoNextAction].find(item => item.id === route.actionId && (item === demoAction || item === trackingAction))
+    ? demoProgramActions.find(item => item.id === route.actionId && item.position <= trackingAction.position)
     : undefined
   const action = selectedAction ?? trackingAction
   const review = demoActions.read(action.id)
@@ -138,7 +141,7 @@ export function App() {
     onHistory: openHistory,
   }
   const learningNav = <ProgramNavigation current="learning" {...navHandlers} />
-  const progressPage = route.page === 'progress' || (route.page === 'followup' && (scenario === 'complete' || scenario === 'one-system'))
+  const progressPage = route.page === 'progress' || (route.page === 'followup' && (scenario === 'complete' || scenario === 'one-system' || actionsComplete))
 
 
   function openAction(id: string, view: ActionView) {
@@ -270,7 +273,7 @@ export function App() {
               progress={actionProgress(trackingAction, trackingReview.status, demoActionTitles.length)}
               onOpenRecords={page => navigate(recordPaths[page])}
               onChat={() => active && scenario !== 'complete' ? openAction(trackingAction.id, 'chat') : openCoaching()}
-              onOpenAction={() => scenario === 'one-system' ? navigate(paths.progress) : openAction(trackingAction.id, trackingReview.status === 'current' ? 'detail' : 'review')}
+              onOpenAction={() => actionsComplete || scenario === 'one-system' ? navigate(paths.progress) : openAction(trackingAction.id, trackingReview.status === 'current' ? 'detail' : 'review')}
               onFollowup={() => navigate(paths.followup)} onLearning={openLearning} onHistory={openHistory}
               preparationReadyAt={preparationMotion ? program.readyAt : undefined}
               onPreparationEnd={() => navigate(paths.home, 'replace')}
@@ -280,13 +283,13 @@ export function App() {
           )}
           {route.page === 'records' && <RecordsFlow route={route} scenario={scenario} summary={summaryAddress}
             nav={<ProgramNavigation current="history" {...navHandlers} />} go={navigate} backTo={backTo} />}
-          {progressPage && <ProgramProgressPage scenario={scenario} overview={route.page === 'progress'}
+          {progressPage && <ProgramProgressPage onLearning={openLearning} remainingCourses={programProgress.remainingCourses.length} actionsComplete={actionsComplete} scenario={scenario} overview={route.page === 'progress'}
             nav={<ProgramNavigation current="followup" {...navHandlers} />}
-            onTracking={() => scenario === 'one-system' ? backTo(paths.home) : backTo(paths.followup)}
+            onTracking={() => actionsComplete || scenario === 'one-system' ? backTo(paths.home) : backTo(paths.followup)}
             onReport={() => navigate(recordPaths.report)} />}
           {((route.page === 'followup' && !progressPage) || route.page === 'action') && (
             <ActionFlow action={action} trackingAction={trackingAction} trackingStatus={trackingReview.status}
-              review={review} nextAction={action === demoAction ? demoNextAction : undefined}
+              review={review} nextAction={demoProgramActions.find(item => item.position === action.position + 1)}
               titles={demoActionTitles} service={demoActions} active={active} isNextActionPreview={action === demoNextAction}
               view={route.page === 'action' && selectedAction ? route.view : 'tracking'}
               onHome={() => backTo(paths.home)}

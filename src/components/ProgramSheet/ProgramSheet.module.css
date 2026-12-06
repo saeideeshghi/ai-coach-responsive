@@ -192,3 +192,11 @@
  .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) > p { grid-row: 3; }
  .sheet:is([data-sheet='redirecting'],[data-sheet='verifying']) > [role='status'] { grid-row: 4; margin: 0; }
 }
+@media (min-width: 1000px) {
+ .sheet[data-sheet='action-approved'] { border-radius: calc(44 * var(--raya-wide-unit)); border: 1px solid #a68a70; background: linear-gradient(105deg,#603013dd,#202020ef 48%,#33271fee); }
+ .sheet[data-sheet='action-approved'] > :last-child { display: flex; justify-content: center; gap: calc(20 * var(--raya-wide-unit)); }
+}
+@media (min-width: 1000px) {
+ .sheet[data-sheet='action-approved'] > :last-child { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
+ .sheet[data-sheet='action-approved'] > :last-child:has(> :only-child) { grid-template-columns: minmax(0,1fr); max-inline-size: 100%; }
+}

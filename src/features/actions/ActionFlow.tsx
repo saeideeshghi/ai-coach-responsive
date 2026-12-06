@@ -79,7 +79,7 @@ function StatusSheet({ view, action, review, nextAction, onTracking, onOpen }: P
       primary: 'مشاهدهٔ بازخورد کوچ', secondary: 'بعداً اصلاح می‌کنم', next: () => onOpen(action.id, 'feedback'),
     },
     approved: {
-      badge: 'check', title: 'تأیید موفق اقدام', copy: nextAction ? 'اقدام بعدی در همین زیرسیستم آماده است.' : 'کوچ انجام این اقدام را تأیید کرد.',
+      badge: 'check', title: 'تأیید موفق اقدام', copy: nextAction ? 'اقدام بعدی در همین زیرسیستم آماده است.' : 'اقدام‌ها تأیید شدند؛ وضعیت آموزش‌ها و نتیجهٔ برنامه را بررسی کنید.',
       primary: nextAction ? 'مشاهدهٔ اقدام بعدی' : 'بازگشت به برنامه', secondary: 'بازگشت به برنامه',
       next: nextAction ? () => onOpen(nextAction.id, 'detail') : onTracking,
     },

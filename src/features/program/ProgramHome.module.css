@@ -514,3 +514,11 @@
  .activeCards > section:first-child > small { font-size: calc(17.8107 * var(--raya-wide-unit)); }
  .activeCards > section:first-child > header > small { font-size: calc(17.5105 * var(--raya-wide-unit)); }
 }
+.milestoneLink { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* Completing this subsystem retains the active-program reference geometry. */
+.screen[data-active] .roadmap[data-actions-complete] ol::before { background: #ff790a; }
+@media (min-width: 1000px) {
+ .screen[data-active] .roadmap[data-actions-complete] .marker[data-completed='true'] { background: #ff7807; }
+ .coachLabel { white-space: nowrap; }
+}

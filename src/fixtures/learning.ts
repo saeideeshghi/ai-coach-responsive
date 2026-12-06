@@ -1,3 +1,4 @@
+import { sessionStore, isStoredTimestamp } from '../lib/sessionStore'
 import hero from '../assets/learning/course-hero.webp'
 import management from '../assets/learning/management.webp'
 import leadership from '../assets/learning/leadership.webp'
@@ -55,12 +56,12 @@ const storageKey = (courseId: string, lessonId: string) => `raya-lesson:${course
 
 export const demoLearning: LearningProgress = {
   read(courseId, lessonId) {
-    const saved = sessionStorage.getItem(storageKey(courseId, lessonId))
+    const saved = sessionStore.getItem(storageKey(courseId, lessonId))
     if (saved) {
       try {
         const { seconds, completed, completedAt } = JSON.parse(saved)
         if (typeof seconds === 'number' && Number.isFinite(seconds) && seconds >= 0 && typeof completed === 'boolean') {
-          return { seconds, completed, completedAt: Number.isSafeInteger(completedAt) && completedAt >= 0 ? completedAt : undefined }
+          return { seconds, completed, completedAt: isStoredTimestamp(completedAt) ? completedAt : undefined }
         }
       } catch {
         // A stale local record falls back to the start of the lesson.
@@ -70,6 +71,6 @@ export const demoLearning: LearningProgress = {
   },
   save(courseId, lessonId, progress) {
     const completedAt = progress.completed ? this.read(courseId, lessonId).completedAt ?? Date.now() : undefined
-    sessionStorage.setItem(storageKey(courseId, lessonId), JSON.stringify({ ...progress, completedAt }))
+    sessionStore.setItem(storageKey(courseId, lessonId), JSON.stringify({ ...progress, completedAt }))
   },
 }

@@ -195,7 +195,17 @@ export function LessonPage({ course, lessonId, progress, canWatch, nav, onBack, 
           })}
         </ol>
       </section>
-      {sample && completed && next && hasUnfinishedLessons && <button className={styles.next} type="button" onClick={() => onLesson(next.id)}>
+      {canWatch && !completed && <button className={styles.next} type="button" onClick={() => {
+        progress.save(course.id, lessonId, { seconds: initial.seconds, completed: true })
+        setCompleted(true)
+        setPlaying(false)
+      }}>
+        تکمیل آزمایشی درس<ProgramChevron />
+      </button>}
+      {canWatch && completed && !next && <button className={styles.next} type="button" onClick={onBack}>
+        بازگشت به دوره‌ها<ProgramChevron />
+      </button>}
+      {canWatch && completed && next && hasUnfinishedLessons && <button className={styles.next} type="button" onClick={() => onLesson(next.id)}>
         درس بعدی<ProgramChevron />
       </button>}
     </ScrollArea>

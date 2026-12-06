@@ -1,3 +1,4 @@
+import { sessionStore } from '../lib/sessionStore'
 import type { AccountProfile } from '../components/Records/AccountEditor'
 import type { NoteContent } from '../components/Records/NoteEditor'
 import type { CalendarMonth } from '../components/Records/SessionCalendar'
@@ -61,7 +62,7 @@ type Preferences = Record<(typeof preferences)[number]['key'], boolean>
 
 function read<T>(key: string, fallback: T, isValid: (value: unknown) => value is T): T {
   try {
-    const value: unknown = JSON.parse(sessionStorage.getItem('raya-records:' + key) ?? 'null')
+    const value: unknown = JSON.parse(sessionStore.getItem('raya-records:' + key) ?? 'null')
     return isValid(value) ? value : fallback
   } catch {
     return fallback
@@ -69,7 +70,7 @@ function read<T>(key: string, fallback: T, isValid: (value: unknown) => value is
 }
 
 function save<T>(key: string, value: T): T {
-  sessionStorage.setItem('raya-records:' + key, JSON.stringify(value))
+  sessionStore.setItem('raya-records:' + key, JSON.stringify(value))
   return value
 }
 

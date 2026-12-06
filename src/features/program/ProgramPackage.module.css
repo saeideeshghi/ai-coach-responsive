@@ -178,3 +178,7 @@
   .screen[data-package]:not([data-contents]) .caption { margin-block-end: calc(13.66 * var(--raya-wide-unit)); }
   .screen[data-package] .footer p { margin-block-start: calc(5 * var(--raya-wide-unit)); font-size: max(10px,calc(12 * var(--raya-wide-unit))); line-height: max(14px,calc(18 * var(--raya-wide-unit))); }
 }
+/* Keep payment controls reachable on shallow desktop windows. */
+@media (min-width: 1200px) and (max-height: 570px) {
+  .screen[data-package] { padding-block-start: calc(64 * var(--raya-wide-unit)); padding-block-end: calc(12 * var(--raya-wide-unit)); row-gap: calc(18 * var(--raya-wide-unit)); }
+}
