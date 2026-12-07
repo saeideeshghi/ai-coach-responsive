@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {chromium,firefox} from 'playwright'
 import {preview} from 'vite'
+import {readFile} from 'node:fs/promises'
+const {version}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'))
 const base='/ai-coach-responsive/'
 const server=process.env.RAYA_PAGES_ORIGIN?undefined:await preview({base,build:{outDir:process.env.RAYA_RELEASE_DIR??'dist'},preview:{host:'127.0.0.1',port:0}})
 const origin=process.env.RAYA_PAGES_ORIGIN??`http://127.0.0.1:${server.httpServer.address().port}`
@@ -9,7 +11,7 @@ try{
  if(process.env.RAYA_EXPECTED_SHA){
   const release=await(await fetch(origin+base+'release.json?verify='+Date.now())).json()
   assert.equal(release.sourceCommit,process.env.RAYA_EXPECTED_SHA)
-  assert.equal(release.version,'0.1.17')
+  assert.equal(release.version,version)
  }
  for(const engine of [chromium,firefox]){
   const browser=await engine.launch(engine===chromium?{channel:'msedge'}:{})

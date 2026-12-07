@@ -68,7 +68,12 @@ function readReview(id: string): StoredReview {
       if (review && typeof review.revised === 'boolean' &&
         (review.status === 'current' || review.status === 'review' || review.status === 'revision' || review.status === 'approved') &&
         (review.dueAt === undefined || isStoredTimestamp(review.dueAt))) {
-        return { ...review, status: review.status, revised: review.revised }
+        const value = { ...review, status: review.status, revised: review.revised }
+        // Migrate old demo waits once; re-reading must not restart the deadline.
+        if (value.status === 'review' && value.dueAt !== undefined && value.dueAt > Date.now() + reviewDelay) {
+          return saveReview(id, { ...value, dueAt: Date.now() + reviewDelay })
+        }
+        return value
       }
     } catch {
       // Discard unreadable records from earlier demo tabs.

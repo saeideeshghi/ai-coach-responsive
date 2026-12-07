@@ -16,6 +16,7 @@ import styles from './ActionFlow.module.css'
 type ActionFlowProps = {
   action: ActionItem
   titles: readonly string[]
+  onReviewChange: () => void
   service: ActionService
   active: boolean
   isNextActionPreview: boolean
@@ -59,9 +60,18 @@ function ConversationIcon() {
   return <svg aria-hidden="true" width="14" height="14" viewBox="0 0 30.6182 30.6182" fill="none"><use href={workspaceIcons + '#chat'} /></svg>
 }
 
-function StatusSheet({ view, action, review, nextAction, onTracking, onOpen }: Pick<ActionFlowProps, 'action' | 'review' | 'nextAction' | 'onTracking' | 'onOpen'> & {
+function StatusSheet({ view, action, review, nextAction, onTracking, onOpen, service, onReviewChange }: Pick<ActionFlowProps, 'action' | 'review' | 'nextAction' | 'onTracking' | 'onOpen' | 'service' | 'onReviewChange'> & {
   view: 'submitted' | 'review'
 }) {
+  useEffect(() => {
+    if (view !== 'review' || review.status !== 'review') return
+    const check = () => {
+      if (service.check(action.id).status !== 'review') onReviewChange()
+    }
+    check()
+    const timer = window.setInterval(check, 250)
+    return () => window.clearInterval(timer)
+  }, [action.id, view, review.status, service, onReviewChange])
   const submitted = view === 'submitted'
   const state = submitted ? 'submitted' : review.status
   const responses = {
@@ -86,7 +96,7 @@ function StatusSheet({ view, action, review, nextAction, onTracking, onOpen }: P
   } as const
   if (state === 'current') return null
   const response = responses[state]
-  return <ProgramSheet badge={<ActionBadge kind={response.badge} animated />}
+  return <ProgramSheet key={state} badge={<ActionBadge kind={response.badge} animated />}
     variant={'action-' + state} exitMotion={state === 'approved' ? 'fade' : 'slide'} onClose={onTracking} title={response.title} description={response.copy}>
     {(exit, swap) => <div className={styles.sheetActions}>
       <button type="button" className={styles.primary} onClick={() => submitted ? swap(response.next) : exit(response.next)}>
@@ -224,7 +234,7 @@ function Detail({ action, nav, review, onBack, onOpen, onSubmit }: Pick<ActionFl
 }
 
 export function ActionFlow(props: ActionFlowProps) {
-  const { action, trackingAction, trackingStatus, review, nextAction, titles, service, active, isNextActionPreview, view, onHome, onCoaching, onTracking, onLearning, onHistory, onSystems, onBack, onOpen, onSubmit } = props
+  const { action, trackingAction, trackingStatus, review, nextAction, titles, service, onReviewChange, active, isNextActionPreview, view, onHome, onCoaching, onTracking, onLearning, onHistory, onSystems, onBack, onOpen, onSubmit } = props
   const nav = <ProgramNavigation current="followup" onHome={onHome} onCoaching={onCoaching} onFollowup={onTracking} onLearning={onLearning} onHistory={onHistory} />
   if (active && view === 'detail') return <Detail action={action} nav={nav} review={review} onBack={onBack}
     onOpen={onOpen} onSubmit={onSubmit} />
@@ -233,6 +243,6 @@ export function ActionFlow(props: ActionFlowProps) {
   const status = active && review.status !== 'current' && (view === 'submitted' || view === 'review') ? view : null
   return <>
     <Tracking action={trackingAction} titles={titles} active={active} status={trackingStatus} covered={status !== null} nav={nav} onHome={onHome} onOpen={onOpen} onSystems={onSystems} />
-    {status && <StatusSheet action={action} review={review} nextAction={nextAction} view={status} onTracking={onTracking} onOpen={onOpen} />}
+    {status && <StatusSheet service={service} onReviewChange={onReviewChange} action={action} review={review} nextAction={nextAction} view={status} onTracking={onTracking} onOpen={onOpen} />}
   </>
 }

@@ -132,7 +132,10 @@ export function App() {
   }
 
   const openHistory = () => navigate(recordPaths.history)
-  const openCoaching = () => navigate(completed ? summaryAddress : paths.startSession)
+  const openCoaching = () => {
+    if (canWatch) returnFromOrder(true)
+    else navigate(completed ? summaryAddress : paths.startSession)
+  }
   const navHandlers = {
     onHome: () => backTo(paths.home),
     onCoaching: openCoaching,
@@ -277,7 +280,7 @@ export function App() {
               onFollowup={() => navigate(paths.followup)} onLearning={openLearning} onHistory={openHistory}
               preparationReadyAt={preparationMotion ? program.readyAt : undefined}
               onPreparationEnd={() => navigate(paths.home, 'replace')}
-              onOpenCoach={() => navigate(completed ? summaryAddress : paths.startSession)}
+              onOpenCoach={openCoaching}
               onStart={() => navigate(coachAddress(demoSessionId), 'replace')}
               onClose={() => backTo(paths.home)} />
           )}
@@ -290,10 +293,10 @@ export function App() {
           {((route.page === 'followup' && !progressPage) || route.page === 'action') && (
             <ActionFlow action={action} trackingAction={trackingAction} trackingStatus={trackingReview.status}
               review={review} nextAction={demoProgramActions.find(item => item.position === action.position + 1)}
-              titles={demoActionTitles} service={demoActions} active={active} isNextActionPreview={action === demoNextAction}
+              titles={demoActionTitles} service={demoActions} onReviewChange={refreshProgram} active={active} isNextActionPreview={action === demoNextAction}
               view={route.page === 'action' && selectedAction ? route.view : 'tracking'}
               onHome={() => backTo(paths.home)}
-              onCoaching={() => navigate(completed ? summaryAddress : paths.startSession)}
+              onCoaching={openCoaching}
               onTracking={returnToTracking} onLearning={openLearning} onHistory={openHistory}
               onSystems={() => navigate(paths.progress)} onBack={returnFromAction} onOpen={openAction}
               onSubmit={(revision) => {
