@@ -3,7 +3,7 @@ import back from '../../assets/account/back.svg'
 import icons from '../../assets/profile/options.svg?no-inline'
 import desktopIcons from '../../assets/profile/options-desktop.svg?no-inline'
 import searchIcon from '../../assets/profile/search.svg'
-import { featured, goalLimit, hasAnswer, industryCatalogue, loadDraft, questions, reasons, searchIndustries, storeDraft } from './profileDraft'
+import { customIndustry, customIndustryLimit, featured, goalLimit, hasAnswer, loadDraft, questions, reasons, searchIndustries, selectedIndustry, storeDraft } from './profileDraft'
 import type { Option } from './profileDraft'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { useSheetMotion } from '../../components/ProgramSheet/useSheetMotion'
@@ -38,7 +38,7 @@ function Options({ label, items, selected, multiple = false, onChange }: {
         const checked = selected.includes(id)
         return (
           <label className={styles.option} data-described={Boolean(description)} key={id}>
-            {icon && <svg aria-hidden="true" width="24" height="24">
+            {icon && <svg aria-hidden="true" width="24" height="24" fill="none">
               <use className={styles.mobileOptionIcon} href={icons + '#' + icon} width="100%" height="100%" />
               <use className={styles.desktopOptionIcon} href={(icon.startsWith('reason-') || icon === 'clock' || icon.startsWith('picker-') ? icons : desktopIcons) + '#' + icon} width="100%" height="100%" />
             </svg>}
@@ -70,7 +70,10 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
   const wide = useWideLayout()
   const heading = useRef<HTMLHeadingElement>(null)
   const [picked, setPicked] = useState(selection)
-  const options = searchIndustries(query)
+  const matches = searchIndustries(query)
+  const custom = customIndustry(query)
+  const options = custom && !matches.some(item => item.label === custom.label)
+    ? [...matches, { ...custom, description: 'ثبت همین حوزهٔ فعالیت' }] : matches
   const { backdrop, panel, closing, exit } = useSheetMotion()
 
   useEffect(() => {
@@ -94,7 +97,7 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
         </header>
         <div className={styles.search} data-query={Boolean(query) || undefined}>
           <img src={searchIcon} width="18" height="18" alt="" />
-          <input ref={search} type="search" aria-label="جستجو در حوزه‌های کسب‌وکار"
+          <input ref={search} type="search" maxLength={customIndustryLimit} aria-label="جستجو در حوزه‌های کسب‌وکار"
             placeholder="جستجو در حوزه‌های کسب‌وکار..." value={query} onChange={(event) => onQuery(event.target.value)} />
           {query && <button type="button" aria-label="پاک کردن جستجو" onClick={() => {
             onQuery('')
@@ -106,7 +109,7 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
             setPicked(id)
             if (wide) exit(() => onConfirm(id))
           }} />
-            : <p role="status">حوزه‌ای پیدا نشد.</p>}
+            : null}
         </div>
         <button type="button" className={styles.primary} onClick={() => picked && exit(() => onConfirm(picked))}
           disabled={!options.some(({ id }) => id === picked)}>تأیید انتخاب</button>
@@ -133,7 +136,7 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
   const restoreMore = useRef(false)
   const current = questions[step - 1]
   const selected = draft.answers[step]
-  const industry = industryCatalogue.find(({ id }) => id === selected)
+  const industry = selectedIndustry(selected)
   const featuredOptions = industry && !featured.some(({ id }) => id === industry.id)
     ? [...featured.slice(0, -1), industry] : featured
 

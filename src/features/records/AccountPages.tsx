@@ -55,7 +55,7 @@ export function AccountPage({ onBack, onEdit, onPassword, onLogout }: {
     <RecordGroup title="اطلاعات حساب" icon={<AccountIcon name="user" />}>
       <dl className={styles.accountRows}>
         {([[ 'نام و نام خانوادگی', profile.name], ['ایمیل', profile.email], ['شماره همراه', profile.phone]] as const).map(([label, value]) => (
-          <div key={label}><dt>{label}</dt><dd dir="auto">{value || '—'}</dd></div>
+          <div key={label}><dt>{label}</dt><dd dir="auto">{value || '—'}</dd><button className={styles.accountRowEdit} type="button" aria-label={'ویرایش ' + label} onClick={onEdit}><ProgramChevron /></button></div>
         ))}
       </dl>
     </RecordGroup>
@@ -68,9 +68,9 @@ export function AccountPage({ onBack, onEdit, onPassword, onLogout }: {
       <SettingsSwitch compact label="ورود دومرحله‌ای" icon={<AccountIcon name="security" />} checked={false} disabled onChange={() => {}} />
     </RecordGroup>
     <RecordGroup title="دربارهٔ برنامه" icon={<AccountIcon name="info" />}>
-      <dl className={styles.accountRows}><div><dt>نسخهٔ برنامه</dt><dd>۱٫۰٫۰</dd></div></dl>
-      <details className={styles.about}><summary>قوانین و حریم خصوصی</summary><p>داده‌های این نسخهٔ آزمایشی در همان زبانهٔ مرورگر ذخیره می‌شوند.</p></details>
-      <details className={styles.about}><summary>راهنمای استفاده</summary><p>از نوار اصلی می‌توانید به خانه، کوچینگ، آموزش، پیگیری و سوابق بروید.</p></details>
+      <dl className={styles.accountRows}><div><dt>نسخهٔ برنامه</dt><dd>۱٫۰٫۰</dd><span className={styles.desktopRowChevron}><ProgramChevron /></span></div></dl>
+      <details className={styles.about}><summary>قوانین و حریم خصوصی<span className={styles.desktopRowChevron}><ProgramChevron /></span></summary><p>داده‌های این نسخهٔ آزمایشی در همان زبانهٔ مرورگر ذخیره می‌شوند.</p></details>
+      <details className={styles.about}><summary>راهنمای استفاده<span className={styles.desktopRowChevron}><ProgramChevron /></span></summary><p>از نوار اصلی می‌توانید به خانه، کوچینگ، آموزش، پیگیری و سوابق بروید.</p></details>
     </RecordGroup>
   </RecordPage>
 }

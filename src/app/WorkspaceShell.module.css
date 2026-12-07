@@ -269,3 +269,13 @@
 @media (min-width: 1000px) {
  .shell[data-layout='records']:is([data-section='history'],[data-section='followup']) .header::after { display: none; }
 }
+/* Reserve breathing room below the final desktop navigation item. */
+@media (min-width:600px) {
+ .shell[data-workspace][data-layout] .sidebar {padding-block-end:max(22px,calc(28 * var(--raya-wide-unit)));}
+}
+@media (min-width:1200px) {
+ .shell[data-workspace][data-layout][data-section='account'] .sidebar {padding-block-end:calc(65.83 * var(--raya-wide-unit));}
+}
+@media (min-width:1000px) {
+ .shell[data-workspace][data-layout][data-section='account'] .header::after {display:block;content:'';position:absolute;left:0;bottom:0;inline-size:calc(100% - 47 * var(--raya-wide-unit));block-size:var(--raya-wide-unit);background:#eee4db18;pointer-events:none;}
+}

@@ -366,3 +366,41 @@
   .page[data-view='account'] .content section:not(.accountIdentity) { padding-block: 8px; }
   .page[data-view='account'] .footer { padding-block-end: calc(8 * var(--raya-wide-unit)); }
 }
+/* Keep the account actions clear of the desktop frame edge. */
+@media (min-width:1000px) {
+ .page[data-view='account'] .footer {padding-block-end:max(24px,calc(30 * var(--raya-wide-unit)));}
+ .page[data-view='account'] .content section:not(.accountIdentity) {padding-block-end:max(16px,calc(22 * var(--raya-wide-unit)));}
+}
+.accountRowEdit,.desktopRowChevron {display:none;}
+/* Account frame 65: reference geometry, row actions and restrained surfaces. */
+@media (min-width:1000px) {
+ .page[data-view='account'] .heading {padding-block-end:calc(22 * var(--raya-wide-unit));}
+ .page[data-view='account'] .content {grid-template-columns:645fr 649fr;gap:calc(14.29 * var(--raya-wide-unit)) calc(22.454 * var(--raya-wide-unit));padding-inline:calc(45.14 * var(--raya-wide-unit)) calc(81.648 * var(--raya-wide-unit));}
+ .page[data-view='account'] .content > section:not(.accountIdentity) {min-block-size:calc(226.575 * var(--raya-wide-unit));padding:calc(12.247 * var(--raya-wide-unit)) calc(22.454 * var(--raya-wide-unit));gap:calc(5.104 * var(--raya-wide-unit));}
+ .page[data-view='account'] .content > section:nth-child(n+4) {min-block-size:calc(229.637 * var(--raya-wide-unit));}
+ .page[data-view='account'] .content h2 {font-size:calc(28 * var(--raya-wide-unit));line-height:calc(42 * var(--raya-wide-unit));margin-block-end:calc(4 * var(--raya-wide-unit));}
+ .page[data-view='account'] .content > section {border-color:#e6cdc03d;background:linear-gradient(140deg,#00000008,#ffffff04);}
+ .page[data-view='account'] .accountRows > div,.page[data-view='account'] .accountRowButton,.page[data-view='account'] .about summary,.page[data-view='account'] .content label[data-compact='true'] {position:relative;min-block-size:calc(44.907 * var(--raya-wide-unit));font-size:calc(24 * var(--raya-wide-unit));line-height:1.55;background:#212123;border-color:#e6d5ca26;}
+ .page[data-view='account'] .accountRows {gap:calc(5.104 * var(--raya-wide-unit));}
+ .page[data-view='account'] .accountRows dd {color:#f4eee7;padding-inline-end:calc(32 * var(--raya-wide-unit));}
+ .page[data-view='account'] .accountIdentity span {text-align:start;}
+ .page[data-view='account'] .accountIdentity small {font-size:calc(26 * var(--raya-wide-unit));}
+ .accountRowEdit,.desktopRowChevron {display:grid;place-items:center;position:absolute;inset-inline-end:0;inset-block:0;inline-size:calc(34 * var(--raya-wide-unit));color:#f4eee7;}
+ .accountRowEdit {border:0;background:transparent;cursor:pointer;}
+ .accountRowEdit svg,.desktopRowChevron svg {inline-size:calc(16 * var(--raya-wide-unit));block-size:calc(16 * var(--raya-wide-unit));}
+ .page[data-view='account'] .about summary {padding-inline-end:calc(40 * var(--raya-wide-unit));}
+ .page[data-view='account'] .footer {padding-block-start:calc(9.185 * var(--raya-wide-unit));padding-block-end:calc(65.83 * var(--raya-wide-unit));}
+ .page[data-view='account'] .footer > button[data-appearance='destructive'] {font-size:calc(32 * var(--raya-wide-unit));font-weight:700;min-block-size:calc(64.298 * var(--raya-wide-unit));background:transparent;}
+ .page[data-view='account'] .footer > button[data-appearance='destructive'] img {display:none;}
+}
+@media (min-width:1000px) and (max-height:740px) {
+ .page[data-view='account'] .heading {padding-block-end:calc(12 * var(--raya-wide-unit));}
+ .page[data-view='account'] .footer {padding-block-end:max(24px,calc(30 * var(--raya-wide-unit)));}
+}
+@media (min-width:1000px) {
+ .page[data-view='account'] .heading {padding-block-end:calc(23.14 * var(--raya-wide-unit));}
+ .page[data-view='account'] .heading h1 {font-size:calc(36.742 * var(--raya-wide-unit));line-height:calc(60.9 * var(--raya-wide-unit));}
+ .page[data-view='account'] .accountIdentity strong {line-height:calc(42 * var(--raya-wide-unit));}
+ .page[data-view='account'] .accountIdentity small {line-height:calc(35 * var(--raya-wide-unit));}
+ .page[data-view='account'] .accountRows dd {padding-inline-end:0;padding-left:calc(32 * var(--raya-wide-unit));}
+}

@@ -195,7 +195,6 @@ function CoachRoom({ session, service, onExit, onSummary }: {
       <CoachMedia
         ref={media}
         media={session.media}
-        activeScene={started || view === 'chat'}
         showChatPoster={view === 'chat' && playback === 'ready'}
         onPosition={setPosition}
         onPlayback={(state) => {

@@ -330,3 +330,8 @@
   .room[data-mode='chat'] .content::before { background: linear-gradient(transparent 30%, #07070950 48%, #070709 90%); }
   .actionError { inset-block-start: 86px; max-inline-size: 560px; margin-inline: auto; }
 }
+/* One stable desktop scene; portrait media never peeks through its edges. */
+@media (min-width:600px) {
+ .video,.chatPoster {visibility:hidden;transition:none;}
+ .desktopScene img,.room[data-mode='chat'] .desktopScene img {object-position:center;}
+}

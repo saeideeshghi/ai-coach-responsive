@@ -60,7 +60,7 @@ export async function verifyBeforeCoach(browser, origin) {
     await industry.waitFor()
     const search = page.getByRole('searchbox')
     await search.fill('هیچ‌نتیجه')
-    await page.getByText('حوزه‌ای پیدا نشد.').waitFor()
+    await page.getByRole('radio', { name: 'هیچ‌نتیجه', exact: true }).waitFor()
     await search.fill('سلامت')
     await industry.getByRole('radio', { name: 'سلامت و زیبایی', exact: true }).waitFor()
     await search.fill('خرده فروشي')

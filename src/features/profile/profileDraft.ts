@@ -93,6 +93,19 @@ export const questions: readonly Question[] = [
 export type ProfileDraft = { answers: Record<number, string>; reasons: string[]; goal: string }
 const emptyDraft: ProfileDraft = { answers: {}, reasons: [], goal: '' }
 export const goalLimit = 300
+export const customIndustryLimit = 120
+const customIndustryPrefix = 'custom:'
+export function customIndustry(query: string): Option | undefined {
+  const label = Array.from(query.trim()).filter(character => character.charCodeAt(0) >= 32 && character.charCodeAt(0) !== 127).join('').slice(0, customIndustryLimit).trim()
+  return label ? { id: customIndustryPrefix + label, label, icon: 'services' } : undefined
+}
+export function selectedIndustry(id?: string): Option | undefined {
+  const listed = industryCatalogue.find(item => item.id === id) ?? featured.find(item => item.id === id)
+  if (listed) return listed
+  if (!id?.startsWith(customIndustryPrefix)) return undefined
+  const custom = customIndustry(id.slice(customIndustryPrefix.length))
+  return custom?.id === id ? custom : undefined
+}
 const storageKey = 'raya-profile-v2'
 
 export function loadDraft(): ProfileDraft {
@@ -105,7 +118,7 @@ export function loadDraft(): ProfileDraft {
       const step = index + 1
       const value = saved.answers?.[step]
       const options = step === 1 ? [...featured, ...industryCatalogue] : question.options
-      if (options?.some(({ id }) => id === value)) answers[step] = value
+      if (typeof value === 'string' && (options?.some(({ id }) => id === value) || (step === 1 && selectedIndustry(value)))) answers[step] = value
     })
     return {
       answers,

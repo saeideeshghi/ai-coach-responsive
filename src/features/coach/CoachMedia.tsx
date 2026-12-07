@@ -2,7 +2,6 @@ import { useEffect, useImperativeHandle, useRef } from 'react'
 import type { Ref } from 'react'
 import type { CoachSession } from './coachSession'
 import styles from './CoachRoom.module.css'
-import desktopReady from '../../assets/desktop/coach-room-ready.webp'
 import desktopActive from '../../assets/desktop/coach-room-active.webp'
 
 export type Playback = 'ready' | 'loading' | 'playing' | 'paused' | 'finished' | 'error'
@@ -13,11 +12,10 @@ export type CoachMediaControls = {
   isPlaying: () => boolean
 }
 
-export function CoachMedia({ media, ref, showChatPoster, activeScene, onPlayback, onPosition }: {
+export function CoachMedia({ media, ref, showChatPoster, onPlayback, onPosition }: {
   media: CoachSession['media']
   ref: Ref<CoachMediaControls>
   showChatPoster: boolean
-  activeScene: boolean
   onPlayback: (state: Playback) => void
   onPosition: (seconds: number) => void
 }) {
@@ -74,11 +72,10 @@ export function CoachMedia({ media, ref, showChatPoster, activeScene, onPlayback
         }}
       />
       {showChatPoster && <img className={styles.chatPoster} src={media.chatPosterUrl} alt="" />}
-      {/* The supplied desktop illustrations have no matching landscape demo
-          footage. Keep the same media clock/audio and render the actual scene
-          artwork on wide screens, rather than stretching the portrait video. */}
+      {/* Keep one landscape composition through ready, playback and chat.
+          The portrait clip still supplies the session clock and audio. */}
       <picture className={styles.desktopScene}>
-        <source media="(min-width: 600px)" srcSet={activeScene ? desktopActive : desktopReady} />
+        <source media="(min-width: 600px)" srcSet={desktopActive} />
         <img src={media.posterUrl} alt="" />
       </picture>
     </>

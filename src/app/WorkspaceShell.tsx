@@ -51,7 +51,7 @@ export function WorkspaceShell({ active, current, go, onCoaching, children, imme
         <button className={styles.brand} aria-label="خانه" onClick={() => go('/home')}><img src={brand} alt="Ai Coach" /></button>
         <nav aria-label="منوی فضای کاری">
           {destinations.map(([id, label, path]) => <button key={id} data-destination={id} aria-current={current === id ? 'page' : undefined} onClick={() => { if (id === 'coaching') onCoaching(); else if (path) go(path) }}>
-            <span aria-hidden="true"><WorkspaceIcon name={id} family={id === 'home' ? 'home' : 'records'} /></span><span>{label}</span>
+            <span aria-hidden="true"><WorkspaceIcon name={id} family={id === 'home' && current !== 'account' ? 'home' : 'records'} /></span><span>{label}</span>
           </button>)}
         </nav>
         <div className={styles.secondary}>
