@@ -1,15 +1,20 @@
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useContext, useEffect, useId, useRef, useState } from 'react'
 import back from '../../assets/account/back.svg'
 import icons from '../../assets/profile/options.svg?no-inline'
 import desktopIcons from '../../assets/profile/options-desktop.svg?no-inline'
 import searchIcon from '../../assets/profile/search.svg'
-import { customIndustry, customIndustryLimit, featured, goalLimit, hasAnswer, loadDraft, questions, reasons, searchIndustries, selectedIndustry, storeDraft } from './profileDraft'
+import { customIndustry, customIndustryLimit, featured, goalLimit, hasAnswer, questions, reasons, searchIndustries, selectedIndustry } from './profileDraft'
 import type { Option } from './profileDraft'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { useSheetMotion } from '../../components/ProgramSheet/useSheetMotion'
 import motion from '../../components/ProgramSheet/sheetMotion.module.css'
 import styles from './ProfilePage.module.css'
 import { useWideLayout } from '../../app/useWideLayout'
+import { ProfileQuestionsContext } from './ProfileQuestionsContext'
+import { useProfileService } from './profileService'
+import { ProfileNotice } from './ProfileNotice'
+import type { ProfileNoticeKind } from './ProfileNotice'
+import { PendingLabel } from '../account/PendingLabel'
 
 const digits = new Intl.NumberFormat('fa-IR')
 
@@ -22,12 +27,14 @@ function CopyLines({ lines }: { lines: readonly string[] }) {
   ))
 }
 
-function Options({ label, items, selected, multiple = false, onChange }: {
+function Options({ label, items, selected, multiple = false, onChange, onLimit, disabled = false }: {
   label: string
   items: readonly Option[]
   selected: readonly string[]
   multiple?: boolean
   onChange: (id: string) => void
+  onLimit?: () => void
+  disabled?: boolean
 }) {
   const group = useId()
 
@@ -37,7 +44,9 @@ function Options({ label, items, selected, multiple = false, onChange }: {
       {items.map(({ id, label: item, icon, description, wideDescription }) => {
         const checked = selected.includes(id)
         return (
-          <label className={styles.option} data-described={Boolean(description)} key={id}>
+          <label className={styles.option} data-described={Boolean(description)} key={id} onClick={event => {
+            if (multiple && !checked && selected.length >= 2) { event.preventDefault(); onLimit?.() }
+          }}>
             {icon && <svg aria-hidden="true" width="24" height="24" fill="none">
               <use className={styles.mobileOptionIcon} href={icons + '#' + icon} width="100%" height="100%" />
               <use className={styles.desktopOptionIcon} href={(icon.startsWith('reason-') || icon === 'clock' || icon.startsWith('picker-') ? icons : desktopIcons) + '#' + icon} width="100%" height="100%" />
@@ -49,7 +58,7 @@ function Options({ label, items, selected, multiple = false, onChange }: {
               aria-label={item}
               aria-describedby={description ? group + id : undefined}
               checked={checked}
-              disabled={multiple && !checked && selected.length >= 2}
+              disabled={disabled || (multiple && !checked && selected.length >= 2)}
               onChange={() => onChange(id)}
             />
           </label>
@@ -70,12 +79,12 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
   const wide = useWideLayout()
   const heading = useRef<HTMLHeadingElement>(null)
   const [picked, setPicked] = useState(selection)
+  const [invalid, setInvalid] = useState(false)
   const matches = searchIndustries(query)
   const custom = customIndustry(query)
   const options = custom && !matches.some(item => item.label === custom.label)
     ? [...matches, { ...custom, description: 'ثبت همین حوزهٔ فعالیت' }] : matches
-  const { backdrop, panel, closing, exit } = useSheetMotion()
-
+  const { backdrop, panel: panelRef, closing, exit } = useSheetMotion()
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
   }, [])
@@ -83,7 +92,10 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
   return (
     <div className={styles.pickerOverlay + (wide ? '' : ' ' + motion.overlay)} data-motion={closing ? 'closing' : undefined}>
       {!wide && <div className={motion.backdrop} ref={backdrop} aria-hidden="true" />}
-      <section ref={panel} className={styles.picker + ' ' + motion.panel} inert={closing}
+      <form ref={element => { panelRef.current = element }} className={styles.picker + ' ' + motion.panel} inert={closing} onSubmit={event => {
+        event.preventDefault()
+        if (picked && options.some(item => item.id === picked)) exit(() => onConfirm(picked)); else setInvalid(true)
+      }}
         role={wide ? 'region' : 'dialog'} aria-modal={wide ? undefined : true} aria-labelledby="industry-title" onKeyDown={(event) => {
           if (event.key === 'Escape') {
             event.preventDefault()
@@ -98,7 +110,7 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
         <div className={styles.search} data-query={Boolean(query) || undefined}>
           <img src={searchIcon} width="18" height="18" alt="" />
           <input ref={search} type="search" maxLength={customIndustryLimit} aria-label="جستجو در حوزه‌های کسب‌وکار"
-            placeholder="جستجو در حوزه‌های کسب‌وکار..." value={query} onChange={(event) => onQuery(event.target.value)} />
+            placeholder={wide ? 'جست‌وجو و انتخاب حوزهٔ کسب‌وکار...' : 'جستجو در حوزه‌های کسب‌وکار...'} value={query} onChange={(event) => onQuery(event.target.value)} />
           {query && <button type="button" aria-label="پاک کردن جستجو" onClick={() => {
             onQuery('')
             search.current?.focus()
@@ -106,14 +118,15 @@ function IndustryPicker({ query, selection, onQuery, onConfirm, onClose }: {
         </div>
         <div className={styles.results}>
           {options.length ? <Options label="حوزه‌های فعالیت" items={options} selected={picked ? [picked] : []} onChange={id => {
-            setPicked(id)
+            setPicked(id); setInvalid(false)
             if (wide) exit(() => onConfirm(id))
           }} />
             : null}
         </div>
-        <button type="button" className={styles.primary} onClick={() => picked && exit(() => onConfirm(picked))}
+        {invalid && <p className={styles.validation} role="alert">برای تأیید، یک حوزه را انتخاب کنید.</p>}
+        <button type="submit" className={styles.primary}
           disabled={!options.some(({ id }) => id === picked)}>تأیید انتخاب</button>
-      </section>
+      </form>
     </div>
   )
 }
@@ -130,17 +143,37 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
   onQuery: (query: string) => void
 }) {
   const wide = useWideLayout()
-  const [draft, setDraft] = useState(loadDraft)
+  const service = useProfileService()
+  const [initial] = useState(() => service.loadDraft())
+  const [draft, setDraft] = useState(initial.draft)
+  const [notice, setNotice] = useState<ProfileNoticeKind | undefined>(initial.unavailable ? 'draft-unavailable' : undefined)
+  const { items, initialMessage } = useContext(ProfileQuestionsContext)
+  const [validationState, setValidationState] = useState({ step, message: initialMessage ?? '' })
+  const validation = validationState.step === step ? validationState.message : ''
+  const setValidation = (message: string) => setValidationState({ step, message })
+  const [pending, setPending] = useState(false)
+  const submitController = useRef<AbortController | null>(null)
+  const warnedSave = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const more = useRef<HTMLButtonElement>(null)
   const restoreMore = useRef(false)
-  const current = questions[step - 1]
+  const current = items[step - 1]
   const selected = draft.answers[step]
   const industry = selectedIndustry(selected)
   const featuredOptions = industry && !featured.some(({ id }) => id === industry.id)
     ? [...featured.slice(0, -1), industry] : featured
 
-  useEffect(() => storeDraft(draft), [draft])
+  useEffect(() => {
+    if (draft === initial.draft) return
+    const controller = new AbortController()
+    void service.saveDraft(structuredClone(draft), controller.signal).catch(() => ({ ok: false as const, error: 'unavailable' as const })).then(result => {
+        if (controller.signal.aborted) return
+        if (result.ok) warnedSave.current = false
+        else if (!warnedSave.current) { warnedSave.current = true; setNotice('draft-failed') }
+    })
+    return () => { controller.abort() }
+  }, [draft, initial.draft, service])
+  useEffect(() => () => { submitController.current?.abort(); submitController.current = null }, [])
   useEffect(() => {
     if (picker) {
       restoreMore.current = true
@@ -156,22 +189,41 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
   }, [step, picker])
 
   function choose(id: string) {
+    setValidation('')
     setDraft(previous => ({ ...previous, answers: { ...previous.answers, [step]: id } }))
   }
 
+  async function submit() {
+    if (submitController.current) return
+    const controller = new AbortController()
+    submitController.current = controller
+    setPending(true)
+    try {
+      const result = await service.submit(structuredClone(draft), controller.signal)
+      if (controller.signal.aborted) return
+      if (result.ok) onFinish()
+      else setNotice(result.error === 'incomplete' ? 'incomplete' : 'submit-failed')
+    } catch { if (!controller.signal.aborted) setNotice('submit-failed') }
+    finally { if (submitController.current === controller) { submitController.current = null; if (!controller.signal.aborted) setPending(false) } }
+  }
   function advance() {
+    if (pending) return
+    if (!hasAnswer(draft, step)) {
+      setValidation(step === 6 ? 'برای ادامه، هدف خود را بنویسید.' : 'برای ادامه، یک گزینه انتخاب کنید.')
+      return
+    }
     if (step < questions.length) {
       onStep(step + 1)
       return
     }
     const incomplete = questions.findIndex((_, index) => !hasAnswer(draft, index + 1))
-    if (incomplete >= 0) onStep(incomplete + 1)
-    else onFinish()
+    if (incomplete >= 0) setNotice('incomplete')
+    else void submit()
   }
 
   return (
-    <section className={styles.screen} data-picker={picker} data-search={picker && Boolean(query.trim()) || undefined} data-step={step}>
-      <div className={styles.top} inert={picker && !wide}>
+    <section className={styles.screen} data-profile-notice={notice} data-picker={picker} data-search={picker && Boolean(query.trim()) || undefined} data-step={step}>
+      <div className={styles.top} inert={(picker && !wide) || pending || Boolean(notice)}>
         <button type="button" className={styles.back} onClick={picker ? onClosePicker : onBack} aria-label="بازگشت">
           <img src={back} alt="" width="10" height="16" />
         </button>
@@ -181,16 +233,18 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
         </div>
         <span className={styles.count}>سؤال {digits.format(step)} از {digits.format(questions.length)}</span>
       </div>
-      <div className={styles.form} inert={picker && !wide}>
+      <form className={styles.form} onClick={initialMessage && validation ? event => {
+        if (event.target instanceof HTMLInputElement && event.target.type === 'radio') setValidation('')
+      } : undefined} noValidate aria-busy={pending} inert={(picker && !wide) || Boolean(notice)} onSubmit={event => { event.preventDefault(); advance() }}>
         <header className={styles.question}>
           <small>{current.group}</small>
           <h1 ref={heading} tabIndex={-1}><CopyLines lines={current.lines} /></h1>
-          {current.hint && <p><CopyLines lines={current.hint} /></p>}
+          {current.hint && <p role={step === 5 && validation ? 'alert' : undefined}><CopyLines lines={step === 5 ? [validation || 'دو مورد را انتخاب کنید.'] : current.hint} /></p>}
         </header>
         {step === 1 && (
           <>
-            <Options label={current.lines.join(' ')} items={featuredOptions} selected={selected ? [selected] : []} onChange={choose} />
-            <button type="button" ref={more} className={styles.more} onClick={() => {
+            <Options disabled={pending} label={current.lines.join(' ')} items={featuredOptions} selected={selected ? [selected] : []} onChange={choose} />
+            <button type="button" disabled={pending} ref={more} className={styles.more} onClick={() => {
               restoreMore.current = true
               onOpenPicker()
             }}>
@@ -203,8 +257,9 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
             </button>
           </>
         )}
-        {current.options && <Options label={current.lines.join(' ')} items={current.options} selected={selected ? [selected] : []} onChange={choose} />}
-        {step === 5 && <Options label={current.lines.join(' ')} items={reasons} selected={draft.reasons} multiple onChange={(id) => {
+        {current.options && <Options disabled={pending} label={current.lines.join(' ')} items={current.options} selected={selected ? [selected] : []} onChange={choose} />}
+        {step === 5 && <Options disabled={pending} label={current.lines.join(' ')} items={reasons} selected={draft.reasons} multiple onLimit={() => setValidation('حداکثر دو مورد را انتخاب کنید.')} onChange={(id) => {
+          setValidation('')
           setDraft(previous => ({
             ...previous,
             reasons: previous.reasons.includes(id) ? previous.reasons.filter(value => value !== id) : [...previous.reasons, id],
@@ -212,23 +267,33 @@ export function ProfilePage({ step, picker, query, onStep, onFinish, onBack, onO
         }} />}
         {step === 6 && (
           <div className={styles.goal}>
-            <textarea aria-label="هدف کسب‌وکار" aria-describedby="goal-count" maxLength={goalLimit}
+            <textarea disabled={pending} aria-label="هدف کسب‌وکار" aria-describedby="goal-count" maxLength={goalLimit}
               value={draft.goal} placeholder="مثلاً فروش ماهانه را ۷۰٪ افزایش دهم، یا وابستگی کسب‌وکار به خودم را کمتر کنم."
               onChange={event => {
+                setValidation('')
                 const value = event.target.value
                 setDraft(previous => ({ ...previous, goal: value }))
               }} />
-            <small id="goal-count" dir="ltr">{digits.format(draft.goal.length)} / {digits.format(goalLimit)}</small>
+            <small id="goal-count" dir="ltr" data-limit={draft.goal.length === goalLimit || undefined}>{digits.format(draft.goal.length)} / {digits.format(goalLimit)}</small>
           </div>
         )}
-        <div className={styles.actions}>
-          <button type="button" className={styles.primary} disabled={!hasAnswer(draft, step)} onClick={advance}>
-            {step === questions.length ? 'شروع گفتگو' : 'ادامه'}
+        <div className={styles.actions} data-inline-warning={Boolean(initialMessage && validation) || undefined}>
+          {validation && step !== 5 && <p className={styles.validation} role="alert">{validation}</p>}
+          <button type="submit" className={styles.primary} aria-label={pending ? 'در حال ثبت اطلاعات…' : undefined} disabled={pending || !hasAnswer(draft, step)}>
+            {pending ? <PendingLabel>در حال ثبت اطلاعات</PendingLabel> : step === questions.length ? 'شروع گفتگو' : 'ادامه'}
           </button>
         </div>
-      </div>
+      </form>
       {picker && <IndustryPicker query={query} selection={selected} onQuery={onQuery} onClose={onClosePicker}
         onConfirm={(value) => { choose(value); onClosePicker() }} />}
+      {notice && <ProfileNotice kind={notice} onClose={() => setNotice(undefined)} onAction={() => {
+        const kind = notice; setNotice(undefined)
+        if (kind === 'submit-failed') void submit()
+        else if (kind === 'incomplete') onStep(questions.findIndex((_, index) => !hasAnswer(draft, index + 1)) + 1 || 1)
+        else if (kind === 'draft-unavailable') onStep(1)
+        else if (kind === 'draft-failed' && wide) setDraft(previous => ({ ...previous }))
+        else requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }))
+      }} />}
     </section>
   )
 }

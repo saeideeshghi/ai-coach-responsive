@@ -92,3 +92,8 @@
   .actions button:last-child { font-size: max(15px,calc(24 * var(--raya-wide-unit))); border-color: #474440; background: linear-gradient(#1b1b1a,#121313); }
   .close { position: absolute; inset: calc(26 * var(--raya-wide-unit)) calc(35 * var(--raya-wide-unit)) auto auto; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: none; color: #f4eee7; font: 400 36px / 1 var(--raya-font-family); cursor: pointer; }
 }
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .sheet h2 { font-weight: 600; }
+}

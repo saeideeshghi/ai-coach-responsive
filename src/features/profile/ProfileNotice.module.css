@@ -1,0 +1,43 @@
+.overlay { position:absolute; inset:0; z-index:30; display:flex; align-items:end; padding:16px 18px 40px; box-sizing:border-box; pointer-events:none; }
+.notice { pointer-events:auto; box-sizing:border-box; width:100%; padding:14px 12px 8px; border:1px solid #ffffff45; border-radius:16px; background:linear-gradient(110deg,#3b2114,#202125 85%); color:#f4eee7; text-align:center; font-family:var(--raya-font-family); }
+.notice h2 { margin:0; font-size:17px; line-height:1.55; outline:none; }
+.notice p { margin:2px 0 12px; font-size:12px; line-height:1.7; color:#b4aaa3; }
+.notice button { position:relative; width:100%; min-height:36px; border:0; border-radius:11px; background:var(--raya-program-action-fill); color:#fff; font:var(--raya-font-label-strong); cursor:pointer; padding:6px 32px; }
+.notice button svg { position:absolute; left:12px; top:calc(50% - 6px); }
+.notice button:focus-visible { outline:2px solid #ffbc8c; outline-offset:3px; }
+@media(min-width:600px) {
+ .overlay { position:fixed; padding:0 24px calc(64 * var(--raya-wide-unit)); justify-content:center; backdrop-filter:blur(4px); background:#08090930; pointer-events:auto; }
+ .notice { width:min(calc(942 * var(--raya-wide-unit)),100%); min-height:calc(151 * var(--raya-wide-unit)); padding:calc(26 * var(--raya-wide-unit)) calc(54 * var(--raya-wide-unit)); display:flex; align-items:center; justify-content:space-between; gap:calc(32 * var(--raya-wide-unit)); text-align:right; border:1px solid #ffffff20; border-radius:calc(32 * var(--raya-wide-unit)); background:linear-gradient(110deg,#211c19,#1c1b1d); }
+ .notice h2 { font-size:max(16px,calc(26 * var(--raya-wide-unit))); }
+ .notice p { font-size:max(12px,calc(20 * var(--raya-wide-unit))); margin:4px 0 0; }
+ .notice button { flex:none; width:calc(362 * var(--raya-wide-unit)); min-height:calc(66 * var(--raya-wide-unit)); font-size:max(15px,calc(25 * var(--raya-wide-unit))); border-radius:calc(17 * var(--raya-wide-unit)); }
+ .notice button svg { display:none; }
+}
+
+@media (width < 600px) {
+  .notice {
+    background: linear-gradient(90deg, #ff691b33, #6f748233);
+    border-color: #ffffff1a;
+  }
+  [data-profile-notice='draft-unavailable'] .notice h2 { font-size: 14px; }
+  :is([data-profile-notice='submit-failed'], [data-profile-notice='draft-failed']) .notice button { font-size: 14px; }
+  .notice h2 { font-size: 16px; line-height: 26.35px; }
+  .notice p { font-size: 12.2px; line-height: 20.4px; }
+  .notice button { font-size: 12px; font-weight: 700; color: #fff6ec; }
+}
+
+@media (width < 600px) {
+  .overlay:is([data-profile-notice='industry-missing'], [data-profile-notice='draft-unavailable'], [data-profile-notice='draft-failed']) {
+    background: rgb(33 33 33 / 55%);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+  }
+  .overlay:is([data-profile-notice='industry-missing'], [data-profile-notice='draft-unavailable']) .notice { text-align: right; }
+  .overlay:is([data-profile-notice='industry-missing'], [data-profile-notice='draft-unavailable'], [data-profile-notice='draft-failed']) .notice button svg { display: none; }
+}
+
+@media (width < 600px) {
+  .overlay:is([data-profile-notice='submit-failed'], [data-profile-notice='draft-failed'], [data-profile-notice='draft-unavailable']) .notice {
+    border-color: #ffffff45;
+  }
+}

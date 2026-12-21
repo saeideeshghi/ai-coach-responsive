@@ -8,11 +8,11 @@
   padding: 9px 13px;
   border: 1px solid #ffffff1a;
   border-radius: 13px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 .cards header, .cards h2 { display: flex; align-items: center; }
 .cards header { justify-content: space-between; gap: 7px; color: #b4aaa3; }
-.cards h2 { gap: 7px; color: #f4eee7; font-size: 14px; }
+.cards h2 { gap: 7px; color: #f4eee7; font: var(--raya-font-label-strong); }
 .cards img { inline-size: 24px; block-size: 24px; }
 .cards p { margin-block-start: 5px; font-size: 12px; line-height: 20px; }
 .cards ul { margin: 7px 0 0; padding: 0; list-style: none; }
@@ -28,7 +28,7 @@
   background: #121315;
 }
 .field:focus-within, .file:focus-within { border-color: #b8582a; }
-.field textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 46px; padding: 3px 0; border: 0; outline: none; color: #f4eee7; background: transparent; resize: vertical; font: 400 12px / 20px var(--raya-font-family); }
+.field textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 46px; padding: 3px 0; border: 0; outline: none; color: #f4eee7; background: transparent; resize: vertical; font: var(--raya-font-small); }
 .field small { justify-self: end; color: #b4aaa3; }
 .file { position: relative; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; cursor: pointer; }
 .file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -42,7 +42,7 @@
   border: 1px solid #ffffff1a;
   border-block-start: 0;
   border-radius: 0 0 13px 13px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 .submitBar button:disabled { opacity: .58; cursor: default; }
 @container (max-width: 355px) {
@@ -115,4 +115,50 @@
   .field textarea { min-block-size: calc(160 * var(--raya-wide-unit)); }
   .field small { font-size: calc(18.3709 * var(--raya-wide-unit)); }
   .file { min-block-size: calc(66.3395 * var(--raya-wide-unit)); }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .cards h2 { font-size: 14.2px; font-weight: 700; }
+  .cards > section:has(header) p { font-size: 12.1px; }
+  .cards > section header > span { font-size: 10.2px; font-weight: 500; color: #a69a93; }
+  .cards .form > h2 { font-weight: 700; }
+  .file span:first-of-type { font-size: 11.3px; font-weight: 500; }
+  .file span:last-of-type { font-size: 10.6px; }
+  .form .field textarea::placeholder { color: #a69a93; }
+  .cards li label { font-size: 11.5px; font-weight: 500; }
+  .field textarea { font-size: 11.7px; }
+  .field small { font-size: 9.8px; }
+  .form button[type='submit'] { font-size: 12.1px; font-weight: 700; }
+  .cards .form > p[role=alert] { font-size: 11.3px; font-weight: 500; color: #ff684b; }
+  .cards .form > p[data-file-warning] { font-size: 10px; }
+}
+
+@media (width < 600px) {
+  .field small:not([class]) { color: #a69a93; }
+  .submitBar button[type='submit'] { font-size: 12.1px; font-weight: 700; }
+}
+
+@media (width < 600px) {
+  .cards:not([data-emphasized]) > :is(section, form) {
+    background: #16171933;
+  }
+  .cards:not([data-emphasized]) > section:first-child {
+    background: linear-gradient(#1a1a1b33, #12131533);
+  }
+  .cards li input[type='checkbox'] {
+    appearance: none;
+    border-radius: 50%;
+    border: 1px solid #a69a93;
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+  .cards li input:checked { background: #ff641f; box-shadow: inset 0 0 0 2px #111; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.cards > :is(section, form):not([role]) {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

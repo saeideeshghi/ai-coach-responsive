@@ -30,9 +30,19 @@
 .editor textarea {
   border: 0.6px solid #5c5758;
   border-radius: 13px;
-  background: var(--raya-glass-subtle);
-  font: 400 13.5px / 21px var(--raya-font-family);
+  background: var(--record-panel-fill, #161719);
+  font: var(--raya-font-small);
 }
 
 .editor > section:has(textarea) { padding-inline: 10.5px; }
 .editor textarea { color: #f4eee7; }
+
+@media (width < 600px) {
+  .optional { color: #b4aaa3; font-weight: 400; }
+}
+
+.sessionPicker { position: relative; }
+.sessionIcon { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #f4eee7; }
+@media (width < 600px) {
+  .sessionPicker select { padding-inline-start: 36px; }
+}

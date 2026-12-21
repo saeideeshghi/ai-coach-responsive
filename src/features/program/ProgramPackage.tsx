@@ -1,3 +1,6 @@
+import { usePackageQuote } from './usePackageQuote'
+import { useWideLayout } from '../../app/useWideLayout'
+import { PendingLabel } from '../account/PendingLabel'
 import { useEffect, useRef } from 'react'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { demoSystems } from '../../fixtures/program'
@@ -12,6 +15,7 @@ export function ProgramPackage({ contents, onBack, onContents, onSystem, onCheck
   onBack: () => void
   onContents: () => void
 }) {
+  const {quote,pending,reload}=usePackageQuote(),wide=useWideLayout()
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => { title.current?.focus() }, [contents])
 
@@ -53,9 +57,9 @@ export function ProgramPackage({ contents, onBack, onContents, onSystem, onCheck
         </>
       )}
       <footer className={styles.footer}>
-        {!contents && <p>پرداخت آزمایشی · بدون انتقال وجه</p>}
+        {!contents && <p role={quote?.available===false?"alert":undefined}>{quote?.available===false?'قیمت بسته فعلاً در دسترس نیست.':'پرداخت آزمایشی · بدون انتقال وجه'}</p>}
         {contents ? <button type="button" onClick={onBack}><ProgramChevron />بازگشت به خرید بسته</button>
-          : <button type="button" onClick={onCheckout}><ProgramChevron />ادامه و پرداخت</button>}
+          : <button type="button" disabled={pending||(wide&&quote?.available===false)} onClick={quote?.available===false?reload:onCheckout}><ProgramChevron />{pending?<PendingLabel>در حال بررسی</PendingLabel>:quote?.available===false&&!wide?'بررسی قیمت و پرداخت':'ادامه و پرداخت'}</button>}
       </footer>
     </section>
   )

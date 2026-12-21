@@ -1,0 +1,5 @@
+.badge{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:18px;height:20px;box-sizing:border-box;padding:0 4px;border-radius:20px;background:#ff691b;color:#fff;font:700 11px/1 var(--raya-font-family);pointer-events:none}@media(min-width:600px){.badge{left:calc(100% + 12 * var(--raya-wide-unit));min-width:calc(24 * var(--raya-wide-unit));height:calc(28 * var(--raya-wide-unit));font-size:max(11px,calc(15 * var(--raya-wide-unit)))}}
+
+@media (width < 600px) {
+  .badge { font-size: 12px; color: #f4eee7; }
+}

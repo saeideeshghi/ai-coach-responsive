@@ -1,3 +1,5 @@
+import { coachErrorCode } from './coachErrors'
+import { SummaryUnavailable } from './SummaryUnavailable'
 import { useEffect, useRef, useState } from 'react'
 import alertIcon from '../../assets/coach/summary-alert.svg'
 import documentIcon from '../../assets/coach/summary-document.svg'
@@ -8,6 +10,7 @@ import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNav
 import { CoachCorrection, CoachCorrectionSaved } from './CoachCorrection'
 import type { CoachService, CoachSummary, CoachView } from './coachSession'
 import styles from './CoachSummaryPage.module.css'
+import { CoachNotice } from './CoachNotice'
 
 function SummaryCardIcon({ kind }: { kind: 'document' | 'concerns' | 'recommendation' }) {
   return <svg className={styles.wideCardIcon} aria-hidden="true" viewBox="0 0 32 32" fill="none">
@@ -29,9 +32,11 @@ export function CoachSummaryPage({ sessionId, service, view, onView, onHome, onE
   onLearning: () => void
   onHistory: () => void
 }) {
-  const [summary, setSummary] = useState<CoachSummary>()
+  const [loaded, setSummary] = useState<CoachSummary>()
+  const summary = loaded ?? service.cachedSummary?.(sessionId)
   const [submittedFromForm, setSubmittedFromForm] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [failure,setFailure]=useState('unavailable'),[revision,reload]=useState(0)
   const title = useRef<HTMLHeadingElement>(null)
   const correctionButton = useRef<HTMLButtonElement>(null)
   const previousView = useRef(view)
@@ -40,11 +45,11 @@ export function CoachSummaryPage({ sessionId, service, view, onView, onHome, onE
     const controller = new AbortController()
     void service.getSummary(sessionId, controller.signal).then(result => {
       if (!controller.signal.aborted) setSummary(result)
-    }).catch(() => {
-      if (!controller.signal.aborted) setFailed(true)
+    }).catch(error => {
+      if (!controller.signal.aborted) {setFailed(true);setFailure(coachErrorCode(error))}
     })
     return () => controller.abort()
-  }, [sessionId, service])
+  }, [sessionId, service, revision])
 
   useEffect(() => {
     if (!summary) return
@@ -60,14 +65,13 @@ export function CoachSummaryPage({ sessionId, service, view, onView, onHome, onE
     if (view === 'saved' && summary && !showSaved) onView('summary')
   }, [onView, showSaved, summary, view])
 
-  const modalOpen = view === 'correction' || showSaved
+  const modalOpen = !loaded || view === 'correction' || showSaved
 
-  if (!summary) {
-    return <section className={styles.unavailable}>
-      {failed ? <><p role="alert">جمع‌بندی جلسه در دسترس نیست.</p><button type="button" onClick={onExit}>بازگشت به خانه</button></>
-        : <p role="status">در حال دریافت جمع‌بندی…</p>}
-    </section>
-  }
+  const feedback = !loaded && <>
+      {failed ? <SummaryUnavailable kind={failure} onRetry={()=>{setFailed(false);reload(n=>n+1)}} onHome={onExit}/>
+        : <CoachNotice kind="summary"/>}
+  </>
+  if (!summary) return <section className={styles.unavailable}>{feedback}</section>
 
   const closeCorrection = () => {
     setSubmittedFromForm(false)
@@ -118,7 +122,8 @@ export function CoachSummaryPage({ sessionId, service, view, onView, onHome, onE
         </ScrollArea>
         <ProgramNavigation current="coaching" onHome={onHome} onFollowup={onFollowup} onLearning={onLearning} onHistory={onHistory} onCoaching={() => title.current?.focus({ preventScroll: true })} />
       </section>
-      {(view === 'correction' || (showSaved && submittedFromForm)) && <CoachCorrection sessionId={sessionId} service={service} covered={showSaved}
+      {feedback}
+      {loaded && (view === 'correction' || (showSaved && submittedFromForm)) && <CoachCorrection sessionId={sessionId} service={service} covered={showSaved}
         initialNote={summary.correction ?? ''} onClose={closeCorrection} onSaved={(note) => {
           setSubmittedFromForm(true)
           setSummary({ ...summary, correction: note })

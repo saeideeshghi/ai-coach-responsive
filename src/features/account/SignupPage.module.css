@@ -2,16 +2,16 @@
   --frame-unit: calc(100cqi / 390);
   --raya-account-border: #4f4f4f;
   --raya-account-fill: linear-gradient(180deg, rgb(33 33 33 / 55%), rgb(15 17 18 / 45%));
-  --raya-field-error: #ff9786;
+  --raya-field-error: #ff641f;
   --raya-control-focus: #ff9a65;
   --raya-account-muted: #9c9c9c;
-  --raya-account-accent: #ff6818;
+  --raya-account-accent: var(--raya-action-primary);
 
   position: relative;
   box-sizing: border-box;
   min-block-size: 100%;
   padding: calc(112 * var(--frame-unit)) clamp(16px, 5.54cqi, 25px) var(--raya-bottom-control-gap);
-  background: #0e0f0f;
+  background: var(--raya-canvas);
   color: #f2f2f2;
   font-family: var(--raya-font-family);
 }
@@ -110,14 +110,13 @@
   background: var(--raya-account-accent) url('../../assets/account/check.svg') center / 12px 10px no-repeat;
 }
 
-.highlight,
 .signin button {
-  color: var(--raya-account-accent);
+  color: #ff6818;
 }
 
 .error {
   margin: 5px 8px 0;
-  color: var(--raya-field-error);
+  color: #ff684b;
 }
 
 .submit {
@@ -127,10 +126,10 @@
   margin: 23.2px auto 0;
   border: 0;
   border-radius: 15px;
-  background: var(--raya-account-action-fill);
-  box-shadow: var(--raya-account-action-shadow);
+  background: var(--raya-auth-primary-fill);
+  box-shadow: var(--raya-auth-primary-shadow);
   color: #fff;
-  font: 700 14.5px / 1.5 var(--raya-font-family);
+  font: var(--raya-font-action);
   cursor: pointer;
 }
 
@@ -146,7 +145,7 @@
   align-items: center;
   gap: 16px;
   margin-block-start: 16px;
-  font-size: 15.068px;
+  font-size: 14px;
   line-height: 23px;
 }
 
@@ -174,7 +173,7 @@
   border-radius: 15.95px;
   background: var(--raya-account-fill);
   color: #f2f2f2;
-  font: 400 15.068px / 1.5 var(--raya-font-family);
+  font: 400 14px / 1.5 var(--raya-font-family);
   opacity: 1;
 }
 
@@ -182,7 +181,7 @@
   margin: auto 0 0;
   padding-block-start: 22px;
   color: var(--raya-account-muted);
-  font-size: 15.068px;
+  font-size: 14px;
 }
 
 .signin button {
@@ -209,7 +208,7 @@
   .screen {
     --raya-field-height: max(36px, calc(56 * var(--raya-wide-unit)));
     --raya-field-font: max(14px, calc(24 * var(--raya-wide-unit)));
-    --raya-account-action-fill: linear-gradient(90deg, #ff640c, #ffa322);
+    --raya-auth-primary-fill: linear-gradient(90deg, #ff640c, #ffa322);
     display: flex;
     flex-direction: column;
     padding: calc(84 * var(--raya-wide-unit)) 7.2% calc(28 * var(--raya-wide-unit)) 50.5%;
@@ -284,4 +283,40 @@
   .submit { min-block-size: calc(76 * var(--raya-wide-unit)); font-size: calc(32 * var(--raya-wide-unit)); }
   .providers button { min-block-size: calc(64 * var(--raya-wide-unit)); font-size: calc(26 * var(--raya-wide-unit)); }
   .signin { margin-block-start: calc(29 * var(--raya-wide-unit)); font-size: calc(26 * var(--raya-wide-unit)); }
+}
+
+.primary:disabled, .submit:disabled { opacity: .55; cursor: wait; }
+
+.highlight { color: #ff5717; }
+@media (min-width: 600px) {
+  .screen { --raya-account-muted: #bdb6b0; color: #f9f6f2; }
+  .signin, .terms, .providers button { color: #f4eee7; }
+  .highlight, .signin button { color: #ff7909; }
+  .submit { color: #f9f6f2; }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .screen { --raya-field-font: 15.068px; }
+  .submit { font-size: 14.5px; }
+  .providers button, .signin { font-size: 15.068px; }
+  .screen { background-color: #0e0f0f; }
+  .submit { background: var(--raya-account-action-fill); }
+}
+
+@media (width < 600px) {
+  .error { font-size: 11.3px; font-weight: 500; color: #ff684b; }
+}
+
+@media (width < 600px) {
+  .screen input { color: #f2f2f2; }
+}
+
+@media (width < 600px) {
+  .submit { box-shadow: var(--raya-account-action-shadow); }
+}
+
+@media (width < 600px) {
+  .screen { --raya-account-border: rgb(79 79 79 / 71%); }
+  .divider::before, .divider::after { background: #303030; }
 }

@@ -1,4 +1,4 @@
-import { isValidPassword, passwordGuidance } from './passwordRules'
+import { isValidPassword } from './passwordRules'
 
 type Field = 'firstName' | 'lastName' | 'email' | 'password' | 'confirmation' | 'terms'
 export type SignupErrors = Partial<Record<Field, string>>
@@ -15,10 +15,10 @@ export function checkSignup(form: HTMLFormElement): SignupErrors {
     errors.email = 'ایمیل معتبر وارد کنید.'
   }
   if (!isValidPassword(password)) {
-    errors.password = passwordGuidance
+    errors.password = 'شرایط رمز را بررسی کنید.'
   }
   if (!data.get('confirmation') || data.get('confirmation') !== password) {
-    errors.confirmation = 'تکرار رمز عبور باید با رمز عبور یکسان باشد.'
+    errors.confirmation = 'تکرار رمز با رمز عبور یکسان نیست.'
   }
   if (!data.has('terms')) errors.terms = 'پذیرش شرایط استفاده لازم است.'
   return errors

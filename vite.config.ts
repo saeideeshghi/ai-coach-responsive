@@ -1,8 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { authReferencePlugin } from './src/dev/auth-lab/referencePlugin.js'
 
 export default defineConfig({
-  plugins: [react(), {
+  plugins: [react(), authReferencePlugin(), {
     name: 'production-content-security-policy',
     apply: 'build',
     transformIndexHtml() {

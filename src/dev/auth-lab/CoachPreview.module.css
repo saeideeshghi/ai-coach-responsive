@@ -1,0 +1,372 @@
+.preview { display: contents; }
+.fragment {
+  position: relative;
+  container-type: inline-size;
+  width: min(358px,100%);
+  height: 345px;
+  margin: auto;
+  color: #f4eee7;
+  background: #0b0c10;
+  font-family: var(--raya-font-family);
+}
+.fragment [aria-labelledby="coach-chat-title"] { inset: auto 0 0; }
+.fragment [aria-labelledby="coach-chat-title"] > div:first-of-type { block-size: 278px; }
+.fragment [role=log] { padding-block: 4px; }
+.fragment [data-author=user] article { inline-size: 220px; }
+.fragment [role=status] { align-self: end; }
+.fragment [role=log] > div { gap: 12px; }
+.fragment [role=status] span:last-child {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+}
+.fragment [role=status] { display: flex; gap: 8px; background: none; border: 0; }
+
+@media (width < 600px) {
+  .preview [aria-label="اتاق کوچ"] {
+    --raya-top-control-gap: clamp(24px, 7.1dvh, 60px);
+    --raya-bottom-control-gap: max(env(safe-area-inset-bottom), clamp(20px, 6.6dvh, 56px));
+  }
+  .preview [aria-label="اتاق کوچ"] header [role=status] { font-size: 8px; font-weight:400; }
+  .preview [aria-labelledby="coach-chat-title"] { bottom: max(20px,7.58dvh); }
+  :is(.preview,.fragment) form:has([aria-label="متن پیام"]) {
+    min-height: 46px;
+    border-radius: 24px;
+    margin-inline: 5px;
+  }
+  :is(.preview,.fragment) [aria-label="افزودن پیوست"] { order: 1; }
+  :is(.preview,.fragment) [aria-label="متن پیام"] { order: 2; }
+  :is(.preview,.fragment) [aria-label="ارسال پیام"] { order: 3; }
+  .preview [data-mode]:has(:is([data-kind=ending], [data-kind=end-failed], [data-kind=confirm-end],
+      [data-kind=disconnected], [data-kind=reconnecting], [data-kind=expired], [data-kind=settings-unsaved])) {
+    background:url('../../assets/coach/coach-active.webp') center/cover;
+    & video { opacity:0; }
+  }
+  .preview [data-preset=audio]:has([data-kind=settings-unsaved]) > :is([inert],div[aria-hidden=true]) { visibility:hidden; }
+  .preview [data-kind][role=dialog] {
+    --room-glow:#33251bbc;
+    background:
+      radial-gradient(ellipse 31% 61% at 82% 37%,var(--room-glow),transparent 93%),
+      radial-gradient(ellipse 40% 45% at 5% 38%,#2d1c1799,transparent),
+      radial-gradient(ellipse 70% 47% at 50% 62%,#242124,#17171a 75%,transparent),
+      linear-gradient(#100e0fe6,#101113);
+    border-color:#ffffff36;
+    backdrop-filter:blur(28px);
+    padding-bottom:max(28px,7.58dvh);
+  }
+  .preview [data-kind][role=dialog]:is([data-kind=preparing],[data-kind=recording]) {
+    --room-glow:#342921bf;
+    background-color:#111417;
+  }
+  .preview [data-kind][role=dialog] button + button { background:#ffffff02; border-color:#ffffff19; }
+  .preview [data-kind][role=dialog]:is([data-kind=end-failed],[data-kind=microphone-denied]) {
+    min-height:min(440px,100dvh);
+    display:flex;
+    flex-direction:column;
+  }
+  .preview [data-kind][role=dialog]:is([data-kind=end-failed],[data-kind=microphone-denied]) > div:last-child { margin-top:auto; padding-top:18px; }
+  .preview [data-kind] button svg { display: none; }
+  .preview [data-kind][role=dialog] h2 { font-size: clamp(17px,5vw,20px); }
+  .preview[data-coach-case] [data-toast] { padding: 16px 16px clamp(115px,21dvh,178px); }
+  .preview[data-coach-case] [data-toast] [data-kind]:where(:not([data-kind=paused])) {
+    backdrop-filter: blur(12px);
+    background: linear-gradient(120deg,#391e10c9,#222429db);
+  }
+  .preview [data-toast] [data-kind=playback] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: right;
+  }
+  .preview [data-toast] [data-kind=playback] button { padding-inline: 12px; min-width: 116px; }
+  .preview [data-toast] [data-kind=message-failed] { text-align: right; }
+  .preview[data-coach-case=C09] [data-toast] { padding-bottom: max(24px,7.58dvh); }
+  .preview [data-kind][role=dialog]:not([data-waiting]) > div:last-child { margin-top: 32px; }
+  .preview [data-kind][role=dialog] > div p { font-size: 14px; }
+  .preview [data-kind][role=dialog][data-waiting] h2 { font-size: clamp(16px,4.85vw,19px); }
+
+  .preview:is([data-coach-case=C06],[data-coach-case=C07]) [data-mode]:has([data-toast]) {
+    background: url('../../assets/coach/coach-active.webp') center / cover;
+  }
+  .preview:is([data-coach-case=C06],[data-coach-case=C07]) [data-mode]:has([data-toast]) video { opacity: 0; }
+
+
+  .preview [aria-label="اتاق کوچ"] button:is([aria-label="شروع مکالمه"],[aria-label="مکث مکالمه"],[aria-label="ادامه مکالمه"]) > svg:not([data-moving]) { display:none; }
+  .preview [aria-label="اتاق کوچ"] button:is([aria-label="شروع مکالمه"],[aria-label="مکث مکالمه"],[aria-label="ادامه مکالمه"]):has(>svg:not([data-moving]))::after {
+    content: "";
+    width: 36px;
+    height: 36px;
+    background: url('./wave.svg') center / contain no-repeat;
+  }
+  .preview [data-preset=complete] { --sheet-scrim:#2121218c; --sheet-blur:12px; }
+  .preview [aria-labelledby="coach-end-title"] {
+    padding-bottom:max(26px,7.58dvh);
+    background:radial-gradient(ellipse at 80% 55%,#62412f66,transparent 54%),radial-gradient(ellipse at 44% 34%,#363434,#18191b);
+    backdrop-filter:blur(30px);
+  }
+  .preview [aria-labelledby="coach-end-title"] > div:last-child { margin-top:22px; }
+  .preview section[aria-labelledby="coach-summary-title"] { padding-top: clamp(12px,4.25dvh,36px); }
+  .preview [data-preset=audio] > [role=dialog] { padding-inline:15px; }
+
+  .preview[data-coach-case] aside[role=alert]:has(> strong) {
+    inset: min(47dvh, 398px) 16px auto;
+    border-color: #ff681e;
+    background: #0b0c0e;
+  }
+  .preview [data-sheet="correction"], .preview [data-sheet="saved"] {
+    padding-bottom: max(28px,7.58dvh);
+  }
+}
+
+@media (width < 600px) {
+  /* Standalone mobile frames include the system insets in the artwork. */
+  .preview header:has(+ [aria-label="راهنمای مسیر شما"]) { --raya-top-control-gap: 61px; }
+  .preview header:has(+ [aria-label="راهنمای مسیر شما"]) h1 { font-weight: 600; }
+  .preview nav { bottom:32px; margin-inline:8px; }
+  .preview :is([aria-label="راهنمای مسیر شما"] + section,[aria-labelledby="coach-summary-title"] section) {
+    background: linear-gradient(170deg,#0b0c0e,#131416);
+    border-color: #ffffff38;
+  }
+  .preview [aria-label="راهنمای مسیر شما"] + section:has(table) { border-radius: 7px 7px 27px 27px; }
+  .preview table td svg { display: inline-block; width: 14px; height: 14px; }
+
+  .preview[data-coach-case] aside[role=alert] > strong { font-size: 17px; }
+  .preview [data-sheet=start] { padding-bottom: max(24px,7.58dvh); }
+  .preview [data-sheet=payment-update][data-billing] {
+    background: radial-gradient(ellipse 42% 23% at 50% 85%,#39231c88,transparent),#0b0c0ef5;
+    min-block-size: min(416px,100dvh);
+    padding-bottom: max(24px,7.58dvh);
+  }
+  .preview [data-sheet=payment-update][data-billing] h2 { margin-top: 30px; }
+  .preview [data-sheet=payment-update][data-billing] > p { margin-top: 5px; }
+  .preview [data-sheet=payment-update] > div:last-child { margin-top: 30px; }
+  .preview :is([data-sheet=payment-update],[data-sheet=saved],[aria-labelledby="coach-summary-title"]) button svg { display:none; }
+  .preview [aria-labelledby="coach-summary-title"] div:has(> button + button) {
+    margin: 6px 24px 12px;
+    padding: 0;
+  }
+  .preview [aria-labelledby="coach-summary-title"] li { border:0; }
+  .preview [aria-labelledby="coach-summary-title"] button { padding-inline: 5px; }
+  .preview [data-sheet=correction], .preview [data-sheet=saved] {
+    background: radial-gradient(ellipse 49% 29% at 74% 75%,#75412680,transparent),radial-gradient(ellipse at 64% 26%,#252322,#1b1b1b 55%,#101113);
+    backdrop-filter:blur(26px);
+  }
+  .preview [data-sheet=correction] h2 { margin-top:17px; }
+  .preview [data-sheet=correction]:has([aria-invalid=true]) h2 { margin-top:32px; }
+  .preview [data-sheet=correction] > p { max-width: 230px; }
+  .preview [data-sheet=correction] form { margin-top: 12px; }
+  .preview [data-sheet=correction] form > div:first-child {
+    min-block-size: 144px;
+    margin-inline: 23px;
+    background: #17171833;
+    border-color:#ffffff47;
+    box-shadow: inset 0 0 15px #0005;
+  }
+  .preview [data-sheet=correction] form > div:last-child { margin-inline:23px; grid-template-columns: 190fr 142fr; }
+  .preview [data-sheet=correction] button { padding-inline: 8px; }
+  .preview [data-sheet=correction] button:last-child { background: transparent; }
+  .preview [data-sheet=correction] button:disabled { opacity:.55; }
+  .preview [data-sheet=correction] form:has([aria-invalid=true],button:disabled) button svg { display:none; }
+  .preview [data-sheet=correction] form:has([aria-invalid=true]) > div:first-child { min-block-size:110px; }
+  .preview [data-sheet=correction] textarea[aria-invalid=true] { min-block-size:56px; height:56px; }
+  .preview [id="correction-error"] { margin-inline:23px; color:#ff6039; }
+  .preview [data-sheet=correction] form:has([aria-invalid=false]) [id="correction-error"] {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  .preview [data-sheet=saved] h2 { margin-top:18px; }
+  .preview [data-sheet=saved] > div:last-child { margin-top:23px; }
+  .preview [data-sheet=saved] button { padding-inline:8px; }
+  .preview:is([data-coach-case=S02],[data-coach-case=S07],[data-coach-case=S08]) div:has(> [role=alert] + button) {
+    inset: 0;
+    align-content:end;
+    padding: 16px 16px min(8.06dvh,68px);
+
+  }
+  .preview div:has(> [role=alert] + button) > [role=alert] {
+    padding:11px 15px;
+  }
+  .preview div > [role=alert] + button { min-height:48px; }
+  .preview [role=alert] + button svg { display:none; }
+
+  .preview:is([data-coach-case=W03],[data-coach-case=W01],[data-coach-case=G01]) [aria-label="راهنمای مسیر شما"] + section { display:none; }
+  .preview [data-mode=chat] > img { height:68%; filter:brightness(.91); mask-image:linear-gradient(black 68%,transparent); }
+  .preview [data-mode=chat] > div:has(>header)::before { background:linear-gradient(transparent 35%,#06080945 52%,#060809 69%); }
+  :is(.preview,.fragment) [aria-label="ارسال پیام"] img { transform:rotate(-90deg); }
+  :is(.preview,.fragment) [aria-label="ارسال پیام"] { box-shadow:0 0 14px #ff692e77; }
+  :is(.preview,.fragment) [data-typing-dot] { background:#ff722b; }
+  .fragment [role=log] { padding-block-start:10px; }
+  .fragment [aria-labelledby="coach-chat-title"] { bottom:12px; }
+  .fragment [data-author] article { padding-block:4px; }
+  .fragment [role=log] > div { gap:11px; }
+  .preview div:has(> header + [aria-label="راهنمای مسیر شما"])::before {
+    background-position:center,center,center 32%;
+    background-size:cover,cover,100% auto;
+  }
+  .preview header:has(+ [aria-label="راهنمای مسیر شما"]) > button { font-weight:500; }
+  .preview [data-mode=chat] [data-author=user] article { inline-size:min(224px,calc(100% - 38px)); }
+  .preview [data-mode=chat] [role=log] { padding-block:10px; }
+  .preview[data-coach-case=C22] [role=log] [role=status] { display:none; }
+  .preview[data-coach-case=C22] [aria-labelledby="coach-chat-title"] > div:first-of-type {
+    block-size:min(305px,45dvh);
+  }
+  .preview [aria-labelledby="coach-chat-title"] > p[role=status] {
+    display:flex;
+    justify-content:flex-start;
+    margin:0 12px;
+  }
+  .preview[data-coach-case=C28a] [aria-labelledby="coach-chat-title"] > p[role=status] {
+    color:#c1b6ae;
+    flex-direction:row-reverse;
+    justify-content:flex-end;
+  }
+  .preview[data-coach-case=C22] [aria-label="اتاق کوچ"] { --raya-bottom-control-gap:max(20px,7.58dvh); }
+  .preview[data-coach-case=C22] form { margin-top:24px; }
+  .preview[data-coach-case="20"] [data-mode] p:has(small) { transform:translateY(10px); backdrop-filter:blur(16px); }
+  .preview [data-preset=audio] fieldset > div:has(label small) { gap:16px; }
+
+  .preview [data-preset=audio] > [role=dialog] > header { margin-bottom:16px; }
+  .preview [data-preset=audio] > [role=dialog]:has(button + p[role=status]) > header { margin-bottom:21px; }
+
+  .preview [data-mode] [data-kind=expired][role=dialog] { min-height:min(355px,100%); padding-top:59px; }
+  .preview [data-mode] [data-kind=expired] > span:nth-of-type(2) { margin-bottom:19px; }
+  .preview [data-mode] [data-kind=expired][role=dialog]:not([data-waiting]) > div:last-child { margin-top:24px; }
+  .preview [data-kind][role=dialog] > span:first-child { background:#ffffff19; }
+  .preview [aria-labelledby="coach-summary-title"][inert] { filter:none; opacity:1; }
+  .preview [data-kind=summary][role=dialog] {
+    min-height:min(384px,100%); padding-top:70px;
+    background:radial-gradient(ellipse 64% 42% at 73% 66%,#58311fd9,transparent 77%),radial-gradient(ellipse at 60% 40%,#18181a,#0b0c0e);
+  }
+  .preview [data-waiting] span:has(> [data-typing-dot]) { gap:12px; }
+  .preview [data-waiting] [data-typing-dot] {
+    width:6px;
+    height:6px;
+    background:#b4aaa39e;
+    opacity:1;
+    animation-name:coachPulse;
+  }
+  @keyframes coachPulse {
+    0%, 32% { background:#ff641f; }
+    34%, 100% { background:#b4aaa39e; }
+  }
+  .preview [data-waiting] [data-typing-dot]:nth-child(2) { animation-delay:300ms; }
+  .preview [data-waiting] [data-typing-dot]:nth-child(3) { animation-delay:600ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .preview [data-waiting] [data-typing-dot] { animation:none; }
+    .preview [data-waiting] [data-typing-dot]:first-child { background:#ff641f; }
+  }
+  .preview:is([data-coach-case=C28b],[data-coach-case=G03],[data-coach-case=C06]) [data-toast] {
+    padding:16px 24px max(24px,7.58dvh);
+  }
+  .preview[data-coach-case=C06] [data-toast] { padding-bottom:clamp(115px,21.6dvh,182px); }
+  .preview[data-coach-case=G03] [data-toast] { background:#2121218c; backdrop-filter:blur(12px); }
+  .preview[data-coach-case] [data-toast] [data-kind=paused] { padding-top:9px; }
+  .preview[data-coach-case] [data-toast] :is([data-kind=no-speech],[data-kind=reply-slow]) {
+    padding-top:9px;
+  }
+  .preview[data-coach-case] [data-toast] [data-kind] h2 { font-size:15px; }
+  .preview[data-coach-case] [data-toast] [data-kind] p { font-size:12px; margin-bottom:10px; }
+  .preview[data-coach-case=C04] [data-toast] { padding:16px 16px max(24px,5dvh); }
+  .preview[data-coach-case=C04] [data-toast] [data-kind=missing] {
+    background:transparent; padding:0; border:0; backdrop-filter:none;
+  }
+  .preview [data-kind=missing] > div:first-child {
+    border:1px solid #ffffff36; border-radius:16px; padding:9px 12px 0;
+    background:#242224bb; backdrop-filter:blur(14px); margin-bottom:12px;
+  }
+  .preview [data-toast] [data-kind=missing] button { min-height:48px; }
+  .preview [data-toast] :is([data-kind=missing],[data-kind=paused]) button svg { display:block; }
+}
+
+@media (width < 600px) {
+  .preview textarea[aria-invalid=true]::placeholder { opacity:0; }
+  .preview table td:first-child div, .preview table td:last-child span {
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .preview table td:first-child span:has(svg) { display:inline-flex; }
+  .preview table th:last-child { width:24%; }
+  .preview table th:nth-child(2) { width:15%; }
+  .preview [data-sheet=correction] [id="correction-error"] { font-size:11px; }
+  .preview [data-sheet=correction] textarea:disabled { opacity:.65; }
+  .preview [data-mode=chat] [aria-label="متن پیام"] { font-size:10px; }
+
+}
+
+@media (width < 600px) {
+  .preview header button:has(> img[width="31"]),
+  .preview header button[aria-label="گفت‌وگو با کوچ"] { position:relative; }
+  .preview header button:has(> img[width="31"])::after,
+  .preview header button[aria-label="گفت‌وگو با کوچ"]::after {
+    content:"";
+    position:absolute;
+    inset-inline-start:-8px;
+    top:50%;
+    transform:translateY(-50%);
+    width:1px;
+    height:22px;
+    background:linear-gradient(transparent,#d29560cc 25% 75%,transparent);
+    pointer-events:none;
+  }
+  .preview header:has(+ [aria-label="راهنمای مسیر شما"]) > p {
+    color:#e6e6eb;
+    font:400 11.3px/20px var(--raya-font-family);
+  }
+  .preview [aria-label="راهنمای مسیر شما"] + section:has(table) {
+    background:linear-gradient(170deg,#090b0c,#0d0e10);
+    box-shadow:inset 0 -3px 12px #ffffff08;
+    overflow:hidden;
+  }
+  .preview section:has(> table) > h2 {
+    color:#e7dfd9;
+    font:500 12.5px/22px var(--raya-font-family);
+  }
+  .preview section > table td { padding-inline:5px; font-size:10.5px; color:#ded6cf; }
+  .preview section > table td:first-child span:has(svg) {
+    display:grid;
+    place-items:center;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#24252c;
+  }
+  .preview section > table td:last-child span { justify-content:center; font-size:10px; }
+  .preview table td:last-child svg { border:1px solid currentColor; border-radius:50%; width:11px; height:11px; }
+  .preview nav[aria-label="نوار اصلی"] { color:#f5f5f7; }
+  .preview nav[aria-label="نوار اصلی"] button:first-child { left:88%; }
+  .preview nav[aria-label="نوار اصلی"] button:nth-child(2) { left:69.5%; }
+  .preview nav[aria-label="نوار اصلی"] button:nth-child(4) { left:31%; }
+  .preview nav[aria-label="نوار اصلی"] button:last-child { left:12%; }
+  .preview nav[aria-label="نوار اصلی"] button:not([aria-label="خانه"]) { opacity:1; font-size:8.8px; }
+
+  .preview [data-preset=audio] button:has(+ p[role=status]),
+  .preview [data-preset=audio] button + p[role=status] {
+    background:#0b0c10;
+    border:1.35px solid #ff6439;
+    color:#c2b6ae;
+    text-align:center;
+    opacity:1;
+    margin-inline:0;
+  }
+  .preview [data-preset=audio] button:has(+ p[role=status]) {
+    border-radius:12px 12px 0 0;
+    border-bottom:0;
+    margin-bottom:0;
+    padding:5px 8px 0;
+    min-block-size:27px;
+    font:500 13px/20px var(--raya-font-family);
+  }
+  .preview [data-preset=audio] button:has(+ p[role=status]) svg { display:none; }
+  .preview [data-preset=audio] button + p[role=status] {
+    border-top:0;
+    border-radius:0 0 12px 12px;
+    margin-block:0 9px;
+    padding:0 8px 6px;
+    font:400 11px/17px var(--raya-font-family);
+  }
+  .preview [data-kind][role=dialog][data-waiting] { min-height:min(384px,100%); padding-top:71px; padding-bottom:min(6dvh,50px); }
+  .preview [data-kind][role=dialog][data-waiting] > div:last-child { margin-top:48px; }
+  .preview[data-coach-case=C11] [data-kind][role=dialog][data-waiting] { min-height:min(386px,100%); }
+}

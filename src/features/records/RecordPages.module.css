@@ -3,16 +3,11 @@
   --raya-field-focus: #ffa16a;
   --raya-field-placeholder: #b4aaa3;
   --raya-radius-14: 14px;
-  --raya-success: #69d6ad;
-  --raya-glass-subtle: #161719;
-  --raya-border-subtle: #ffffff1a;
-  --raya-text-primary: #f4eee7;
   --raya-text-on-action: #fff5eb;
   --raya-auth-primary-fill: var(--raya-program-action-fill);
   --raya-auth-primary-shadow: var(--raya-account-action-shadow);
   --raya-auth-secondary-fill: #161719;
   --raya-auth-secondary-stroke: #ffffff1a;
-  --raya-action-destructive: #f18471;
   --raya-splash-accent: #ff641f;
 
   display: flex;
@@ -103,7 +98,7 @@
 .accountRows { margin: 0; }
 .desktopAccountIcon, .page[data-view='account'] .content h2 > span[aria-hidden] { display: none; }
 .accountRows > div, .accountRowButton, .about summary { display: flex; justify-content: space-between; align-items: center; gap: 7px; min-block-size: 29px; padding: 0 9px; border-radius: 7px; background: #ffffff08; }
-.accountRows dd { margin: 0; overflow-wrap: anywhere; color: #b4aaa3; }
+.accountRows dd { margin: 0; overflow-wrap: anywhere; color: #f4eee7; }
 .accountRowButton { border: 0; color: inherit; cursor: pointer; }
 .about summary { cursor: pointer; }
 .about p { padding: 8px; color: #b4aaa3; }
@@ -178,7 +173,7 @@
  .reportFooter > button, .reportFooter > button[data-appearance='program'] { position: relative; font-size: max(17px, calc(26 * var(--raya-wide-unit))); min-block-size: max(48px, calc(66 * var(--raya-wide-unit))); }
  .page[data-view='account'] .footer > button[data-appearance='destructive'] { font-size: max(18px, calc(28 * var(--raya-wide-unit))); min-block-size: max(48px, calc(64 * var(--raya-wide-unit))); }
  .reportFooter > button:only-child { grid-column: 1 / -1; inline-size: min(430px, 100%); justify-self: end; }
- .reportSummaryAction { display: grid; text-align: start; gap: 4px; padding: 12px 20px; border: 1px solid #ffffff26; border-radius: 16px; background: #161719; color: #f4eee7; font: inherit; cursor: pointer; }
+ .reportSummaryAction { display: grid; text-align: start; gap: 4px; padding: 12px 20px; border: 1px solid #ffffff26; border-radius: 16px; background: var(--raya-card-fill); color: #f4eee7; font: inherit; cursor: pointer; }
  .reportSummaryAction span { color: #b4aaa3; font-size: max(12px, calc(17 * var(--raya-wide-unit))); }
 }
 @media (600px <= width < 1000px) {
@@ -256,9 +251,9 @@
  .page[data-view='session'] .heading .back { inset-inline-start: calc(54 * var(--raya-wide-unit)); inset-block-start: calc(60 * var(--raya-wide-unit)); }
  .sessionOverview { box-sizing: border-box; grid-template-columns: minmax(0,446.6fr) minmax(0,867.94fr); padding: 0; gap: 0; margin-block-end: calc(6.124 * var(--raya-wide-unit)); border-color: #e4d4cb47; border-radius: calc(20.412 * var(--raya-wide-unit)); min-block-size: calc(151.05 * var(--raya-wide-unit)); background: linear-gradient(#252223,#1b1a1c 18%,#171719 75%,#1c1b1d); }
  .sessionOverview > section:first-child { position: relative; min-block-size: 0; padding: calc(16 * var(--raya-wide-unit)) calc(136 * var(--raya-wide-unit)) calc(16 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); border-inline-end: 1px solid #e4d4cb30; border-radius: 0; gap: 0; align-content: center; }
- .sessionOverview > section:first-child h2 { color: #b8ada5; font-size: max(15px,calc(20 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
+ .sessionOverview > section:first-child h2 { color: var(--raya-text-secondary); font-size: max(15px,calc(20 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
  .sessionOverview > section:first-child h3 { margin: 0; font-size: max(18px,calc(26 * var(--raya-wide-unit))); line-height: 1.5; }
- .sessionOverview > section:first-child p { color: #b8ada5; font-size: max(15px,calc(20 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
+ .sessionOverview > section:first-child p { color: var(--raya-text-secondary); font-size: max(15px,calc(20 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
  .sessionOverview .detailIcon { display: none; }
  .sessionOverview .desktopDetailIcon { display: block; position: absolute; inset-inline-start: calc(40 * var(--raya-wide-unit)); inset-block-start: calc(35 * var(--raya-wide-unit)); inline-size: calc(76 * var(--raya-wide-unit)); block-size: calc(76 * var(--raya-wide-unit)); }
  .sessionOverview .sessionIdentity { grid-template-columns: calc(84 * var(--raya-wide-unit)) minmax(0,calc(230 * var(--raya-wide-unit))) minmax(0,1fr); gap: calc(22 * var(--raya-wide-unit)); padding: calc(20 * var(--raya-wide-unit)) calc(32 * var(--raya-wide-unit)); border: 0; border-radius: 0; }
@@ -271,7 +266,7 @@
  .page[data-view='session'] .content > section:nth-of-type(2) { min-block-size: calc(240.863 * var(--raya-wide-unit)); }
  .page[data-view='session'] .content > section:nth-of-type(3) { min-block-size: calc(306.182 * var(--raya-wide-unit)); align-self: start; }
  .page[data-view='session'] .content > section h2 { font-size: max(18px,calc(24.5 * var(--raya-wide-unit))); line-height: calc(40 * var(--raya-wide-unit)); }
- .page[data-view='session'] .content > section p { color: #b8ada5; font-size: max(16px,calc(25 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.6; }
+ .page[data-view='session'] .content > section p { color: var(--raya-text-secondary); font-size: max(16px,calc(25 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.6; }
  .page[data-view='session'] .content > section li { min-block-size: calc(67 * var(--raya-wide-unit)); font-size: max(16px,calc(24.5 * var(--raya-wide-unit))); font-weight: 500; line-height: 1.5; }
  .sessionOutcomes li:first-child { border: 0; }
  .mobileSessionOutcome { display: none; }
@@ -339,7 +334,7 @@
 @media (min-width: 1000px) {
   .page[data-view='account'] .content h2 { line-height: 1.5; margin-block-end: calc(12 * var(--raya-wide-unit)); }
   .page[data-view='account'] .content h2 > span[aria-hidden] { margin-inline-end: calc(10 * var(--raya-wide-unit)); }
-  .page[data-view='account'] .footer > button[data-appearance='destructive'] { position: relative; gap: calc(18 * var(--raya-wide-unit)); padding-inline: calc(54 * var(--raya-wide-unit)); color: #ff7655; border-color: #ff641f; }
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] { position: relative; gap: calc(18 * var(--raya-wide-unit)); padding-inline: calc(54 * var(--raya-wide-unit)); color: var(--raya-action-destructive); border-color: var(--raya-action-destructive); }
   .page[data-view='account'] .footer > button[data-appearance='destructive'] img { position: absolute; inset-inline-start: calc(22 * var(--raya-wide-unit)); inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); }
   .page[data-view='account'] .heading .back { inset-block-start: calc(28 * var(--raya-wide-unit)); inline-size: calc(40 * var(--raya-wide-unit)); block-size: calc(40 * var(--raya-wide-unit)); }
 }
@@ -403,4 +398,227 @@
  .page[data-view='account'] .accountIdentity strong {line-height:calc(42 * var(--raya-wide-unit));}
  .page[data-view='account'] .accountIdentity small {line-height:calc(35 * var(--raya-wide-unit));}
  .page[data-view='account'] .accountRows dd {padding-inline-end:0;padding-left:calc(32 * var(--raya-wide-unit));}
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .page[data-view='calendar'] .heading h1 { font-size: 20px; }
+  .page:is([data-view='account'], [data-view='note-edit']) .heading h1 { font-size: 21px; }
+  .page:is([data-view='account-edit'], [data-view='session']) .heading h1 { font-size: 22px; }
+  .page:is([data-view='notifications'], [data-view^='report']) .heading h1 { font-size: 23px; font-weight: 700; }
+  .page:is([data-view='account'], [data-view='notifications'], [data-view^='report']) .heading p { font-size: 12.2px; }
+  .page[data-view='note-edit'] .heading p { font-size: 13.5px; line-height: 19.8px; }
+  .page[data-view='account'] .accountIdentity strong { font-size: 18.5px; }
+  .page[data-view='account'] .accountIdentity small { font-size: 12.5px; color: #f4eee7; }
+  .page[data-view='account'] .content section h2 { font-size: 13.5px; }
+  .page[data-view='account'] .content :is(dt,dd,summary,.accountRowButton,label) { font-size: 11.5px; }
+  .page[data-view='account'] .accountRows dd[data-email] { font: 400 10.8px / 18px Arial, var(--raya-font-family); }
+  .page[data-view='account-edit'] form h2 { font-size: 16px; line-height: 23.1px; }
+  .page[data-view='account-edit'] form label { font-size: 11px; line-height: 19.8px; }
+  .page[data-view='account-edit'] form input { font-size: 12px; }
+  .page[data-view='note-edit'] form section h2 { font-size: 13.5px; font-weight: 600; }
+  .page[data-view='note-edit'] form textarea[data-note-title] { font-size: 14.5px; }
+  .page[data-view='note-edit'] form textarea[data-note-description] { font-size: 13.5px; }
+  .page[data-view='note-edit'] form section small { font-size: 11.5px; }
+  .page[data-view='note-edit'] footer button:first-child { font-weight: 600; font-size: 17px; }
+  .page[data-view='note-edit'] footer button + button { font-size: 16px; }
+  .page[data-view='session'] footer button { font-size: 15px; font-weight: 600; }
+  .page[data-view^='report'] footer button:last-child { font-size: 13.6px; font-weight: 700; }
+  .page:is([data-view='notifications'], [data-view^='report']) { --raya-program-surface: #0d0e11; }
+  .page[data-view='note-edit'] form section small[role='alert'] { font-size: 11.3px; font-weight: 500; }
+  .page[data-view='note-edit'] form section small[id$='-title-limit'] { font-size: 8px; font-weight: 500; }
+}
+
+@media (width < 600px) {
+  .page:has(.search) .heading h1 { font-size: 21px; }
+  .page:has(.search) .heading p { font-size: 12.1px; line-height: 19.8px; }
+  .search input { font: 400 12.5px / 21px var(--raya-font-family); }
+  .search input::placeholder { color: #b4aaa3; opacity: 1; }
+  .search + [role=group] button { font-size: 12.5px; font-weight: 500; }
+  .page:has(.search) .meta { font-size: 11.5px; line-height: 18px; color: #f4eee7; }
+}
+
+@media (width < 600px) {
+  .page:is([data-view='account'], [data-view='account-edit'], [data-view='calendar'], [data-view='session'], [data-view='note-edit'], :has(.search)) .heading h1 { font-weight: 600; }
+  .page[data-view='account'] .accountIdentity strong,
+  .page[data-view='account'] .content section h2,
+  .page[data-view='account-edit'] form h2 { font-weight: 600; }
+  .accountIdentity button { font-size: 12.5px; }
+  .page[data-view='account'] label[data-compact] span[id] { font-size: 11.5px; }
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] { font: 500 14px / 22px var(--raya-font-family); }
+  .page[data-view='notifications'] footer button { font-size: 14.7px; }
+  .page[data-view='note-edit'] form button[aria-pressed],
+  .page[data-view='note-edit'] footer button:first-child { color: #f4eee7; }
+  .page[data-view='note-edit'] footer button + button { font-weight: 500; }
+}
+
+@media (width < 600px) {
+  .page[data-view='account-edit'] .footer > button:first-child { color: #f4eee7; }
+  .page[data-view='account-edit'] .footer > button + button { font-size: 14px; }
+  .page:has(.search) .footer > button { font-size: 17px; color: #f4eee7; }
+}
+
+@media (width < 600px) {
+  .page[data-view='notifications'] .content [data-record-feedback] h2 { font-size: 17px; }
+  .page[data-view='notifications'] .content [data-record-feedback] p { font-size: 13px; }
+}
+
+@media (width < 600px) {
+  .page[data-view='account'] .accountIdentity,
+  .page[data-view='account'] .accountIdentity button,
+  .page[data-view='account'] .footer > button[data-appearance='destructive'] {
+    background: transparent;
+  }
+  .page[data-view='account'] .accountIdentity,
+  .page[data-view='account'] .accountIdentity button { border-color: transparent; }
+  .page[data-view='account'] .content section:has(> h2):not([role]),
+  .page[data-view='note-edit'] form section:has(> h2) {
+    background: url('../../components/Records/mobile-card-corner.svg') left bottom no-repeat border-box,
+      linear-gradient(#151619, #151619) padding-box, #242528 border-box;
+    border-color: transparent;
+    border-radius: 16px;
+  }
+  .page[data-view='note-edit'] form :is(textarea, select) {
+    background-color: #1e1f22;
+    border-color: #3e3b3b;
+    box-shadow: inset 0 2px 9px #0004, inset 0 -3px 8px #ffffff08;
+    caret-color: #ff641f;
+  }
+  .page[data-view='note-edit'] form textarea::placeholder { color: #b4aaa3; }
+  .page[data-view='note-edit'] form button[aria-pressed='false'] {
+    background: #1e1f22;
+    border-color: #3e3b3b;
+  }
+  .page[data-view='note-edit'] .footer > button + button {
+    background: transparent;
+    border-color: #464345;
+  }
+  .page[data-view='account'] .content :is(.accountRows > div, .accountRowButton, .about summary, label[data-compact='true']) {
+    background: #1e1f22;
+    border-radius: 15px;
+    box-shadow: inset 0 0 0 1px #ffffff0f;
+  }
+  .page[data-view='account-edit'] form > section {
+    background: #151619;
+    border-color: #ffffff24;
+    box-shadow: inset 0 3px 14px #0007, inset 0 -5px 12px #ffffff06;
+  }
+  .page[data-view='account-edit'] form input {
+    background: #24232833;
+  }
+  .page[data-view='account-edit']:is([inert], :has(input[type='email'][aria-invalid='true'])) form input {
+    background: #242328;
+  }
+  .page[data-view='account-edit'] form input:not(:focus):not([aria-invalid='true']) {
+    box-shadow: inset 0 2px 10px #0005;
+  }
+  .page[data-view='account-edit'] .footer > button:first-child { background: #ff641f; }
+  .page:is([data-view='report'], [data-view='report-details']) { background-color: #0d0e11; }
+  .page[data-view='report'] [data-record-feedback]:not(:has(button)),
+  .page[data-view='report-details'] .content section:has(> h2) {
+    background: linear-gradient(160deg, #0d0e10 45%, #141517) padding-box,
+      linear-gradient(140deg, #ffffff60, #ffffff20 38%, #ffffff46) border-box;
+    border-color: transparent;
+    box-shadow: inset 0 3px 14px #0008, inset 0 -6px 15px #ffffff06;
+  }
+}
+
+@media (width < 600px) {
+  .page[data-view='notifications'] .footer > button,
+  .page[data-view='account-edit'] .footer > button + button {
+    background: #16171933;
+    border-color: #ffffff1a;
+  }
+  .page[data-view='account'] [data-record-feedback][role='status'] {
+    background: #0e0f13;
+    border-color: #ffffff36;
+    box-shadow: inset 0 2px 12px #0006;
+  }
+  .page[data-view='account'] [data-record-feedback][role='alert'],
+  .page[data-view='report'] [data-record-feedback]:has(button) {
+    background: linear-gradient(155deg, #222326, #17171c);
+    border-color: #c35731;
+  }
+  .page[data-view='account-edit'] [data-record-feedback]:has(button) {
+    background: transparent;
+    border-color: #ff684b;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+}
+
+@media (width < 600px) {
+  .page:is([data-view='note-edit'], :has(.search)) .footer > button:first-child {
+    background: var(--raya-account-action-fill);
+    box-shadow: var(--raya-account-action-shadow);
+  }
+}
+
+@media (width < 600px) {
+  .page[data-view='session'] .content section:not([role]) {
+    background: rgb(255 255 255 / 3.9%);
+    border-color: rgb(255 255 255 / 10.2%);
+  }
+  .page[data-view='session'] .content section h2 {
+    font: 600 15px / 26.4px var(--raya-font-family);
+  }
+  .page[data-view='session'] .sessionOverview section h2 {
+    color: #b4aaa3;
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .sessionOverview h3 { font: 600 15px / 25.1px var(--raya-font-family); }
+  .sessionOverview p { font-size: 10px; line-height: 21.45px; color: #b4aaa3; }
+  .sessionIdentity strong { font: 600 15px / 21.45px var(--raya-font-family); }
+  .sessionIdentity span:last-child strong { font-size: 11px; min-block-size: 42.9px; display: grid; align-items: center; }
+  .sessionIdentity span:first-of-type small:last-child { font-size: 10px; line-height: 18.15px; }
+  .sessionOverview ~ section:has(> h2) p { font-size: 12px; line-height: 21.45px; }
+  .sessionOverview + section:has(> h2) p { font-size: 11px; }
+  .mobileSessionOutcome { font-size: 11px; line-height: 23.1px; }
+  .mobileSessionOutcome::first-letter { color: #63d6a2; }
+  .page[data-view='session'] .sessionOutcomes li { border-color: transparent; }
+  .page[data-view='session'] .footer > button {
+    border-radius: 26px;
+    background: #ff641f;
+    color: #f4eee7;
+    font-size: 16px;
+  }
+  .page[data-view='session'] .footer > button:disabled { font-size: 14px; font-weight: 700; }
+}
+
+@media (width < 600px) {
+  .page .emptyHistory {
+    background: #151619;
+    color: #f4eee7;
+    font: 700 17px / 21.45px var(--raya-font-family);
+  }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.page[data-view='account'] .accountIdentity, .page[data-view='account'] .content > section:not([role]) {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
+}
+
+@media (width < 600px) {
+  .page[data-view='session'] .sessionIdentity {
+    box-sizing: border-box;
+    min-block-size: 112px;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.18fr);
+    gap: 9px;
+  }
+  .page[data-view='session'] .sessionIdentity > img { inline-size: 56px; block-size: 56px; }
+  .page[data-view='session'] .sessionIdentity > span:last-child {
+    padding-inline-start: 9px;
+    border-inline-start: 1px solid #ffffff24;
+  }
+  .page[data-view='session'] .detailIcon {
+    box-sizing: border-box;
+    inline-size: 68px;
+    block-size: 64px;
+    padding: 0;
+    object-fit: contain;
+    background: #38271e;
+    border-radius: 12px;
+  }
 }

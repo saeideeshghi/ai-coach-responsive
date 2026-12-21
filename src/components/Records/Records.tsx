@@ -1,3 +1,4 @@
+import accountIcons from '../../assets/desktop/account-icons.svg?no-inline'
 import selectedTag from './selected-tag.svg'
 import unselectedTag from './unselected-tag.svg'
 import notificationSession from './notification-session.svg'
@@ -18,6 +19,7 @@ export function RecordFilters<T extends string>({
   label,
   appearance = 'default',
   showSelection = false,
+  disabled = false,
 }: {
   options: readonly { id: T; label: string }[]
   selected: T
@@ -25,6 +27,7 @@ export function RecordFilters<T extends string>({
   label: string
   appearance?: 'default' | 'notification'
   showSelection?: boolean
+  disabled?: boolean
 }) {
   return (
     <div
@@ -38,6 +41,7 @@ export function RecordFilters<T extends string>({
         <button
           key={id}
           type="button"
+          disabled={disabled}
           aria-pressed={selected === id}
           onClick={() => onSelect(id)}
         >
@@ -109,6 +113,7 @@ export function RecordCard({
 }
 
 const notificationIcons = {
+  security:'M12 2 21 6v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 9 3 3 5-6',
   summary: 'M5 5h14v12H9l-4 4V5Zm4 5h6m-6 3h4',
   action: 'M6 3h12v18H6z M9 8h6m-6 4h6m-6 4h3',
   session: 'M4 7h16v14H4z M8 3v8m8-8v8M4 12h16',
@@ -117,24 +122,30 @@ const notificationIcons = {
 }
 
 export function NotificationCard({
+  subtle,
   title,
   description,
   meta,
   kind,
   unread,
   onOpen,
+  disabled=false,
 }: {
   title: string
   description: string
   meta: string
+  subtle?: boolean
   kind: keyof typeof notificationIcons
   unread: boolean
+  disabled?:boolean
   onOpen: () => void
 }) {
   return (
     <button
       type="button"
+      disabled={disabled}
       className={styles.notification}
+      data-subtle={subtle || undefined}
       data-unread={unread}
       onClick={onOpen}
     >
@@ -160,7 +171,7 @@ export function NotificationCard({
           )}
         </span>
         <svg className={styles.desktopNotificationIcon} width="28" height="28">
-          <use href={desktopNotificationIcons + '#' + kind} width="100%" height="100%" />
+          <use href={(kind==='security'?accountIcons:desktopNotificationIcons) + '#' + (kind==='security'?'shield':kind)} width="100%" height="100%" />
         </svg>
       </span>
       <span className={styles.notificationCopy}>
@@ -183,7 +194,7 @@ export function RecordGroup({
   icon,
   children,
 }: {
-  title: string
+  title: ReactNode
   icon?: ReactNode
   children: ReactNode
 }) {

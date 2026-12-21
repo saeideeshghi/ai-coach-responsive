@@ -6,7 +6,7 @@ import motion from './sheetMotion.module.css'
 import styles from './ProgramSheet.module.css'
 import { useWideLayout } from '../../app/useWideLayout'
 
-export function ProgramSheet({ badge, title, description, variant, billing = false, entrance = 'slide', exitMotion, covered = false, onClose, children }: {
+export function ProgramSheet({ badge, title, description, variant, billing = false, entrance = 'slide', exitMotion, covered = false, dismissible = true, onClose, children }: {
   badge: ReactNode
   title: string
   description: string
@@ -14,6 +14,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
   billing?: boolean
   entrance?: 'slide' | 'fade'
   exitMotion?: 'slide' | 'fade'
+  dismissible?: boolean
   covered?: boolean
   onClose: () => void
   children: ReactNode | ((exit: ExitSheet, swap: ExitSheet) => ReactNode)
@@ -36,7 +37,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
       <section ref={panel} inert={closing || covered} className={styles.sheet + ' ' + motion.panel} data-sheet={variant} data-billing={billing || undefined} role="dialog" aria-modal="true"
         aria-labelledby={titleId} aria-describedby={titleId + '-description'}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') {
+          if (event.key === 'Escape' && dismissible) {
             event.preventDefault()
             exit(onClose)
           }
@@ -51,7 +52,7 @@ export function ProgramSheet({ badge, title, description, variant, billing = fal
           }
         }}>
         <span className={styles.handle} aria-hidden="true" />
-        {wide && <button type="button" className={styles.wideClose} aria-label="بستن پنجره" onClick={() => exit(onClose)}>
+        {wide && <button type="button" className={styles.wideClose} disabled={!dismissible} aria-label="بستن پنجره" onClick={() => exit(onClose)}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
         </button>}
         <div key={variant + '-badge'} className={styles.badge} data-sheet-copy="" aria-hidden="true">

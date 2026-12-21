@@ -1,0 +1,183 @@
+.home, .course {
+  composes: preview from './CoachPreview.module.css';
+  display: contents;
+}
+
+@media (width < 600px) {
+  .home [data-scenario], .home [data-active], .home [data-preparing] {
+    background-color: #0d0e10;
+    color: #f3ede7;
+  }
+  .home[data-preview] :is([data-active],[data-preparing]) header:has(> h1) > button {
+    inset-block-start:0;
+    margin-block-start:23px;
+    font-weight:500;
+    background: linear-gradient(100deg,#15100ed9,#462013bb);
+  }
+  .home [data-active] [aria-label="راهنمای مسیر شما"] { margin-block-start: 12px; }
+  .home [aria-label="راهنمای مسیر شما"] + div > section {
+    background: #0e0f11;
+    border-color: #ffffff54;
+    box-shadow: inset 0 -4px 18px #ffffff09, inset 0 3px 10px #0009;
+  }
+  .home [data-active] [aria-label="راهنمای مسیر شما"] + div > section:first-child {
+    padding-block: 8px 9px;
+  }
+  .home [data-preparing] [aria-label="راهنمای مسیر شما"] { margin-top:7px; }
+  .home header [data-unread-badge] { top:-14px; right:-18px; }
+  .home[data-preview=B14] [data-preparing] header:has(> h1) > button { inline-size:min(184px,100%); margin-block-start:14px; }
+  .home[data-preview=B14] header h1 { padding-top:35px; }
+  .home[data-preview=B14] header h1 br { display:none; }
+  .home[data-preview=B14] [data-preparing] [aria-label="راهنمای مسیر شما"] { margin-top:16px; }
+  .home[data-preview=B14] [data-preparing] section:first-child p { font-size:12.4px; }
+  .home[data-preview=B14] [data-preparing] [aria-label="راهنمای مسیر شما"] + div > section:first-child { min-height:143px; }
+  .home [data-preparing] [aria-label="راهنمای مسیر شما"] + div > section:last-child { padding:15px 14px 12px; }
+  .home [data-preparing] [aria-label="راهنمای مسیر شما"] + div { gap:12px; }
+  .home [data-preparing] [aria-label="راهنمای مسیر شما"] + div > section:first-child {
+    box-sizing:border-box; min-height:121px; border-color:#77412a; padding-bottom:10px;
+  }
+  .home [data-preparing] section strong { margin:10px 5px 0; }
+  .home [data-preparing] section p { margin-inline:4px; }
+  .home [data-active] [aria-label="راهنمای مسیر شما"] li[aria-current] > span[data-completed=false] {
+    width:8px; height:8px; margin-block:4px; background:transparent; border:1px solid #bbb;
+    box-shadow:none;
+  }
+
+  .home [data-active] section header:has(small) h2::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff651c;
+  }
+
+  .home [data-active] section li { min-height: 39px; box-sizing: border-box; font-weight: 400; }
+  .home [data-active] section li > span:last-child { box-sizing:border-box; min-inline-size:min(82px,22vw); line-height:22px; text-align:center; }
+  .home [data-active] section:has(> header + ul) { --activity-icon-width:25px; }
+  .home [data-active] section:has(> header + ul) header h2 > span:first-child {
+    display:grid; place-items:center; width:var(--activity-icon-width); height:25px; background:#392117; border-radius:8px;
+  }
+  .home[data-preview="43"] [data-active] [aria-label="راهنمای مسیر شما"] + div > section:first-child {
+    box-sizing:border-box; min-height: 109px; padding:15px 10px;
+    background: linear-gradient(#335d4d,#101514);
+    box-shadow: none;
+  }
+  .home[data-preview="43"] [data-active] section:first-child h2 { color:#f4eee7; font-size:14.2px; }
+  .home [aria-label="بازخورد کوچ"] {
+    text-align:center; bottom:max(64px,env(safe-area-inset-bottom));
+    background:linear-gradient(120deg,#18171aee,#252326e6);
+    backdrop-filter:blur(18px);
+  }
+  .home[data-preview=G12] header:has(> h1) { padding-top:61px; }
+  .home[data-preview=G12] section:has(> [role=alert] + button) { position:relative; margin-top:26px; }
+  .home[data-preview=G12] section > [role=alert] { text-align:right; padding:10px 16px; min-height:84px; box-sizing:border-box; }
+  .home[data-preview=G12] [role=alert] h2 { font-size:17px; line-height:24px; }
+  .home[data-preview=G12] [role=alert] + button { font-weight:700; min-height:48px; }
+  .home[data-preview=G12] [role=alert] + button svg { display:block; }
+  .home [data-active] section li > span:first-child {
+    display:grid; place-items:center; flex:0 0 var(--activity-icon-width,25px); color:#bdb3ac;
+  }
+  .home [data-active] section li > span:first-child svg { width:14px; height:14px; }
+  .home [data-active] section li > span:nth-child(2) { flex:1; align-self:center; }
+  .home [data-active] section li { align-items:center; }
+
+
+  .home [data-preparing] section:not([aria-label="راهنمای مسیر شما"]) h2 { font-weight:700; color:#f4eee7; }
+  .home [data-action-review] header:has(+ [aria-label="راهنمای مسیر شما"]) > button { inline-size:min(210px,100%); }
+  .home [data-active] header:has(+ [data-finished]) > button { inline-size:min(250px,100%); }
+  .home[data-preview] [data-active] [data-finished] { margin-top:7px; min-block-size:88px; }
+  .home [data-active] [data-finished] ol::before { background:#a94e22; }
+  .home [data-active] [data-finished] li > span[data-completed] { background:#61d7a4; box-shadow:0 0 8px #ff681777; }
+  .home [data-active] [data-finished] + div { margin-top:18px; gap:10px; }
+  .home [data-active] [data-finished] + div section:first-child p { margin-top:15px; font-size:12.3px; }
+  .home [data-active] [data-finished] + div section:last-child { padding:14px 18px 15px 14px; }
+  .home [data-active] [data-finished] + div section:last-child li { border:0; }
+  .home [data-active] [data-finished] + div section:last-child li > span:first-child { display:none; }
+  .home [data-active] [data-finished] + div section:last-child li > span:nth-child(2) { font-size:13.2px; font-weight:600; }
+  .home [data-active] [data-finished] + div section:last-child h2 { color:#f4eee7; font-size:14.2px; display:flex; align-items:center; gap:9px; }
+  .home [data-active] [data-finished] + div section:last-child h2 span {
+    display:grid; place-items:center; background:#392117; color:#ff7537; border-radius:8px; width:25px; height:25px;
+  }
+  .home [data-active] [data-finished] + div section:last-child h2 svg { width:14px; height:14px; }
+
+  :is(.home,.course) [data-sheet-backdrop] { backdrop-filter: blur(var(--raya-dialog-blur)); background:var(--raya-dialog-scrim); }
+  :is(.home,.course) [data-sheet]:is([data-sheet^=home-],[data-sheet=course-completed]) {
+    background: radial-gradient(ellipse 38% 30% at 50% 85%,#69382242,transparent),#0b0c0ef5;
+    border-color:#ffffff40;
+    min-block-size:min(416px,100%);
+    padding-bottom: min(64px,8dvh);
+  }
+  :is(.home,.course) [data-sheet] h2 { font:700 clamp(17px,5.15vw,20px)/32px var(--raya-font-family); }
+  :is(.home,.course) [data-sheet] button { font-weight:500; color:#f4eee7; }
+  :is(.home,.course) [data-sheet]:is([data-sheet^=home-],[data-sheet=course-completed]) > p { font-size:14px; }
+  :is(.home,.course) [data-sheet] button svg { display:none; }
+
+  .home [aria-label="بازخورد کوچ"] button { min-height:36px; }
+  .home[data-preview=NC08]:has([aria-label="بازخورد کوچ"]) nav { visibility:hidden; }
+  .course:is([data-preview=L11a],[data-preview=L11b]) [aria-label="درس"]:has(p[role=status] strong) nav { visibility:hidden; }
+  .course [aria-label="درس"] p[role=status]:has(strong) { padding:6px 15px; }
+
+  .course [aria-label="آموزش"] header { --raya-top-control-gap:45px; }
+  .course [aria-label="آموزش"] header h1 { font-weight:700; font-size:23px; }
+  .course [aria-label="آموزش"] :is(strong,button) { font-weight:400; }
+  .course [aria-label="وضعیت دوره‌ها"] button { display:grid; place-items:center; padding:0; font:400 10px/16px var(--raya-font-family); color:#f4eee7; }
+  .course [aria-label="وضعیت دوره‌ها"] { box-shadow:inset 0 0 0 1px #292c33; }
+  .course button[data-accent] { position:relative; }
+  .course button[data-accent]::after {
+    content:'';
+    position:absolute;
+    top:100%;
+    width:min(82%,106px);
+    height:1px;
+    background:linear-gradient(90deg,#141519,#824f34 36%,#824e34 68%,transparent);
+    pointer-events:none;
+  }
+  .course button[data-accent]:first-child::after { transform:translateX(-15%); }
+  .course [aria-label="وضعیت دوره‌ها"] button[aria-pressed=true] { color:#ff955f; }
+  .course [aria-label="دورهٔ منتخب"] [lang=en] { line-height:20px; }
+  .course [aria-label="دورهٔ منتخب"] h2 { font-size:12px; font-weight:600; }
+  .course [aria-label="دورهٔ منتخب"] button { font-size:8px; min-width:78px; }
+  .course [aria-label="دورهٔ منتخب"] p { font-size:10px; }
+  .course [aria-label="دوره‌های موجود"] button strong { font-weight:600; }
+  .course [aria-label="دوره‌های موجود"] button > span { font-size:12px; line-height:17px; }
+  .course [aria-label="دوره‌های موجود"] button > span > small { font-size:10px; }
+  .course [aria-label="دوره‌های موجود"] button > span > span:last-child { font-size:6px; color:#b4aaa3; }
+  .course [aria-label="دوره‌های موجود"] button img { mask-image:linear-gradient(to right,transparent,#000 32%); }
+  .course [aria-label="دوره‌های موجود"] button > span::after { content:''; height:2px; background:#28282b; margin-top:4px; }
+  .course [aria-label="درس‌های گذرانده‌شده"] { background:#090a0c; }
+  .course [aria-label="درس"] section ol button strong, .course [aria-label="درس‌های گذرانده‌شده"] strong {
+    font-size:clamp(10px,3.1vw,12px); font-weight:500;
+  }
+  .course [aria-label="درس"] section ol button > span:first-child { font-size:11.5px; color:#b4aaa3; }
+  .course [aria-label="درس"] button[aria-current] span[data-done] { background:#142a21; color:#65d8ad; font-size:11px; }
+
+
+  .course [aria-label="درس"] button[aria-label^="سرعت پخش"] { font:8px Arial; min-inline-size:23px; border:1px solid #ffffff50; min-block-size:13px; }
+  .course [aria-label="درس"] button[aria-label] svg { max-width:15px; max-height:15px; }
+  .course [aria-label="درس"] [data-resource] > img { filter:brightness(.32); }
+  .course [aria-label="درس"] [data-resource] input { background:#ffffff35; }
+  .course [aria-label="درس"] [data-resource] svg { width:14px; height:14px; }
+  .course [aria-label="درس"] [data-resource] [aria-label="کنترل‌های پخش غیرفعال"] { gap:6px; font-size:9px; }
+  .course [aria-label="درس"] [data-resource] [aria-label="کنترل‌های پخش غیرفعال"] button { min-width:14px; }
+  .course [aria-label="درس"] [data-resource] [aria-label="کنترل‌های پخش غیرفعال"] span { border:1px solid #ffffff45; padding:1px 4px; }
+  .course [aria-label="درس‌های گذرانده‌شده"] { margin-bottom:55px; }
+  .course [aria-label="درس"] [data-media-state] { inset:77px 0 32px; }
+  .course [aria-label="درس"] [data-media-state] button { position:absolute; bottom:3px; }
+  .course [aria-label="دورهٔ منتخب"] { backdrop-filter:blur(16px); }
+  .course [aria-label="دوره‌های موجود"] { margin-top:14px; }
+  .course [aria-label="درس"] header:has(>h1) { --raya-top-control-gap:34px; }
+  .course [aria-label="درس"] h1 { min-block-size:77px; font-size:13.5px; font-weight:600; padding-inline-start:48px; }
+  .course [aria-label="درس"] li button { font-weight:500; }
+  .course [aria-label="درس"] section:has(ol) li button { font-size:clamp(10px,3.1vw,12px); }
+  .course [aria-label="درس"] section:has(ol) + button { margin-block-start:54px; }
+  .course [aria-label="درس"] button:is([aria-label="زیرنویس فارسی"],[aria-label="تنظیمات پخش"]) { display:grid; }
+  .course [aria-label="درس"] [role=dialog][aria-label="تنظیمات پخش"] {
+    display:grid; position:absolute; bottom:34px; right:16px; z-index:5; background:#161719;
+    padding:10px; border-radius:12px; max-height:60%; overflow:auto;
+  }
+  .course [data-media-state] > button { font-size:10px; margin:0; }
+  .course [aria-label="درس"] p[role=status]:has(strong) {
+    bottom:max(104px,env(safe-area-inset-bottom)); margin:0; text-align:right;
+    backdrop-filter:blur(12px);
+  }
+  .course:is([data-preview=L11a],[data-preview=L11b]) [aria-label="درس"] p[role=status]:has(strong) {
+    bottom:max(55px,env(safe-area-inset-bottom));
+  }
+  .course section[role=alert] button svg { display:none; }
+}

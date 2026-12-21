@@ -5,8 +5,8 @@
 .heading { margin: 12px 8px 18px; }
 .heading h1 { margin: 0; font: 700 22px / 34px var(--raya-font-family); }
 .heading h1:focus { outline: none; }
-.heading p, .card p, .package p, .method p { margin: 0; color: #b4aaa3; font: 400 12.6px / 22px var(--raya-font-family); }
-.card, .package, .method > div { padding: 12px 14px; border: 1px solid #ffffff1a; border-radius: 12px; background: #161719; }
+.heading p, .card p, .package p, .method p { margin: 0; color: #b4aaa3; font: var(--raya-font-small); }
+.card, .package, .method > div { padding: 12px 14px; border: 1px solid #ffffff1a; border-radius: 12px; background: var(--raya-card-fill); }
 .package { padding-block: 16px; border-color: #654034; background: linear-gradient(180deg, #1d1715, #171719); }
 .package strong { display: block; margin-block: 7px; font-size: 17px; }
 .card h2, .package h2, .method h2 { margin: 0; font: 700 14px / 24px var(--raya-font-family); }
@@ -50,4 +50,24 @@
  .card { margin-block-start: calc(16 * var(--raya-wide-unit)); }
  .costs div { padding-block: calc(6 * var(--raya-wide-unit)); }
  .method > div { padding-block: 10px; }
+}
+
+@media (width < 600px) {
+  .heading h1 { font-size: 23px; }
+  .heading p { font-size: 12.2px; font-weight: 400; }
+  .package h2 { font-size: 16.3px; font-weight: 500; }
+  .package strong { font-size: 19px; font-weight: 700; }
+  .costs div { font-size: 12.2px; font-weight: 500; }
+  .package p { font-size: 11.5px; font-weight: 400; }
+  .method p { font-size: 12.2px; font-weight: 500; }
+}
+
+@media (width < 600px) {
+  .screen[data-checkout-review][aria-hidden='true'] > footer { visibility: hidden; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.card:not([role]), .package, .method > div {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

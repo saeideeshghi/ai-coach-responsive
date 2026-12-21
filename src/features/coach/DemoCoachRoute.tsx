@@ -1,4 +1,4 @@
-import { demoCoachService } from '../../fixtures/coach'
+import { useCoachService } from './CoachServiceContext'
 import type { CoachView } from './coachSession'
 import { CoachSessionPage } from './CoachRoom'
 import { CoachSummaryPage } from './CoachSummaryPage'
@@ -14,6 +14,7 @@ export default function DemoCoachRoute({ sessionId, view, onView, onHome, onExit
   onLearning: () => void
   onHistory: () => void
 }) {
+  const demoCoachService = useCoachService()
   if (view === 'room') {
     return <CoachSessionPage key={sessionId} sessionId={sessionId} service={demoCoachService}
       onExit={onExit} onSummary={() => onView('summary')} />

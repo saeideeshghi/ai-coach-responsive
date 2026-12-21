@@ -7,7 +7,7 @@
   border-radius: 12px;
   background: var(--raya-program-action-fill);
   color: #fff6ec;
-  font: 700 14px / 22px var(--raya-font-family);
+  font: var(--raya-font-action);
   cursor: pointer;
 }
 .actions button + button { min-block-size: 44px; border: 1px solid #ffffff1a; background: #16171930; }
@@ -62,7 +62,7 @@
 .receiptHeader { text-align: center; }
 .receiptHeader h1 { margin: 0; font: 700 23px / 36px var(--raya-font-family); }
 .receiptHeader h1:focus { outline: none; }
-.receiptHeader p { margin: 1px 0 0; color: #b4aaa3; font: 400 12.6px / 22px var(--raya-font-family); }
+.receiptHeader p { margin: 1px 0 0; color: #b4aaa3; font: var(--raya-font-small); }
 .successDescription { display: none; }
 .success {
   display: flex;
@@ -77,7 +77,7 @@
 }
 
 .success h2, .card h2 { margin: 0; font: 700 14px / 24px var(--raya-font-family); }
-.card { margin-block-start: 16px; padding: 8px 13px 10px; border: 1px solid #ffffff1a; border-radius: 13px; background: #161719; }
+.card { margin-block-start: 16px; padding: 8px 13px 10px; border: 1px solid #ffffff1a; border-radius: 13px; background: var(--raya-card-fill); }
 .card h2 { display: flex; align-items: center; gap: 9px; margin-inline: 8px; }
 .receiptIcon { display: grid; place-items: center; inline-size: 25px; block-size: 25px; border-radius: 8px; color: #ff7537; background: #392117; }
 .card dl { display: flex; justify-content: space-between; margin: 12px 4px 0; font: 500 12.5px / 24px var(--raya-font-family); }
@@ -134,3 +134,28 @@
  .verificationDots i:nth-child(3) { animation-delay: 300ms; }
 }
 @keyframes verification-pulse { from { opacity: .35; } to { opacity: 1; } }
+
+@media (width < 600px) {
+  .actions button { font-size: 14px; font-weight: 700; color: #fff6ec; }
+  .actions button + button { color: #f4eee7; }
+}
+
+@media (width < 600px) {
+  .receipt .receiptHeader p { font-size: 12.2px; }
+  .receipt .success h2, .receipt .card:has(dl) h2 { font-size: 14.2px; }
+  .receipt .card:has(ul) h2 { font-size: 13.6px; font-weight: 600; }
+  .receipt .card dt { font-size: 12.4px; font-weight: 600; }
+  .receipt .card dd { font-size: 12.9px; }
+  .receipt footer button.receiptDetails { font-size: 16px; font-weight: 700; color: #f4eee7; }
+  .receipt .card[role=alert] p { font: 400 13px / 24px var(--raya-font-family); }
+}
+
+@media (width < 600px) {
+  .receipt .card li { font-size: 12.2px; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.card:not([role]) {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
+}

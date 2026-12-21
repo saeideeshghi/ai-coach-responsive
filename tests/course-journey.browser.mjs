@@ -1,0 +1,2 @@
+import {chromium,firefox} from 'playwright';import {preview} from 'vite';import {verifyLearning} from './learning-browser.mjs'
+const s=await preview({preview:{host:'127.0.0.1',port:0}}),origin=`http://127.0.0.1:${s.httpServer.address().port}`;try{for(const engine of [chromium,firefox]){const b=await engine.launch(engine===chromium?{channel:'msedge'}:{});try{await verifyLearning(b,origin)}finally{await b.close()}}}finally{await s.close()}

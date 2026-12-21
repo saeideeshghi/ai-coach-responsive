@@ -1,5 +1,6 @@
+import { useMobileHistory } from '../../features/records/mobileHistory'
 import { useId } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties,ReactNode } from 'react'
 import { ProgramChevron } from '../ProgramChevron'
 import styles from './SessionCalendar.module.css'
 import recordIcons from '../../assets/desktop/notification-icons.svg?no-inline'
@@ -36,7 +37,11 @@ export function SessionCalendar({
   onPrevious,
   onNext,
   onOpen,
+  resultsStatus,
+  unavailable=false,
 }: {
+  resultsStatus?:ReactNode
+  unavailable?:boolean
   month: CalendarMonth
   selectedDay: number
   onSelectDay: (day: number) => void
@@ -44,6 +49,7 @@ export function SessionCalendar({
   onNext?: () => void
   onOpen: (session: CalendarSession) => void
 }) {
+  const mobile = useMobileHistory()
   const id = useId()
   const recorded = new Set(month.sessions.map(({ day }) => day))
   const attended = new Set(month.sessions.filter(session => session.status === 'completed').map(({ day }) => day))
@@ -82,7 +88,7 @@ export function SessionCalendar({
             <ProgramChevron />
           </button>
         </header>
-        <div className={styles.days} style={{ '--calendar-weeks': Math.ceil((month.leadingDays + month.days) / 7) } as CSSProperties}>
+        <div className={styles.days} aria-disabled={unavailable||undefined} style={{ ...(unavailable?{opacity:.35}:{}), '--calendar-weeks': Math.ceil((month.leadingDays + month.days) / 7) } as CSSProperties}>
           {weekdays.map((day) => (
             <span key={day} className={styles.weekday}>
               {day}
@@ -95,6 +101,7 @@ export function SessionCalendar({
             <button
               key={day}
               type="button"
+              disabled={unavailable}
               data-session={recorded.has(day)}
               aria-pressed={day === selectedDay}
               aria-label={
@@ -119,7 +126,7 @@ export function SessionCalendar({
         <span>{weekdays[(month.leadingDays + selectedDay - 1) % 7]}، {number.format(selectedDay)} {monthName}<span className={styles.selectedYear}>{year}</span></span>
         <small>{number.format(selected.length)} جلسه</small>
       </h2>
-      {selected.length ? (
+      {resultsStatus??(selected.length ? (
         selected.map((session) => (
           <button key={session.id} type="button" className={styles.session} onClick={() => onOpen(session)}>
             <strong><svg className={styles.entryIcon} width="24" height="24" aria-hidden="true"><use href={recordIcons + '#action'} width="100%" height="100%" /></svg>{session.title}</strong><small>{session.meta}</small>
@@ -130,8 +137,11 @@ export function SessionCalendar({
           </button>
         ))
       ) : (
-        <p>جلسه‌ای برای این روز ثبت نشده است.</p>
-      )}
+        mobile ? <div role="status" data-empty-day="">
+          <strong>جلسه‌ای برای این روز ثبت نشده است</strong>
+          <p>برای مرور جلسات، روز دیگری را انتخاب کنید.</p>
+        </div> : <p>جلسه‌ای برای این روز ثبت نشده است.</p>
+      ))}
       </div>
     </div>
   )

@@ -37,7 +37,7 @@
   min-inline-size: 0;
   border: 1px solid #ffffff1a;
   border-radius: 12px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 
 .identity {
@@ -51,7 +51,7 @@
 .person { display: flex; align-items: center; gap: 12px; min-inline-size: 0; }
 .person img { flex: none; border-radius: 50%; object-fit: cover; transform: scaleX(-1); }
 .person strong, .subject strong { display: block; font: 700 14.4px / 22px var(--raya-font-family); }
-.identity small { display: block; color: #a69a93; font: 400 10.4px / 16px var(--raya-font-family); }
+.identity small { display: block; color: var(--raya-text-secondary); font: 400 10.4px / 16px var(--raya-font-family); }
 .person small { margin-block-start: 4px; }
 
 .subject { border-inline-start: 1px solid #2d2d30; padding-inline-start: 15px; }
@@ -135,7 +135,7 @@
   cursor: pointer;
 }
 
-.actions button:last-child { border: 1px solid #ffffff1a; background: #161719; color: #f4eee7; padding-inline: 16px; }
+.actions button:last-child { border: 1px solid #ffffff1a; background: var(--raya-card-fill); color: #f4eee7; padding-inline: 16px; }
 .actions button svg { position: absolute; left: 15.5px; inset-block-start: calc(50% - 6px); }
 .actions button:last-child svg { color: #c9bfb7; }
 
@@ -220,4 +220,31 @@
   /* Keep the left-facing action arrow centered and reserve space for it. */
   .actions button:first-child { padding-inline: calc(24 * var(--raya-wide-unit)) calc(55 * var(--raya-wide-unit)); }
   .actions button:first-child svg { left: calc(34 * var(--raya-wide-unit)); right: auto; inset-block-start: 50%; inline-size: calc(37.14 * var(--raya-wide-unit)); block-size: calc(37.14 * var(--raya-wide-unit)); transform: translateY(-50%); }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .subject strong { font-weight: 600; }
+  .highlight > strong { font-size: 16.2px; }
+}
+
+@media (width < 600px) {
+  .identity small { color: #a69a93; }
+  .subject small { font-size: 10.5px; }
+}
+
+@media (width < 600px) {
+  /* The summary beneath a dialog retains its opaque card fills. */
+  .screen:not([aria-hidden='true']) :is(.identity, .card:not(.highlight)) {
+    background: rgb(22 23 25 / 20%);
+  }
+  .screen:not([aria-hidden='true']) .highlight {
+    background: linear-gradient(#1d171533, #17171933);
+  }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.identity, .card {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

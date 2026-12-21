@@ -8,10 +8,10 @@
 .systems { list-style: none; margin: 0; padding: 8px 13px; }
 .systems li { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-block-size: 47px; }
 .systems li + li { border-block-start: 1px solid #28292c; }
-.systems i { color: #69d6ad; font-style: normal; margin-inline-end: 4px; }
+.systems i { color: var(--raya-success); font-style: normal; margin-inline-end: 4px; }
 .systems i[data-current] { color: #ffa16a; }
 .systems small { flex: none; min-inline-size: 58px; padding-inline: 5px; border-radius: 7px; color: #b4aaa3; background: #222327; text-align: center; }
-.systems small[data-state='done'] { color: #69d6ad; background: #182b25; }
+.systems small[data-state='done'] { color: var(--raya-success); background: #182b25; }
 .systems small[data-state='current'] { color: #ffa16a; background: #392117; }
 .footer { display: grid; margin: 0 16px 38px; }
 @container (max-width: 355px) {
@@ -69,4 +69,31 @@
 }
 @media (600px <= width < 1000px) {
  [data-program-complete] .systems { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+}
+
+@media (width < 600px) {
+  .banner:not([data-completed]) h2 { font-size: 17.5px; font-weight: 700; line-height: 25px; color: #fff; }
+  [data-overview] .banner h2 { color: #f4eee7; }
+  .banner > p:first-child { font-size: 14.2px; font-weight: 700; color: #f4eee7; line-height: 22px; }
+  .banner h2 + p { font-size: 11.6px; font-weight: 400; line-height: 19px; }
+  .systems li > span { font-size: 12.1px; font-weight: 500; line-height: 22px; }
+  .systems li:first-child > span { font-weight: 600; }
+  .systems li small { font-size: 10.4px; font-weight: 500; }
+  .systems li small[data-state='done'] { color: #55d99e; }
+  .footer > button[data-state='current'] { font-size: 13.5px; font-weight: 700; }
+  .banner[data-completed] h2 { font-size: 14.2px; font-weight: 700; line-height: 25px; }
+  [data-program-complete] .banner h2 + p { font-size: 12.3px; line-height: 19px; }
+  [data-program-complete] .systems li > span { font-size: 12.5px; font-weight: 500; line-height: 22px; }
+  .footer > button[data-state='complete'] { font-size: 13.7px; font-weight: 700; color: #fff6ec; }
+}
+
+@media (width < 600px) {
+  .banner:not([data-completed]) { background: linear-gradient(#1a1a1b33, #12131533); }
+  .systems { background: #16171933; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.banner, .systems {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

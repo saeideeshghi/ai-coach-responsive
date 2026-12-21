@@ -1,0 +1,79 @@
+.overlay { --sheet-scrim: transparent; --sheet-blur: 0px; position: absolute; z-index: 20; }
+.overlay[data-blurred] { --sheet-scrim: #08090925; --sheet-blur: 4px; }
+.panel { box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; inline-size: 100%; padding: 59px 32px 43px; border: 1px solid #8a8179; border-bottom: 0; border-radius: 28px 28px 0 0; background: radial-gradient(ellipse 280px 130px at 50% 5%,#a94812bd,transparent 90%),#101010; color: #f4eee7; text-align: center; font-family: var(--raya-font-family); }
+.handle { position:absolute; top:12px; left:calc(50% - 25px); width:50px; height:4px; border-radius:4px; background:#66605c; }
+.badge { display:grid;place-items:center; flex:none; width:68px;height:68px;border-radius:50%;background:#ff641f;color:#fff; }
+.panel h2 { margin:20px 0 0;font-size:26px;line-height:1.55;font-weight:700;outline:none; }
+.panel p { margin:12px 0 0;font-size:16px;line-height:1.6;color:#b4aaa3;white-space:pre-line; }
+.actions {display:grid;gap:8px;width:100%;margin-top:52px;}
+.actions button {position:relative;min-width:0;min-height:52px;padding:8px 30px;border:0;border-radius:12px;background:var(--raya-program-action-fill);color:#fff;font:700 15px/1.5 var(--raya-font-family);cursor:pointer;}
+.actions button + button {min-height:44px;background:#171717;border:1px solid #353535;}
+.actions svg {position:absolute;left:13px;top:calc(50% - 6px);width:12px;height:12px;}
+.actions button:focus-visible {outline:2px solid #ff9a65;outline-offset:3px;}
+.toast {position:absolute;z-index:25;bottom:40px;left:16px;right:16px;box-sizing:border-box;padding:21px 12px 16px;border:1px solid #703c20;border-radius:16px;background:linear-gradient(110deg,#0c1012,#3a2315);font-family:var(--raya-font-family);text-align:right;color:#f4eee7;}
+.toast strong {font-size:17px;line-height:1.6;}
+.toast p {margin:0;color:#b4aaa3;font-size:13px;line-height:1.6;}
+.toast[data-success] {background:linear-gradient(120deg,#1d3d30,#202225);border-color:#9caca8;}
+.toast[data-success] strong {color:#63d6a2;}
+@media (min-width:600px) {
+ .overlay {position:fixed; --sheet-scrim:#0b0c1025; --sheet-blur:0px;}
+ .panel {width:min(calc(747 * var(--raya-wide-unit)),100%);min-height:calc(286 * var(--raya-wide-unit));padding:calc(38 * var(--raya-wide-unit)) calc(42 * var(--raya-wide-unit)) calc(52 * var(--raya-wide-unit));border-radius:calc(16 * var(--raya-wide-unit));border:1px solid #5b514c;background:linear-gradient(120deg,#342016ee,#191719f5 45%,#221e1cf5);}
+ .handle,.badge {display:none;}
+ .panel h2 {margin:0;font-size:max(22px,calc(40 * var(--raya-wide-unit)));}
+ .panel p {font-size:max(14px,calc(26 * var(--raya-wide-unit)));margin-top:calc(12 * var(--raya-wide-unit));}
+ .actions {grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(9 * var(--raya-wide-unit));margin-top:calc(30 * var(--raya-wide-unit));}
+ .actions:has(> :only-child) {grid-template-columns:1fr;}
+ .actions button {min-height:calc(66 * var(--raya-wide-unit));font-size:max(16px,calc(28 * var(--raya-wide-unit)));border-radius:calc(18 * var(--raya-wide-unit));}
+ .actions button + button {min-height:calc(66 * var(--raya-wide-unit));}
+ .actions svg {display:none;}
+ .toast {position:fixed;left:calc(50% - 300 * var(--raya-wide-unit));right:auto;width:calc(600 * var(--raya-wide-unit));bottom:calc(45 * var(--raya-wide-unit));padding:calc(20 * var(--raya-wide-unit));}
+ .toast strong {font-size:max(16px,calc(24 * var(--raya-wide-unit)));}
+ .toast p {font-size:max(13px,calc(18 * var(--raya-wide-unit)));}
+}
+@media(max-height:650px) and (max-width:599px) { .panel{padding-block:42px 25px;} .actions{margin-top:24px;} }
+.toast { pointer-events: none; }
+/* Desktop notice coordinates follow A12, A20 and A21 exports (1672 × 941). */
+@media (min-width:1000px) {
+ .toast {bottom:auto;min-height:calc(92 * var(--raya-wide-unit));border-radius:calc(16 * var(--raya-wide-unit));padding:calc(13.5 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit));background:linear-gradient(90deg,#2a2320cc,#181b1ecc 26%,#171a1ecc 71%,#211d1ecc);border:1px solid #ffffff1a;display:flex;flex-direction:column;justify-content:center;}
+ .toast strong {font-size:calc(24 * var(--raya-wide-unit));line-height:1.5;}
+ .toast p {font-size:calc(18 * var(--raya-wide-unit));line-height:1.5;}
+ .toast[data-auth-toast='resent'] {left:calc(42 * var(--raya-wide-unit));top:calc(814 * var(--raya-wide-unit));width:calc(585 * var(--raya-wide-unit));background:linear-gradient(90deg,#2a2320cc,#181b1ecc 26%,#171a1ecc 71%,#211d1ecc);border-color:#ffffff1a;}
+ .toast[data-auth-toast='rate-limited'] {left:52.49%;top:calc(510.945 * var(--raya-wide-unit));width:39.36%;min-height:calc(105 * var(--raya-wide-unit));border-color:#ff691b;background:linear-gradient(90deg,#2a2320c4,#181b1ec4 26%,#171a1ec4 71%,#211d1ec4);}
+ .toast[data-auth-toast='cancelled'] {left:52.57%;top:calc(774.348 * var(--raya-wide-unit));width:39.23%;background:linear-gradient(90deg,#2a2320b0,#181b1eb0 26%,#171a1eb0 71%,#211d1eb0);}
+}
+
+@media (width < 600px) {
+  .actions button { font-size: 14px; font-weight: 500; color: #f4eee7; }
+  :is([data-auth-notice="invalid-credentials"],[data-auth-notice$="-failed"]) .actions button { font-weight: 700; }
+  :is([data-auth-notice="invalid-credentials"],[data-auth-notice$="-failed"]) .actions button:first-child { font-size: 16px; color: #fff6ec; }
+  [data-auth-notice="signup-failed"] .actions button:first-child { font-size: 14px; }
+  [data-auth-notice="signup-failed"] p { white-space: normal; text-wrap: balance; line-height: 20.8px; }
+  [data-auth-notice="expired-link"] .actions button:first-child { font-weight: 700; color: #fff6ec; }
+  .panel {
+    background: rgb(11 12 14 / 5%);
+    backdrop-filter: blur(32px) saturate(.55);
+    border-color: #ffffff1a;
+  }
+  .handle { background: #ffffff1a; }
+  .actions button + button { background: transparent; border-color: #ffffff1a; }
+  .toast:not([data-success]) {
+    background: linear-gradient(90deg, #18191c33, #251e1c33 31.25%, #ff691b33);
+    border-color: #35241a;
+  }
+  .toast strong { font-size: 16px; line-height: 28.9px; }
+  .toast p { font-size: 12.2px; line-height: 20.8px; }
+}
+
+@media (width < 600px) {
+  .panel h2 { font-size: 24px; line-height: 40.3px; }
+  .panel:is([data-auth-notice='expired-link'], [data-auth-notice='email-unverified'], [data-auth-notice='invalid-verification']) h2 {
+    font-size: 20px;
+  }
+}
+
+@media (width < 600px) {
+  .overlay[data-blurred] {
+    --sheet-scrim: var(--raya-dialog-scrim);
+    --sheet-blur: var(--raya-dialog-blur);
+  }
+}

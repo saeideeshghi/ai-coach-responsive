@@ -2,6 +2,9 @@ import { useId } from 'react'
 import styles from './ProfileField.module.css'
 
 type ProfileFieldProps = {
+  disabled?:boolean
+  error?:string
+  maxLength?:number
   name: string
   label: string
   type?: 'text' | 'email' | 'tel'
@@ -14,6 +17,9 @@ type ProfileFieldProps = {
 
 export function ProfileField({
   name,
+  disabled,
+  error,
+  maxLength,
   label,
   type = 'text',
   autoComplete,
@@ -27,6 +33,11 @@ export function ProfileField({
     <label className={styles.field} htmlFor={id}>
       {label}
       <input
+        disabled={disabled}
+        maxLength={maxLength}
+        aria-invalid={Boolean(error)}
+        style={error?{borderColor:'#ff641f'}:undefined}
+        aria-describedby={error?id+'-error':undefined}
         id={id}
         name={name}
         type={type}
@@ -37,6 +48,7 @@ export function ProfileField({
         pattern={pattern}
         onChange={(event) => onValueChange?.(event.currentTarget.value)}
       />
+      {error&&<small id={id+'-error'} role="alert">{error}</small>}
     </label>
   )
 }

@@ -1,12 +1,37 @@
 @import './fonts.css';
 
 :root {
+  /* Components / 04 — dark foundations and control variants */
+  --raya-canvas: #0b0c10;
+  --raya-dialog-scrim: rgb(11 12 16 / 62%);
+  --raya-dialog-blur: 6px;
+  --raya-text-primary: #f4eee7;
+  --raya-text-secondary: #b4aaa3;
+  --raya-action-primary: #ff641f;
+  --raya-action-destructive: #ff684b;
+  --raya-success: #63d6a2;
+  --raya-surface-high: #242127;
+  --raya-card-fill: #161719;
+  --raya-glass-subtle: #ffffff0a;
+  --raya-border-subtle: #ffffff1a;
+  --raya-border-default: #5c5758;
+  --raya-chat-glass: #18171799;
+  --raya-user-bubble: linear-gradient(#311a0f, #14110f);
+  --raya-auth-primary-fill: linear-gradient(90deg, #ff4a10, #ff6818 58%, #ffa530);
+  --raya-auth-primary-shadow: 0 8px 19px rgb(255 104 24 / 25%);
+  --raya-auth-secondary-fill: rgb(16 16 15 / 75%);
+  --raya-auth-secondary-stroke: rgb(255 255 255 / 23%);
   --raya-account-action-fill: linear-gradient(90deg, #ff521b, #ff913a);
+  --raya-font-action: 600 16px / 24px var(--raya-font-family);
+  --raya-font-label-strong: 600 14px / 22px var(--raya-font-family);
+  --raya-font-label: 400 12px / 18px var(--raya-font-family);
+  --raya-font-small: 400 13px / 22px var(--raya-font-family);
+  --raya-font-body: 400 14px / 24px var(--raya-font-family);
   --raya-program-action-fill: linear-gradient(90deg, #ff521d, #ff943f);
   --raya-details-action-fill: linear-gradient(90deg, #ff541e, #ff742e 51.9231%, #ff933e);
   --raya-program-surface: #0d0e11;
   --raya-reference-frame-border: #4a3b35;
-  --raya-account-action-shadow: 0 7px 17px rgb(255 104 24 / 18%);
+  --raya-account-action-shadow: 0 7px 18px rgb(255 100 31 / 18%);
   --raya-top-control-gap: 14px;
   --raya-bottom-control-gap: calc(14px + var(--raya-bottom-safe-area));
   --raya-bottom-safe-area: 0px;
@@ -28,13 +53,26 @@ body {
 /* Browsers apply their own background to saved form values. */
 input:is(:autofill, :-webkit-autofill) {
   box-shadow: inset 0 0 0 100vmax var(--raya-autofill-fill, #211c19);
-  color: #f2f2f2;
-  -webkit-text-fill-color: #f2f2f2;
-  caret-color: #f2f2f2;
+  color: var(--raya-text-primary);
+  -webkit-text-fill-color: var(--raya-text-primary);
+  caret-color: var(--raya-text-primary);
 }
 
 /* Keep the outgoing screen visible through the route crossfade. */
 :root.raya-route-fade::view-transition-old(root),
 :root.raya-route-fade::view-transition-new(root) {
   animation-duration: 200ms;
+}
+
+:root {
+  /* Shared edge lighting for content cards. Alerts and form controls do not consume it. */
+  --raya-content-glass-shadow: inset 0 1px 3px #ffffff24, inset 0 -1px 3px #ffffff12, inset 0 0 18px #00000040, 0 3px 12px #00000018;
+  --raya-content-glass-blur: 12px;
+}
+
+:root {
+  --raya-history-card-fill: linear-gradient(155deg, #141519, #191a1d);
+  --raya-history-card-edge: linear-gradient(145deg, #ffffff60, #ffffff20 45%, #ffffff48);
+  --raya-history-note-edge: radial-gradient(ellipse 32px 52px at left 82%, #f57430c4, transparent 90%);
+  --raya-history-card-shadow: inset 0 2px 10px #00000066, inset 0 -2px 8px #ffffff08;
 }

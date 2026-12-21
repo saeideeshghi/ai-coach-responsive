@@ -1,10 +1,10 @@
 .page { display: flex; flex-direction: column; block-size: 100%; box-sizing: border-box; padding-block-end: var(--raya-program-nav-clearance); color: #f4eee7; background: #0b0c10; font: 400 14px / 1.7 var(--raya-font-family); }
 .scroll { flex: 1; min-block-size: 0; }
 .hero { position: relative; padding: 42px 20px 22px; background: linear-gradient(to left, #0b0c10e8, #0b0c1040), url('../../assets/desktop/history-course-hero.webp') center / cover; }
-.hero > span { color: #ff8b32; }
+.hero > span { color: #ff955f; }
 .hero h1 { margin: 6px 0; font-size: 24px; }
 .hero p { display: flex; flex-wrap: wrap; gap: 20px; margin: 8px 0; }
-.hero strong, .done { color: #69d6ad; }
+.hero strong, .done { color: var(--raya-success); }
 .hero button, .lessonContent button { display: flex; align-items: center; gap: 12px; min-block-size: 40px; border: 1px solid #8c5128; border-radius: 12px; padding: 6px 14px; background: #231a15; color: #ff9a56; font: inherit; cursor: pointer; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px; padding: 12px 8px; border: 1px solid #ffffff26; border-radius: 16px; }
 .stats div { display: grid; gap: 6px; justify-items: center; text-align: center; }
@@ -88,4 +88,66 @@
 @media (min-width: 1000px) {
   .hero { min-block-size: auto; aspect-ratio: 1443.38 / 184.121; }
   .hero::before { block-size: auto; aspect-ratio: 1443.38 / 199; background-size: 100% auto; }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .hero > span { font-size: 11px; font-weight: 500; }
+  .hero p { font-size: 10px; }
+  .hero strong { font-size: 8px; font-weight: 500; }
+  .stats dd { font-size: 17px; line-height: 24px; font-weight: 600; }
+  .lessons > header h2 { font-size: 13px; font-weight: 500; }
+  .lessons details summary > span:first-child { font-size: 12.2px; }
+  .page { background: #030608; }
+}
+
+@media (width < 600px) {
+  .hero time { font-size: 10px; line-height: 18.7px; }
+  .hero p strong, .lessons .done { font-weight: 500; }
+}
+
+@media (width < 600px) {
+  .hero h1 { font-size: 18px; line-height: 40.8px; font-weight: 600; }
+  .stats dt, .lessons > header small { font-size: 11px; line-height: 20.4px; }
+  .lessons .title { font-weight: 500; }
+  .lessons summary time, .lessons .done { font-size: 10px; line-height: 20.4px; }
+  .lessonContent button { font-size: 11px; font-weight: 500; color: #f4eee7; }
+  .lessonContent button:first-of-type { color: #ff641f; }
+}
+
+@media (width < 600px) {
+  .hero {
+    background: linear-gradient(transparent 37%, #030608 99%),
+      url('../../assets/records/history-hero.webp') center / cover;
+    text-shadow: 0 1px 5px #000b;
+  }
+  .hero button { color: #f4eee7; background: #03060866; border-color: #ffffff1a; }
+  .stats { background: #101315; border-color: #ffffff26; border-radius: 12px; }
+  .stats div + div { border-color: transparent; }
+  .lessons {
+    background: linear-gradient(#202128 42px, #0d1012 42px);
+    border-color: #ffffff38;
+    border-radius: 12px;
+  }
+  .lessons details { border-color: #ffffff0f; }
+  .lessons .done {
+    background: #062d2a;
+    border-radius: 7px;
+    box-shadow: 0 0 0 3px #062d2a;
+  }
+  .lessonContent button { background: transparent; border-color: #ffffff1a; border-radius: 9px; }
+  .lessonContent button:first-of-type { border-color: #ff641f; }
+}
+
+@media (width < 600px) {
+  .lessonCount { display: flex; align-items: center; gap: 8px; }
+  .collapse { display: grid; place-items: center; padding: 0; inline-size: 16px; block-size: 20px; border: 0; background: transparent; color: #b4aaa3; cursor: pointer; }
+  .collapse svg { transform: rotate(-90deg); }
+  .collapse[aria-expanded='true'] svg { transform: rotate(90deg); }
+  .collapse:focus-visible { outline: 1px solid #ffa16a; outline-offset: 3px; }
+  .lessonRows[hidden] { display: none; }
+}
+
+@media (width < 600px) {
+  .lessons .done { margin-inline-end: 8px; }
 }

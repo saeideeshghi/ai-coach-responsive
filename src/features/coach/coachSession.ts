@@ -47,9 +47,17 @@ export type CoachSummary = {
 }
 
 export interface CoachService {
+  cachedSummary?: (sessionId: string) => CoachSummary | undefined
+  enter?(signal: AbortSignal): Promise<void>
+  capabilities?: { microphone?: boolean; recordingConsent?: boolean; responseWarningMs?: number; responseTimeoutMs?: number }
+  subscribe?(sessionId: string, listener: (event: 'disconnected' | 'expired') => void): () => void
+  reconnect?(sessionId: string, signal: AbortSignal): Promise<void>
+  requestMicrophone?(signal: AbortSignal): Promise<'granted' | 'denied' | 'unavailable'>
+  recordVoice?(signal: AbortSignal): Promise<string | null>
+  reviewRecording?(signal: AbortSignal): Promise<boolean>
   open(sessionId: string, signal: AbortSignal): Promise<CoachSession>
   start(sessionId: string, signal: AbortSignal): Promise<void>
-  sendMessage(sessionId: string, text: string, signal: AbortSignal): Promise<CoachMessage>
+  sendMessage(sessionId: string, text: string, signal: AbortSignal, context?: { requestId: string }): Promise<CoachMessage>
   savePreferences(sessionId: string, preferences: VoicePreferences, signal: AbortSignal): Promise<VoicePreferences>
   getSummary(sessionId: string, signal: AbortSignal): Promise<CoachSummary>
   saveCorrection(sessionId: string, note: string, signal: AbortSignal): Promise<void>

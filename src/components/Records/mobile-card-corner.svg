@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="40" viewBox="0 0 118 40" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#ff641f" stop-opacity=".85"/>
+      <stop offset=".4" stop-color="#ff641f" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff641f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="light" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ff641f" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <path d="M.7 0v24Q.7 39.3 16 39.3h102" stroke="url(#edge)" stroke-width=".9" filter="url(#light)"/>
+</svg>

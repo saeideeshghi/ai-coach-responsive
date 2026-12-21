@@ -1,0 +1,37 @@
+.frame { display: contents; }
+.splash { height: 100dvh; position: relative; overflow: hidden; }
+
+@media (width < 600px) {
+  .frame { --raya-top-control-gap: clamp(24px, 8dvh, 68px); }
+  .frame [data-slide] {
+    padding-block-end: max(47px, var(--raya-bottom-control-gap));
+  }
+  .frame [data-onboarding-skip] { inset-block-start: 58px; }
+  .frame :is([aria-labelledby="signup-title"], [data-mode]) {
+    padding-block-start: clamp(78px, 17.2dvh, 145px);
+  }
+  .frame [data-mode="signin"] { padding-block-start: clamp(92px, 20.85dvh, 176px); }
+  .frame [data-mode="recovery"] { padding-block-start: clamp(92px, 19.3dvh, 163px); }
+  .frame [data-mode="reset"] {
+    padding-block-start: clamp(100px, 23dvh, 194px);
+    padding-block-end: max(63px, var(--raya-bottom-control-gap));
+  }
+  .frame [data-mode="reset"] form button[type="submit"] { border-radius: 14px; }
+  .frame [aria-labelledby="signup-title"]:has(input[aria-invalid="true"]) {
+    padding-block-start: clamp(78px, 14.2dvh, 120px);
+  }
+  .frame [aria-labelledby="signup-title"] form:has(input[aria-invalid="true"]) {
+    margin-block-start: 46px;
+  }
+  .frame [role="dialog"] { padding-block-end: max(63px, var(--raya-bottom-control-gap)); }
+  .frame [data-auth-notice] h2 { font-size: 24px; }
+  .frame [data-auth-notice] p { font-size: 16px; }
+  .frame :is([data-auth-notice="expired-link"],[data-auth-notice="email-unverified"],[data-auth-notice="invalid-verification"]) h2 { font-size:20px; }
+  .frame aside[data-auth-toast] { bottom: max(63px, var(--raya-bottom-control-gap)); }
+
+  .frame [data-auth-notice]:not([data-auth-notice$="-failed"]) button svg { display: none; }
+  .frame [data-mode] form input[aria-invalid="true"] { scroll-margin-block: 20px; }
+  .frame :is([aria-labelledby="signup-title"], [data-mode]) form button[type="submit"]:enabled {
+    box-shadow: 0 0 20px #ff712027;
+  }
+}

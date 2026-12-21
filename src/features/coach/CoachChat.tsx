@@ -8,7 +8,7 @@ import { CoachIcon, VoiceWave } from './CoachIcons'
 import type { CoachMessage } from './coachSession'
 import styles from './CoachChat.module.css'
 
-export function CoachChat({ messages, draft, pending, error, onDraft, onSend, onVoice }: {
+export function CoachChat({ messages, draft, pending, error, onDraft, onSend, onVoice, recording = false, onRecord }: {
   messages: readonly CoachMessage[]
   draft: string
   pending: boolean
@@ -16,6 +16,8 @@ export function CoachChat({ messages, draft, pending, error, onDraft, onSend, on
   onDraft: (value: string) => void
   onSend: () => void
   onVoice: () => void
+  recording?: boolean
+  onRecord?: () => void
 }) {
   const title = useRef<HTMLHeadingElement>(null)
   const log = useRef<HTMLDivElement>(null)
@@ -52,11 +54,13 @@ export function CoachChat({ messages, draft, pending, error, onDraft, onSend, on
         {pending && <p className={styles.typing} role="status"><TypingDots /><span className={styles.typingLabel}>کوچ در حال تایپ…</span></p>}
       </ScrollArea>
       {error && <p className={styles.error} role="alert">{error}</p>}
+      {recording && <p className={styles.recording} role="status"><TypingDots/>در حال ضبط صدا…</p>}
+      {draft.length === 1000 && <p className={styles.limit} role="status">۱۰۰۰ از ۱۰۰۰ · پیام به سقف کاراکتر رسیده است.</p>}
       <form className={styles.composer} onSubmit={(event) => { event.preventDefault(); onSend() }}>
-        <button type="button" onClick={onVoice} aria-label="بازگشت به مکالمه صوتی"><img src={mic} alt="" /></button>
-        <button type="submit" className={styles.send} aria-label="ارسال پیام" disabled={!draft.trim() || pending}><img src={send} alt="" /></button>
+        <button type="button" onClick={onRecord ?? onVoice} disabled={recording} aria-label={onRecord ? 'ضبط پیام صوتی' : 'بازگشت به مکالمه صوتی'}><img src={mic} alt="" /></button>
+        <button type="submit" className={styles.send} aria-label="ارسال پیام" disabled={!draft.trim() || pending || recording}><img src={send} alt="" /></button>
         <input aria-label="متن پیام" placeholder="پیام خود را بنویسید…" dir="auto"
-          value={draft} maxLength={1000} onChange={(event) => onDraft(event.target.value)} />
+          value={draft} maxLength={1000} disabled={recording} onChange={(event) => onDraft(event.target.value)} />
         <button type="button" aria-label="افزودن پیوست" disabled><img src={attach} alt="" /></button>
       </form>
     </section>

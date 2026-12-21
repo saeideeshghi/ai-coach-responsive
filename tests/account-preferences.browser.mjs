@@ -25,7 +25,9 @@ try {
         assert.equal(await alerts.isChecked(), false, 'preference survives reloading the account')
         await page.getByText('اعلان‌ها', { exact: true }).click()
         assert.equal(await alerts.isChecked(), true, 'clicking the decorated label toggles its input')
-        assert.equal(await page.getByRole('switch', { name: 'ورود دومرحله‌ای', exact: true }).isDisabled(), true)
+        await page.getByRole('switch', { name: 'ورود دومرحله‌ای', exact: true }).click()
+        await page.getByText('ورود دومرحله‌ای فعلاً در دسترس نیست.',{exact:true}).waitFor()
+        assert.equal(await page.getByRole('switch', { name: 'ورود دومرحله‌ای', exact: true }).isChecked(), false)
         for (const title of ['اطلاعات حساب', 'تنظیمات برنامه', 'امنیت حساب', 'دربارهٔ برنامه']) {
           assert.equal(await page.getByRole('heading', { name: title, exact: true }).count(), 1)
         }
@@ -50,6 +52,7 @@ try {
         await page.getByRole('button', { name: 'ویرایش اطلاعات حساب', exact: true }).click()
         await job.fill('این تغییر ذخیره نمی‌شود')
         await page.getByRole('button', { name: 'انصراف', exact: true }).click()
+        await page.getByRole('button',{name:'خروج بدون ذخیره',exact:true}).click()
         await page.waitForURL('**/account')
         await page.reload()
         assert.equal(await page.getByText('این تغییر ذخیره نمی‌شود', { exact: true }).count(), 0)

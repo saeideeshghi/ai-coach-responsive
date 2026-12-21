@@ -7,7 +7,7 @@ import styles from './AccountField.module.css'
 
 const icons = { text: nameIcon, email: emailIcon, password: passwordIcon }
 
-export function AccountField({ name, label, type, autoComplete, error, hintId, defaultValue, leadingEye = false }: {
+export function AccountField({ name, label, type, autoComplete, error, hintId, defaultValue, leadingEye = false, disabled = false }: {
   name: string
   label: string
   type: keyof typeof icons
@@ -16,6 +16,7 @@ export function AccountField({ name, label, type, autoComplete, error, hintId, d
   hintId?: string
   defaultValue?: string
   leadingEye?: boolean
+  disabled?: boolean
 }) {
   const id = useId()
   const [visible, setVisible] = useState(false)
@@ -35,6 +36,7 @@ export function AccountField({ name, label, type, autoComplete, error, hintId, d
           placeholder={label}
           defaultValue={defaultValue}
           dir={type === 'text' ? 'rtl' : 'ltr'}
+          disabled={disabled}
           required
           aria-invalid={Boolean(error)}
           aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
@@ -42,6 +44,7 @@ export function AccountField({ name, label, type, autoComplete, error, hintId, d
         {password && (
           <button
             type="button"
+            disabled={disabled}
             className={styles.visibility}
             aria-label={`${visible ? 'پنهان کردن' : 'نمایش'} ${label}`}
             aria-controls={id}

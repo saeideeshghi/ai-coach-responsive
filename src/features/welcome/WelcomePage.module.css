@@ -37,7 +37,7 @@
 
 .copy {
   margin: calc(22 * var(--frame-unit)) 12px 0;
-  color: rgb(184 181 179 / 91%);
+  color: #b8b5b3;
   font-size: 14px;
   line-height: 24px;
 }
@@ -68,7 +68,11 @@
   padding: 2px 36px 0;
   opacity: 1;
   border-radius: 14px;
-  font: 600 14.8px / 1.5 var(--raya-font-family);
+  font: var(--raya-font-action);
+}
+
+@media (width < 600px) {
+  .actions button img { display: none; }
 }
 
 .actions button img {
@@ -81,17 +85,16 @@
 .signin {
   min-block-size: 51px;
   border: 0;
-  background: linear-gradient(90deg, #ff4a10, #ff6818 58%, #ffa530);
-  box-shadow: 0 8px 19px rgb(255 104 24 / 25%);
+  background: var(--raya-auth-primary-fill);
+  box-shadow: var(--raya-auth-primary-shadow);
   color: #fff;
 }
 
 .actions .signup {
   min-block-size: 49px;
-  border: 1px solid rgb(255 255 255 / 23%);
-  background: rgb(16 16 15 / 75%);
-  color: rgb(250 247 243 / 98%);
-  font-size: 14.5px;
+  border: 1px solid var(--raya-auth-secondary-stroke);
+  background: var(--raya-auth-secondary-fill);
+  color: #faf7f3;
 }
 
 .signup img {
@@ -132,4 +135,11 @@
   .accent { inline-size: calc(59 * var(--frame-unit)); block-size: 3px; margin-block-start: calc(30 * var(--frame-unit)); }
   .actions { margin-block-start: calc(54 * var(--frame-unit)); }
   .actions :is(button, .signup) { min-block-size: calc(80 * var(--frame-unit)); font-size: calc(32 * var(--frame-unit)); border-radius: calc(29 * var(--frame-unit)); }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .copy { color: rgb(184 181 179 / 91%); }
+  .actions .signin { font-size: 14.8px; }
+  .actions .signup { font-size: 14.5px; color: rgb(250 247 243 / 98%); }
 }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { requestNavigation } from './navigationGuard'
+import { useEffect, useRef, useState } from 'react'
 import { readRecordsRoute } from './recordsRoute'
 import type { RecordsRoute } from './recordsRoute'
 import type { ActionView } from '../features/actions/action'
@@ -10,7 +11,7 @@ import type { OnboardingStep } from '../features/onboarding/OnboardingPage'
 type Route =
   | RecordsRoute
   | { page: 'progress' }
-  | { page: 'opening' | 'welcome' | 'signup' | 'account-created' }
+  | { page: 'opening' | 'welcome' | 'signup' | 'account-created' | 'not-found' }
   | { page: 'onboarding'; step: OnboardingStep }
   | { page: 'coach'; sessionId: string; view: CoachView }
   | { page: 'home'; starting: boolean; preparationMotion: boolean }
@@ -33,6 +34,8 @@ export const paths = {
   sent: '/password/sent',
   reset: '/password/reset',
   changed: '/password/changed',
+  verifyEmail: '/email/verification',
+  verifyResult: '/email/verify',
   profile: '/profile/1',
   home: '/home',
   followup: '/followup',
@@ -44,7 +47,7 @@ export const paths = {
   packageContents: '/program/package/contents',
 } as const
 
-const accessViews = ['signin', 'recovery', 'sent', 'reset', 'changed'] as const
+const accessViews = ['signin', 'recovery', 'sent', 'reset', 'changed', 'verifyEmail', 'verifyResult'] as const
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 export function appPathname() {
@@ -140,18 +143,47 @@ function readRoute(): Route {
   if (pathname === paths.welcome) return { page: 'welcome' }
   if (pathname === paths.signup) return { page: 'signup' }
   if (pathname === paths.accountCreated) return { page: 'account-created' }
-  if (pathname !== paths.onboarding) return { page: 'opening' }
+  if (pathname !== paths.onboarding) return { page: pathname === '/' ? 'opening' : 'not-found' }
   const value = params.get('slide')
   return { page: 'onboarding', step: value === '2' ? 2 : value === '3' ? 3 : 1 }
 }
 
 export function useAppNavigation() {
   const [route, setRoute] = useState(readRoute)
+  const current=useRef({href:location.href,state:history.state as unknown})
+  const epoch=useRef(typeof history.state?.rayaNavigation==='string'?history.state.rayaNavigation:crypto.randomUUID())
+  const restoring=useRef<{pending:boolean;after?:()=>void}>({pending:false})
+  function metadata(value:unknown):Record<string,unknown>{return value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{}}
+  function indexOf(value:unknown){const state=metadata(value),index=state.rayaIndex;return state.rayaNavigation===epoch.current&&typeof index==='number'&&Number.isSafeInteger(index)&&index>=0&&index<=1_000_000?index:undefined}
+  function afterRestore(next:()=>void){if(restoring.current.pending)restoring.current.after=next;else next()}
 
   useEffect(() => {
-    const restoreRoute = () => setRoute(readRoute())
-    window.addEventListener('popstate', restoreRoute)
-    return () => window.removeEventListener('popstate', restoreRoute)
+    const state={...metadata(current.current.state),rayaNavigation:epoch.current,rayaIndex:indexOf(current.current.state)??0}
+    history.replaceState(state,'',location.href)
+    current.current={href:location.href,state}
+    const restoreRoute=()=>{
+      if(restoring.current.pending){
+        const next=restoring.current.after
+        restoring.current={pending:false}
+        next?.()
+        return
+      }
+      const target={href:location.href,state:history.state as unknown},previous=current.current
+      const from=indexOf(previous.state),to=indexOf(target.state),delta=from!==undefined&&to!==undefined?to-from:undefined
+      let deferred=false
+      const proceed=()=>{
+        if(!deferred){current.current=target;setRoute(readRoute());return}
+        if(delta)afterRestore(()=>history.go(delta))
+        else{history.replaceState(target.state,'',target.href);current.current=target;setRoute(readRoute())}
+      }
+      if(!requestNavigation(proceed)){
+        deferred=true
+        if(delta){restoring.current.pending=true;history.go(-delta)}
+        else history.pushState(previous.state,'',previous.href)
+      }
+    }
+    window.addEventListener('popstate',restoreRoute)
+    return()=>window.removeEventListener('popstate',restoreRoute)
   }, [])
 
   function navigate(address: string, method: 'push' | 'replace' = 'push') {
@@ -159,19 +191,21 @@ export function useAppNavigation() {
     const pathname = appPathname()
     const { search } = window.location
     if (address === pathname + search) return
-    const browserAddress = basePath + address
-    if (method === 'replace') {
-      const previous = navigationOrigin()
-      window.history.replaceState(previous && previous !== address ? { rayaFrom: previous } : null, '', browserAddress)
-    } else {
-      window.history.pushState({ rayaFrom: pathname + search }, '', browserAddress)
-    }
-    setRoute(readRoute())
+    requestNavigation(()=>afterRestore(()=>{
+      const index=indexOf(current.current.state)??0
+      const previous=navigationOrigin()
+      const from=method==='replace'?previous&&previous!==address?previous:undefined:pathname+search
+      const state={rayaNavigation:epoch.current,rayaIndex:method==='replace'?index:index+1,...(from?{rayaFrom:from}:{})}
+      if(method==='replace')history.replaceState(state,'',basePath+address)
+      else history.pushState(state,'',basePath+address)
+      current.current={href:location.href,state}
+      setRoute(readRoute())
+    }))
   }
 
   function backTo(address: string) {
     if (!isAppAddress(address)) return
-    if (navigationOrigin() === address) window.history.back()
+    if (navigationOrigin() === address) requestNavigation(()=>afterRestore(()=>history.back()))
     else navigate(address, 'replace')
   }
 

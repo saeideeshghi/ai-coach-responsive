@@ -1,6 +1,11 @@
+import { ActionNotice, ActionUnavailable } from './ActionNotice'
+import type { ActionNoticeKind } from './actionNotices'
+import { actionFailure } from './actionFailure'
+import { useActionTask } from './useActionTask'
+import { PendingLabel } from '../account/PendingLabel'
 import workspaceIcons from '../../assets/desktop/workspace-record-icons.svg?no-inline'
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import { ProgramNavigation } from '../../components/ProgramNavigation/ProgramNavigation'
@@ -14,6 +19,7 @@ import { ActionIdentity, ActionPageHeading } from './ActionHeader'
 import styles from './ActionFlow.module.css'
 
 type ActionFlowProps = {
+  unavailable?: boolean
   action: ActionItem
   titles: readonly string[]
   onReviewChange: () => void
@@ -64,7 +70,7 @@ function StatusSheet({ view, action, review, nextAction, onTracking, onOpen, ser
   view: 'submitted' | 'review'
 }) {
   useEffect(() => {
-    if (view !== 'review' || review.status !== 'review') return
+    if (service.checkReview || view !== 'review' || review.status !== 'review') return
     const check = () => {
       if (service.check(action.id).status !== 'review') onReviewChange()
     }
@@ -96,9 +102,9 @@ function StatusSheet({ view, action, review, nextAction, onTracking, onOpen, ser
   } as const
   if (state === 'current') return null
   const response = responses[state]
-  return <ProgramSheet key={state} badge={<ActionBadge kind={response.badge} animated />}
+  return <ProgramSheet badge={<ActionBadge kind={response.badge} animated />}
     variant={'action-' + state} exitMotion={state === 'approved' ? 'fade' : 'slide'} onClose={onTracking} title={response.title} description={response.copy}>
-    {(exit, swap) => <div className={styles.sheetActions}>
+    {(exit, swap) => <div className={styles.sheetActions} data-revised={submitted && review.revised || undefined}>
       <button type="button" className={styles.primary} onClick={() => submitted ? swap(response.next) : exit(response.next)}>
         <span key={response.primary} data-sheet-copy="">{response.primary}</span><ProgramChevron />
       </button>
@@ -190,11 +196,15 @@ function Tracking({ action, titles, active, status, covered, nav, onHome, onOpen
   </section>
 }
 
-function Detail({ action, nav, review, onBack, onOpen, onSubmit }: Pick<ActionFlowProps, 'action' | 'review' | 'onBack' | 'onOpen' | 'onSubmit'> & { nav: ReactNode }) {
+function Detail({ action, service, nav, review, onReviewChange, onBack, onOpen, onSubmit }: Pick<ActionFlowProps, 'action' | 'service' | 'onReviewChange' | 'review' | 'onBack' | 'onOpen' | 'onSubmit'> & { nav: ReactNode }) {
   const underReview = review.status !== 'current'
+  const [notice,setNotice]=useState<ActionNoticeKind>()
+  const task=useActionTask(error=>setNotice(actionFailure(error,'report-failed')))
+  const submit=async()=>{setNotice(undefined);const ok=await task.run('report',request=>service.submitReport?service.submitReport(action.id,undefined,request):service.submit(action.id),review.version);if(ok)onSubmit()}
+  const refresh=async()=>{const ok=await task.run('refresh',async request=>{await service.load?.(action.id,request.signal)});if(ok){setNotice(undefined);onReviewChange()}}
   const primaryLabel = underReview ? 'مشاهدهٔ وضعیت' : 'اعلام انجام'
-  const activatePrimary = underReview ? () => onOpen(action.id, 'review') : () => onSubmit()
-  return <section className={styles.screen} data-detail="">
+  const activatePrimary = underReview ? () => onOpen(action.id, 'review') : () => void submit()
+  return <><section className={styles.screen} data-detail="">
     <ScrollArea className={styles.body}>
       <ActionPageHeading title="جزئیات اقدام" subtitle="راهنمای انجام و خروجی مورد انتظار" onBack={onBack} />
       <div className={styles.detailCards}>
@@ -224,25 +234,34 @@ function Detail({ action, nav, review, onBack, onOpen, onSubmit }: Pick<ActionFl
       </div>
     </ScrollArea>
     <div className={styles.detailActions}>
-      <button type="button" className={styles.primary} onClick={activatePrimary}>
-        {primaryLabel}
+      <button type="button" className={styles.primary} disabled={Boolean(task.pending)} onClick={activatePrimary}>
+        {task.pending==='report'?<PendingLabel>در حال ثبت انجام</PendingLabel>:primaryLabel}
       </button>
       <button type="button" className={styles.secondary} onClick={() => onOpen(action.id, 'chat')}>گفت‌وگو با کوچ</button>
     </div>
     {nav}
-  </section>
+  </section>{notice&&<ActionNotice kind={notice} pending={Boolean(task.pending)} onPrimary={()=>{if(notice==='denied'||notice==='not-found')onBack();else void (notice==='conflict'||notice==='status-changed'?refresh():submit())}} onSecondary={()=>setNotice(undefined)} onClose={()=>setNotice(undefined)}/>}</>
 }
 
 export function ActionFlow(props: ActionFlowProps) {
   const { action, trackingAction, trackingStatus, review, nextAction, titles, service, onReviewChange, active, isNextActionPreview, view, onHome, onCoaching, onTracking, onLearning, onHistory, onSystems, onBack, onOpen, onSubmit } = props
   const nav = <ProgramNavigation current="followup" onHome={onHome} onCoaching={onCoaching} onFollowup={onTracking} onLearning={onLearning} onHistory={onHistory} />
-  if (active && view === 'detail') return <Detail action={action} nav={nav} review={review} onBack={onBack}
-    onOpen={onOpen} onSubmit={onSubmit} />
-  if (active && view === 'chat') return <ActionChat key={action.id} action={action} service={service} onBack={onBack} isNextActionPreview={isNextActionPreview} />
-  if (active && view === 'feedback' && review.status === 'revision') return <ActionFeedback action={action} nav={nav} onBack={onBack} onSubmit={onSubmit} />
+  const [notice,setNotice]=useState<ActionNoticeKind>(),[revision,reload]=useState(0),[loading,setLoading]=useState(false)
+  useEffect(()=>{
+    if(!active||(!service.load&&!service.checkReview))return
+    const controller=new AbortController()
+    void (async()=>{await service.load?.(action.id,controller.signal);if(view==='review')await service.checkReview?.(action.id,controller.signal)})().then(()=>{if(!controller.signal.aborted){setNotice(undefined);setLoading(false);onReviewChange()}}).catch(error=>{if(!controller.signal.aborted){setLoading(false);setNotice(actionFailure(error,'status-failed'))}})
+    return()=>controller.abort()
+  },[action.id,service,view,revision,active,onReviewChange])
+  function retry(){if(loading)return;setLoading(true);reload(n=>n+1)}
+  const blocked=props.unavailable||notice==='denied'||notice==='not-found'
+  if(blocked)return <section className={styles.screen} data-tracking={view==='tracking'?'':undefined} data-detail={view!=='tracking'?'':undefined}><ScrollArea className={styles.body}>{view==='tracking'?<header className={styles.trackingHeader}><h1>پیگیری</h1><p>مسیر اجرای برنامهٔ کوچینگ</p></header>:<ActionPageHeading title="جزئیات اقدام" subtitle="راهنمای انجام و خروجی مورد انتظار" onBack={onTracking}/>}<ActionUnavailable denied={notice==='denied'} onBack={notice==='denied'?onHome:onTracking}/></ScrollArea>{nav}</section>
   const status = active && review.status !== 'current' && (view === 'submitted' || view === 'review') ? view : null
   return <>
-    <Tracking action={trackingAction} titles={titles} active={active} status={trackingStatus} covered={status !== null} nav={nav} onHome={onHome} onOpen={onOpen} onSystems={onSystems} />
-    {status && <StatusSheet service={service} onReviewChange={onReviewChange} action={action} review={review} nextAction={nextAction} view={status} onTracking={onTracking} onOpen={onOpen} />}
+    {active&&view==='detail'?<Detail key={action.id} action={action} service={service} onReviewChange={onReviewChange} nav={nav} review={review} onBack={onBack} onOpen={onOpen} onSubmit={onSubmit}/>
+    :active&&view==='chat'?<ActionChat key={action.id} action={action} service={service} onBack={onBack} isNextActionPreview={isNextActionPreview}/>
+    :active&&view==='feedback'&&review.status==='revision'?<ActionFeedback key={action.id} action={action} service={service} review={review} onReviewChange={onReviewChange} onLatest={()=>onOpen(action.id,'review')} nav={nav} onBack={onBack} onSubmit={onSubmit}/>
+    :<><Tracking action={trackingAction} titles={titles} active={active} status={trackingStatus} covered={status !== null} nav={nav} onHome={onHome} onOpen={onOpen} onSystems={onSystems}/>{status&&<StatusSheet service={service} onReviewChange={onReviewChange} action={action} review={review} nextAction={nextAction} view={status} onTracking={onTracking} onOpen={onOpen}/>}</>}
+    {notice&&<ActionNotice kind={notice} area="tracking" pending={loading} onPrimary={retry} onSecondary={()=>setNotice(undefined)} onClose={()=>setNotice(undefined)}/>}
   </>
 }

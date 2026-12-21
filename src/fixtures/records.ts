@@ -4,7 +4,7 @@ import type { NoteContent } from '../components/Records/NoteEditor'
 import type { CalendarMonth } from '../components/Records/SessionCalendar'
 
 export type NoteKind = 'session' | 'action' | 'course'
-export type Note = NoteContent & { id: string; kind: NoteKind; meta: string }
+export type Note = NoteContent & { id: string; kind: NoteKind; meta: string; version?:string }
 
 export const initialNotes: readonly Note[] = [
   { id: 'weekly-priorities', kind: 'session', title: 'جمع‌بندی جلسه و اولویت‌های هفتهٔ بعد',

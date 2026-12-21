@@ -4,7 +4,9 @@ import { ProgramChevron } from '../../components/ProgramChevron'
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea'
 import styles from './RecordPages.module.css'
 
-export function RecordPage({ title, subtitle, onBack, children, footer, nav, endBack, onCalendar, view }: {
+export function RecordPage({ title, subtitle, onBack, children, footer, nav, endBack, onCalendar, view, status, className }: {
+  className?:string
+  status?:ReactNode
   title: string
   subtitle?: string
   onBack: () => void
@@ -17,7 +19,7 @@ export function RecordPage({ title, subtitle, onBack, children, footer, nav, end
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => titleRef.current?.focus({ preventScroll: true }), [title])
-  return <section className={styles.page} data-view={view} data-with-nav={nav ? '' : undefined}>
+  return <section className={styles.page+(className?' '+className:'')} data-view={view} data-with-nav={nav ? '' : undefined}>
     <ScrollArea className={styles.scroll}>
       <header className={styles.heading} data-history={onCalendar ? '' : undefined}>
         <button type="button" className={styles.back} data-end={endBack || undefined} aria-label="بازگشت" onClick={onBack}>
@@ -35,6 +37,7 @@ export function RecordPage({ title, subtitle, onBack, children, footer, nav, end
       </header>
       <div className={styles.content}>{children}</div>
     </ScrollArea>
+    {status}
     {footer && <footer className={styles.footer}>{footer}</footer>}
     {nav}
   </section>

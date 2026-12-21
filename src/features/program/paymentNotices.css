@@ -1,0 +1,9 @@
+@media(min-width:600px){[data-sheet^="payment-"][data-billing]{width:min(calc(816 * var(--raya-wide-unit)),calc(100vw - 32px));min-height:0;gap:0;padding:calc(28 * var(--raya-wide-unit)) calc(70 * var(--raya-wide-unit));text-align:right;align-items:stretch;border-radius:calc(42 * var(--raya-wide-unit));background:linear-gradient(115deg,#512b14e6,#201b18f5 65%)}[data-sheet^="payment-"][data-billing]>h2{font-size:max(22px,calc(34 * var(--raya-wide-unit)));line-height:1.55}[data-sheet^="payment-"][data-billing]>p{font-size:max(14px,calc(23 * var(--raya-wide-unit)));margin-top:10px}[data-sheet^="payment-"][data-billing]>div:last-child{width:100%;margin-top:calc(32 * var(--raya-wide-unit))}}
+[data-sheet^="payment-"] button:disabled{opacity:.55;cursor:wait}
+
+@media(min-width:600px){[data-sheet^="payment-"][data-billing]>div:last-child>button{min-block-size:calc(66 * var(--raya-wide-unit));font-weight:500}[data-sheet^="payment-"][data-billing]{background:radial-gradient(ellipse at 2% 55%,#7d371b99,transparent 65%),linear-gradient(110deg,#3b271ce8,#18181bf5)}}
+
+@media (width < 600px) {
+  [data-sheet^="payment-"][data-billing] > p { font-size: 14px; line-height: 22px; }
+  [data-sheet^="payment-"][data-billing] > div:last-child > button { color: #f4eee7; font-weight: 500; }
+}

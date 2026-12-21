@@ -40,8 +40,9 @@ export function ProgramSystemPage({ system, onBack }: { system?: DemoSystem; onB
           <span className={styles.index} aria-hidden="true"><span className={styles.mobileIndex}>{digits.format(index + 1)}</span><span className={styles.desktopIndex}>{count.format(index + 1)}</span></span>
           <span>{item.title}<small><ProgramLettering system={system.id} variant={index} label={item.subtitle} presentation={letteringPresentation} /></small></span>
         </li>)}
-      </ol></section> : <p role="status">این سیستم در بسته پیدا نشد.</p>}
+      </ol></section> : null}
       <footer className={shell.footer + ' ' + styles.footer}>
+        {!system&&<div className={styles.missing} role="alert"><strong>این سیستم در بسته پیدا نشد.</strong><p>به فهرست زیرسیستم‌ها برگردید.</p></div>}
         {system && <div className={styles.price}><span>تعرفهٔ این سیستم</span><strong>— تومان</strong></div>}
         <button type="button" onClick={onBack}><ProgramChevron />بازگشت به جزئیات بسته</button>
       </footer>

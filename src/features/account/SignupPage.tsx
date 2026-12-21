@@ -1,20 +1,41 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import apple from '../../assets/account/apple.svg'
+import { ProviderButtons } from './ProviderButtons'
 import back from '../../assets/account/back.svg'
-import google from '../../assets/account/google.svg'
 import { AccountField } from './AccountField'
+import { PendingLabel } from './PendingLabel'
 import { checkSignup } from './signupValidation'
 import type { SignupErrors } from './signupValidation'
 import styles from './SignupPage.module.css'
+import { useAuthService } from './AuthServiceContext'
+import { useAuthTask } from './useAuthTask'
+import { AuthNotice, AuthToast } from './AuthNotice'
+import { authFailure } from './authNotices'
+import type { AuthNoticeKind, AuthToastKind } from './authNotices'
+import type { AuthProvider } from './authService'
 import { passwordGuidance } from './passwordRules'
 
-export function SignupPage({ onBack, onVerified, onSignin, covered }: {
+export function SignupPage({ onBack, onVerified, onSignin, covered, onVerificationRequired, onProviderVerified }: {
   onBack: () => void
-  onVerified: (email: string, password: string) => boolean
+  onVerified: () => void
+  onVerificationRequired: (email: string) => void
+  onProviderVerified: () => void
   onSignin: () => void
   covered: boolean
 }) {
+  const service = useAuthService()
+  const task = useAuthTask()
+  const formRef = useRef<HTMLFormElement>(null)
+  const [feedback, setFeedback] = useState<{notice?: AuthNoticeKind; toast?: AuthToastKind}>({})
+  const [provider, setProvider] = useState<AuthProvider>('google')
+  async function providerLogin(selected: AuthProvider) {
+    setProvider(selected)
+    setFeedback({})
+    const result = await task.run(signal => service.signInWithProvider(selected, signal))
+    if (!result) return
+    if (result.ok) onProviderVerified()
+    else setFeedback(authFailure(result.error.code, 'signup'))
+  }
   const title = useRef<HTMLHeadingElement>(null)
   const hintId = useId()
   const termsErrorId = useId()
@@ -24,7 +45,7 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
     if (!covered) title.current?.focus({ preventScroll: true })
   }, [covered])
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const next = checkSignup(form)
@@ -36,15 +57,22 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
       return
     }
     const data = new FormData(form)
-    if (!onVerified(String(data.get('email')), String(data.get('password')))) {
-      setErrors({ email: 'با این ایمیل حساب آزمایشی ساخته شده است.' })
-      const email = form.elements.namedItem('email')
-      if (email instanceof HTMLElement) email.focus()
-    }
+    setFeedback({})
+    const email = String(data.get('email')).trim()
+    const result = await task.run(signal => service.signUp({ firstName: String(data.get('firstName')).trim(), lastName: String(data.get('lastName')).trim(), email, password: String(data.get('password')), termsAccepted: true }, signal))
+    if (!result) return
+    if (result.ok) {
+      if (result.value.needsEmailVerification) onVerificationRequired(email)
+      else onVerified()
+    } else if (result.error.code === 'duplicate-email') {
+      setErrors({ email: 'با این ایمیل قبلاً حساب ساخته شده است.' })
+      form.querySelector<HTMLInputElement>('[name="email"]')?.focus()
+    } else setFeedback(authFailure(result.error.code, 'signup'))
   }
 
   return (
-    <section className={styles.screen} aria-labelledby="signup-title" inert={covered}>
+    <>
+    <section className={styles.screen} aria-labelledby="signup-title" inert={covered || Boolean(feedback.notice)}>
       <button className={styles.back} type="button" onClick={onBack} aria-label="بازگشت">
         <img src={back} alt="" width="10" height="16" />
       </button>
@@ -53,8 +81,9 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
         <p>با ایجاد حساب، مسیر رشد کسب‌وکار خود را آغاز کنید.</p>
       </header>
 
-      <form className={styles.form} noValidate onSubmit={submit}
+      <form ref={formRef} className={styles.form} noValidate onSubmit={submit} aria-busy={task.pending}
         onChange={(event) => {
+          setFeedback({})
           const field = event.target
           if (!(field instanceof HTMLInputElement)) return
           if (field.name in errors) {
@@ -64,18 +93,18 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
       >
         <div className={styles.fields}>
           <div className={styles.names}>
-            <AccountField name="firstName" label="نام" type="text" autoComplete="given-name" error={errors.firstName} />
-            <AccountField name="lastName" label="نام خانوادگی" type="text" autoComplete="family-name" error={errors.lastName} />
+            <AccountField disabled={task.pending} name="firstName" label="نام" type="text" autoComplete="given-name" error={errors.firstName} />
+            <AccountField disabled={task.pending} name="lastName" label="نام خانوادگی" type="text" autoComplete="family-name" error={errors.lastName} />
           </div>
-          <AccountField name="email" label="ایمیل" type="email" autoComplete="email" error={errors.email} />
-          <AccountField name="password" label="رمز عبور" type="password" autoComplete="new-password" error={errors.password} hintId={hintId} />
-          <AccountField name="confirmation" label="تکرار رمز عبور" type="password" autoComplete="new-password" error={errors.confirmation} />
+          <AccountField disabled={task.pending} name="email" label="ایمیل" type="email" autoComplete="email" error={errors.email} />
+          <AccountField disabled={task.pending} name="password" label="رمز عبور" type="password" autoComplete="new-password" error={errors.password} hintId={hintId} />
+          <AccountField disabled={task.pending} name="confirmation" label="تکرار رمز عبور" type="password" autoComplete="new-password" error={errors.confirmation} />
         </div>
 
         <p className={styles.hint} id={hintId}>{passwordGuidance}</p>
 
         <label className={styles.terms}>
-          <input type="checkbox" name="terms" required
+          <input type="checkbox" disabled={task.pending} name="terms" required
             aria-invalid={Boolean(errors.terms)}
             aria-describedby={errors.terms ? termsErrorId : undefined}
           />
@@ -86,17 +115,18 @@ export function SignupPage({ onBack, onVerified, onSignin, covered }: {
         </label>
         {errors.terms && <p className={styles.error} id={termsErrorId}>{errors.terms}</p>}
 
-        <button className={styles.submit} type="submit">ساخت حساب کاربری</button>
+        <button className={styles.submit} type="submit" aria-label={task.pending ? 'در حال ساخت حساب…' : undefined} disabled={task.pending}>{task.pending ? <PendingLabel>در حال ساخت حساب</PendingLabel> : 'ساخت حساب کاربری'}</button>
       </form>
 
       <div className={styles.divider}>یا</div>
-      <div className={styles.providers}>
-        <button type="button" disabled><img src={google} alt="" width="22" height="22" />ورود با گوگل</button>
-        <button type="button" disabled><img src={apple} alt="" width="20" height="22" />ورود با اپل</button>
-      </div>
+      <ProviderButtons className={styles.providers} pending={task.pending} onProvider={providerLogin} />
       <p className={styles.signin}>
         از قبل حساب دارید؟ <button type="button" onClick={onSignin}>ورود به حساب</button>
       </p>
     </section>
+    {feedback.toast && <AuthToast kind={feedback.toast} />}
+    {feedback.notice && <AuthNotice kind={feedback.notice} onClose={() => setFeedback({})} onSecondary={() => { setFeedback({}); formRef.current?.querySelector<HTMLInputElement>('[name="email"]')?.focus() }}
+      onPrimary={() => { const kind = feedback.notice; setFeedback({}); if (kind === 'provider-failed') void providerLogin(provider); else formRef.current?.requestSubmit() }} />}
+    </>
   )
 }

@@ -1,0 +1,13 @@
+import {chromium} from 'playwright'
+import {createServer} from 'vite'
+import assert from 'node:assert/strict'
+const server=await createServer({server:{host:'127.0.0.1',port:0}});await server.listen();const origin=`http://127.0.0.1:${server.httpServer.address().port}`;const browser=await chromium.launch({channel:'msedge'})
+try{for(const width of [390,1672]){const page=await browser.newPage({viewport:{width,height:width===390?844:941}})
+ const open=async id=>{await page.goto(origin+'/signin?auth-case='+id,{waitUntil:'domcontentloaded'});await page.waitForFunction(id=>document.documentElement.dataset.authLabReady===id,id)}
+ await open('C09');await page.getByText('پیام ارسال نشد',{exact:true}).waitFor();const draft=page.getByRole('textbox',{name:'متن پیام'});const original=await draft.inputValue();assert.ok(original.length>0);await page.getByRole('button',{name:'ارسال دوباره',exact:true}).click();await page.waitForFunction(()=>window.__RAYA_AUTH_LAB__.calls.filter(x=>x==='sendMessage').length===2);await page.getByText('برای شروع، نرخ تبدیل و دلیل از دست رفتن مشتریان را بررسی کنید.',{exact:true}).waitFor();assert.equal(await draft.inputValue(),'');assert.equal(await page.getByText(original,{exact:true}).count(),1)
+ await open('C22');await page.getByText('پاسخ کوچ هنوز دریافت نشده است',{exact:true}).waitFor();await draft.fill('پیش‌نویس بعدی حفظ شود');await page.getByRole('button',{name:width===390?'تلاش مجدد':'بررسی دوباره',exact:true}).click();await page.getByText('برای شروع، نرخ تبدیل و دلیل از دست رفتن مشتریان را بررسی کنید.',{exact:true}).waitFor();assert.equal(await draft.inputValue(),'پیش‌نویس بعدی حفظ شود')
+ await open('C12');await page.getByText('پایان جلسه ثبت نشد',{exact:true}).waitFor();assert.equal(await page.getByText('جلسهٔ رایگان شما به پایان رسید.',{exact:true}).count(),0);await page.getByRole('button',{name:width===390?'تلاش دوباره':'بررسی دوباره',exact:true}).click();await page.getByText('جلسهٔ رایگان شما به پایان رسید.',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>window.__RAYA_AUTH_LAB__.calls.filter(x=>x==='end').length),2)
+ await open('C18');await page.getByRole('button',{name:'خروج بدون ذخیره',exact:true}).click();assert.equal(await page.evaluate(()=>window.__RAYA_AUTH_LAB__.calls.filter(x=>x==='savePreferences').length),0)
+ await open('20');assert.equal(await page.getByRole('button',{name:'ضبط پیام صوتی',exact:true}).count(),0);assert.equal(await page.evaluate(()=>window.__RAYA_AUTH_LAB__.calls.includes('microphone')),false)
+ console.log('behavior',width,'passed');await page.close()
+}}finally{await browser.close();await server.close()}

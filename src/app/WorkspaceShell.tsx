@@ -1,3 +1,8 @@
+import { useContext,useState } from 'react'
+import { NotificationServiceContext } from '../features/records/notificationService'
+import interaction from './WorkspaceInteraction.module.css'
+import { unreadDescription } from '../components/unreadDescription'
+import { UnreadBadge } from '../components/UnreadBadge'
 import type { ReactNode } from 'react'
 import { useWideLayout } from './useWideLayout'
 import brand from '../assets/desktop/brand-mark.webp'
@@ -32,7 +37,8 @@ function WorkspaceIcon({ name, family, className }: {
   return <svg className={className} aria-hidden="true"><use href={`${iconSources[family]}#${name}`} /></svg>
 }
 
-export function WorkspaceShell({ active, current, go, onCoaching, children, immersive = false, overlayHeader = false, layout = 'home' }: {
+export function WorkspaceShell({ active, current, go, onCoaching, children, immersive = false, overlayHeader = false, layout = 'home', unreadCount }: {
+  unreadCount?: number
   active: boolean
   current: string
   onCoaching: () => void
@@ -43,6 +49,8 @@ export function WorkspaceShell({ active, current, go, onCoaching, children, imme
   layout?: string
 }) {
   const wide = useWideLayout()
+  const accountService=useContext(NotificationServiceContext),account=accountService?.account(),profileImage=accountService?account?.avatar:avatar
+  const [failedImage,setFailedImage]=useState<string|undefined>(undefined)
   const records = layout === 'records'
   const family: ArtworkFamily = records ? 'records' : layout === 'home' ? 'home' : layout === 'courses' ? 'learning' : ['action', 'followup', 'progress'].includes(layout) ? 'tracking' : layout === 'receipt' ? 'receipt' : 'program'
   return <div className={styles.shell} data-workspace={active || undefined} data-layout={layout} data-section={current} data-artwork={family} data-immersive={immersive || undefined} data-overlay-header={overlayHeader || undefined}>
@@ -59,10 +67,10 @@ export function WorkspaceShell({ active, current, go, onCoaching, children, imme
           <button aria-current={current === 'account' ? 'page' : undefined} onClick={() => go('/account')}><WorkspaceIcon name="profile" family="records" /><span>پروفایل</span></button>
         </div>
       </aside>
-      {!immersive && <header className={styles.header}>
-        <button onClick={() => go('/account')}><img src={avatar} alt="" /><span>سامان عزیز</span><WorkspaceIcon name="chevron" family="home" className={styles.profileChevron} /></button>
+      {!immersive && <header className={styles.header+(layout==='action'?' '+interaction.actionHeader:'')}>
+        <button onClick={() => go('/account')}><>{profileImage&&failedImage!==profileImage?<img src={profileImage} onError={()=>setFailedImage(profileImage)} alt=""/>:<svg className={interaction.profileFallback} viewBox="0 0 52 52" role="img" aria-label="تصویر پیش‌فرض حساب"><circle cx="26" cy="26" r="25" fill="#292628" stroke="#6b6058"/><text x="26" y="33" textAnchor="middle" fill="#f4eee7" fontSize="23">{account?.profile.name.trim().slice(0,1)||'س'}</text></svg>}</><span>سامان عزیز</span><WorkspaceIcon name="chevron" family="home" className={styles.profileChevron} /></button>
         <button aria-label="گفت‌وگو با کوچ" onClick={onCoaching}><WorkspaceIcon name="chat" family="records" className={styles.chatIcon} /></button>
-        <button aria-label="اعلان‌ها" onClick={() => go('/notifications')}><WorkspaceIcon name="bell" family="records" /><span className={styles.notificationDot} aria-hidden="true" /></button>
+        <button aria-label={unreadDescription(unreadCount)} onClick={() => go('/notifications')}><WorkspaceIcon name="bell" family="records" />{(unreadCount===undefined||unreadCount>0)&&<span className={styles.notificationDot} aria-hidden="true" />}<UnreadBadge count={unreadCount}/></button>
       </header>}
     </>}
     <div className={styles.content}>{children}</div>

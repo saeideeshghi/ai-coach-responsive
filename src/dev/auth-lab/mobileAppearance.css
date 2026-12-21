@@ -1,0 +1,77 @@
+/* Mobile comparison only. Keep the approved geometry in the screen modules. */
+@media (width < 600px) {
+  [data-mobile-proof] {
+    --proof-ink:#f4eee7;
+    --proof-muted:#b4aaa3;
+    --proof-line:#28292c;
+    --proof-inset:inset 0 3px 14px #0007,inset 0 -5px 14px #ffffff06;
+  }
+
+  /* Access and onboarding */
+  [data-mobile-proof] [data-intro] :is(h1,h2) { color:inherit; }
+  [data-mobile-proof] [data-intro] form [data-invalid]:has(>input) {
+    background:var(--raya-account-fill);
+    box-shadow:inset 0 1px 9px #0005;
+  }
+  [data-mobile-proof] [data-intro] form [data-invalid] input {
+    color:inherit;
+  }
+  [data-mobile-proof] [data-intro] form input::placeholder { opacity:1; }
+  [data-mobile-proof] [data-intro] form button[type=submit]:enabled {
+    box-shadow:0 6px 17px #ff681836;
+  }
+  [data-mobile-proof] [data-intro] [data-auth-notice] p { color:var(--proof-muted); }
+
+  /* Profiling and coaching */
+  [data-mobile-proof] [data-profile-case] [data-step] header h1 { color:var(--proof-ink); }
+  [data-mobile-proof] [data-step] div:has(>textarea) { box-shadow:var(--proof-inset); }
+  [data-mobile-proof] [data-step] textarea { color:var(--proof-ink); }
+  [data-mobile-proof] [data-coach-case] [data-author] article {
+    color:var(--proof-ink);
+  }
+  [data-mobile-proof] [data-coach-case] [data-mode=chat] input { font-size:12px; color:var(--proof-ink); }
+  [data-mobile-proof] [data-coach-case] [data-kind][role=dialog] { color:var(--proof-ink); }
+  [data-mobile-proof] [data-coach-case] [data-kind][role=dialog] > p { color:var(--proof-muted); }
+
+  /* Billing, dashboard and lessons */
+  [data-mobile-proof] [data-package] li { color:var(--proof-ink); border-color:var(--proof-line); }
+  [data-mobile-proof] [data-package] footer p:not([role=alert]) { color:#a69a93; }
+  [data-mobile-proof] [data-active] section li { border-color:var(--proof-line); }
+  [data-mobile-proof] [aria-label="درس"] section:has(ol) li { border-color:var(--proof-line); }
+  [data-mobile-proof] [aria-label="درس"] section:has(ol) li button:not([aria-current]) { color:#f4eee7; }
+
+  [data-mobile-proof] [data-preview] [aria-label="دوره‌های موجود"] small { color:var(--proof-muted); }
+  [data-mobile-proof] [data-preview] [data-active] section li > span[data-status=complete] { color:#55d99e; font-size:10.4px; font-weight:500; }
+  [data-mobile-proof] :is([data-preview],[data-payment-case]) [data-sheet] > p { color:var(--proof-muted); }
+  [data-mobile-proof] [data-preview] [data-media-state] p { color:var(--proof-muted); }
+
+  /* Records, actions and reports */
+  [data-mobile-proof] [data-scenario-id] :is([data-view],[data-tracking],[data-detail]) header:has(>h1) > h1 { color:var(--proof-ink); }
+  [data-mobile-proof] [data-scenario-id] :is([data-view],[data-tracking],[data-detail]) header:has(>h1) > p { color:var(--proof-muted); }
+  [data-mobile-proof] [data-view] :is([data-record-feedback],[data-record-notice]) p { color:var(--proof-muted); }
+  [data-mobile-proof] [data-view=notifications] button[data-unread] > small { color:#a69a93; }
+  [data-mobile-proof] [data-view=notifications] button[data-unread] > span:nth-child(2) > span:first-of-type { color:var(--proof-muted); }
+  [data-mobile-proof] [data-view=account] section :is(dt,dd,summary) { color:var(--proof-ink); }
+  [data-mobile-proof] [data-view=account-edit] form section:has(>h2) input { --proof-field:#24232833; }
+  [data-mobile-proof]:has([role=dialog]) [data-view=account-edit] form section:has(>h2) input,
+  [data-mobile-proof] [data-view=account-edit]:has(input[type=email][aria-invalid=true]) form section:has(>h2) input { --proof-field:#242328; }
+  [data-mobile-proof] [data-view=account-edit] form section:has(>h2) input,
+  [data-mobile-proof] [data-view=note-edit] form:not(:has([data-note-description][aria-invalid=true])) section:has(>h2) :is(input,textarea,select):not([aria-invalid=true]) {
+    color:var(--proof-ink); background:var(--proof-field,#ffffff0a); box-shadow:inset 0 3px 12px #0006,inset 0 -2px 8px #ffffff06;
+  }
+  [data-mobile-proof] [data-view=account-edit] form input:not([aria-invalid=true]):not(:focus) { border-color:#ffffff30; }
+  [data-mobile-proof] [data-view=note-edit] form section :is(textarea,select):not([aria-invalid=true]):not(:focus) {
+    border-color:#5c5758;
+  }
+  [data-mobile-proof] [data-detail] form label:has(textarea:not([aria-invalid=true])) { background:#121315; box-shadow:inset 0 2px 10px #0004; }
+  [data-mobile-proof] [data-tracking] li[data-state=upcoming] { color:var(--proof-muted); }
+  [data-mobile-proof] :is([data-tracking],[data-detail]) section:has(ol) li { border-color:var(--proof-line); }
+  [data-mobile-proof] :is([data-profile-case],[data-coach-case],[data-scenario-id]) :is(input,textarea,select) { caret-color:#ff641f; }
+  [data-mobile-proof] :is([data-profile-case],[data-coach-case],[data-scenario-id]) :is(input,textarea):not([aria-labelledby="coach-chat-title"] input)::placeholder { color:var(--proof-muted); opacity:1; }
+  [data-mobile-proof] [data-view=account-edit] footer button:first-child { font-size:16px; background:#ff641f; color:var(--proof-ink); }
+  [data-mobile-proof] [data-view=account-edit] footer button { font-weight:600; }
+  [data-mobile-proof] [data-view=account-edit] form > p:not([role]) { font-size:11px; line-height:19.8px; }
+  [data-mobile-proof] [data-view=account] footer button { font-size:14px; font-weight:500; }
+  [data-mobile-proof] [data-view=account] section:not([data-record-feedback]) h2,
+  [data-mobile-proof] [data-view=note-edit] form section h2 { font-size:13.5px; font-weight:600; color:var(--proof-ink); }
+}

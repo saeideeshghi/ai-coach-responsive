@@ -7,7 +7,7 @@
   block-size: 67px;
   flex: none;
   margin: auto 16px 0;
-  color: #f5f5f7;
+  color: var(--raya-text-primary);
   background: url('./navigation-surface.svg') center / 100% 100% no-repeat;
 }
 
@@ -53,7 +53,7 @@
   border: 1px solid #ffba6b;
   border-radius: 50%;
   background: #ff641f;
-  box-shadow: 0 0 16px #ff641f70;
+  box-shadow: 0 0 15.91px rgb(255 99 26 / 50%);
 }
 
 .nav button.home img {
@@ -83,3 +83,6 @@
 }
 
 @media (min-width: 600px) { .nav { display: none; } }
+@media (width < 600px) {
+  .nav { color: #f5f5f7; }
+}

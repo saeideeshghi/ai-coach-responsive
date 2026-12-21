@@ -16,13 +16,15 @@ export const sessionStore = {
       return memory.get(key) ?? null
     }
   },
-  setItem(key: string, value: string): void {
+  setItem(key: string, value: string): boolean {
     memory.set(key, value)
     try {
       window.sessionStorage.setItem(key, value)
       memoryOnly.delete(key)
+      return true
     } catch {
       memoryOnly.add(key)
+      return false
     }
   },
   removeItem(key: string): void {

@@ -1,34 +1,59 @@
+import { NotificationServiceContext } from '../features/records/notificationService'
+import type { NotificationService } from '../features/records/notificationService'
+import { demoNotificationService } from '../fixtures/notificationService'
+import { HistoryServiceContext } from '../features/records/historyService'
+import type { HistoryService } from '../features/records/historyService'
+import { demoHistoryService } from '../fixtures/historyService'
+import { LearningServiceContext } from '../features/learning/LearningServiceContext'
+import type { LearningService } from '../features/learning/learningService'
+import { demoLearningService } from '../fixtures/learningService'
+import { LearningRoute } from '../features/learning/LearningRoute'
+import type { HomeService } from '../features/program/homeService'
+import { useHomeState } from '../features/program/useHomeState'
+import { HomeNotice, HomeFeedbackNotice } from '../features/program/HomeNotice'
+import { UpdateNotice } from '../components/UpdateNotice'
+import type { UpdateService } from '../components/UpdateNotice'
+import { CheckoutServiceContext, useCheckoutService } from '../features/program/CheckoutServiceContext'
+import type { CheckoutService } from '../features/program/checkout'
+import { CheckoutReview } from '../features/program/CheckoutReview'
 import { sessionStore } from '../lib/sessionStore'
 import { flushSync } from 'react-dom'
-import { lazy, Suspense, useEffect, useReducer, useRef } from 'react'
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
+import { NotFoundPage } from '../components/NotFoundPage/NotFoundPage'
 import { OpeningSplash } from '../components/OpeningSplash/OpeningSplash'
 import { AccountAccess } from '../features/account/AccountAccess'
 import { AccountCreatedSheet } from '../features/account/AccountCreatedSheet'
 import { SignupPage } from '../features/account/SignupPage'
 import { OnboardingPage } from '../features/onboarding/OnboardingPage'
-import { OrderReview } from '../features/program/OrderReview'
 import { OrderPage } from '../features/program/OrderPage'
 import { ProgramSystemPage } from '../features/program/ProgramSystemPage'
 import { ProgramNavigation } from '../components/ProgramNavigation/ProgramNavigation'
-import { CoursesPage, LessonPage } from '../features/learning/LearningPages'
-import { demoCourses, demoLearning } from '../fixtures/learning'
+import { demoLearning } from '../fixtures/learning'
 import { RecordsFlow } from '../features/records/RecordsFlow'
-import { RecordPage } from '../features/records/RecordPage'
 import { recordPaths } from './recordsRoute'
 import { ProgramProgressPage } from '../features/actions/ProgramProgressPage'
 import { programScenario, programScenarioKey, demoProgramProgress } from '../fixtures/programProgress'
 import { ActionFlow } from '../features/actions/ActionFlow'
-import type { ActionView } from '../features/actions/action'
+import type { ActionService, ActionView } from '../features/actions/action'
 import { actionProgress } from '../features/actions/action'
 import { demoActions, demoActionTitles, demoNextAction, demoProgramActions } from '../fixtures/actions'
 import { demoCheckout } from '../fixtures/checkout'
+import { ConnectivityBanner } from '../components/ConnectivityBanner'
 import { demoSystems } from '../fixtures/program'
 import { ProgramHome } from '../features/program/ProgramHome'
 import { ProgramPackage } from '../features/program/ProgramPackage'
 import { demoSessionId, isDemoSessionComplete } from '../fixtures/demoSessionStorage'
 import { ProfilePage } from '../features/profile/ProfilePage'
+import { ProfileServiceContext } from '../features/profile/profileService'
+import type { ProfileService } from '../features/profile/profileService'
+import { demoProfileService } from '../fixtures/profileService'
+import { demoCoachService } from '../fixtures/coach'
+import { CoachServiceContext } from '../features/coach/CoachServiceContext'
+import type { CoachService } from '../features/coach/coachSession'
 import { WelcomePage } from '../features/welcome/WelcomePage'
-import { demoAuth } from '../fixtures/auth'
+import { demoAuthService } from '../fixtures/authService'
+import { AuthServiceContext } from '../features/account/AuthServiceContext'
+import type { AuthService } from '../features/account/authService'
 import { PhonePreview } from './PhonePreview/PhonePreview'
 import { actionAddress, appPathname, coachAddress, courseAddress, industryAddress, navigationOrigin, onboardingAddress, orderAddress, pathOf, paths, profileAddress, systemAddress, useAppNavigation } from './navigation'
 import styles from './App.module.css'
@@ -37,12 +62,22 @@ import { useMobileViewport } from './useMobileViewport'
 
 const DemoCoachRoute = lazy(() => import('../features/coach/DemoCoachRoute'))
 
-export function App() {
+export function App({ authService = demoAuthService, profileService = demoProfileService, coachService = demoCoachService, checkoutService = demoCheckout, updateService, homeService, learningService = demoLearningService, actionService = demoActions, historyService = demoHistoryService, notificationService = demoNotificationService }: { authService?: AuthService; profileService?: ProfileService; coachService?: CoachService; checkoutService?: CheckoutService; updateService?:UpdateService; homeService?:HomeService; learningService?:LearningService; actionService?:ActionService; historyService?:HistoryService; notificationService?:NotificationService }) {
+  return <AuthServiceContext.Provider value={authService}><ProfileServiceContext.Provider value={profileService}><CoachServiceContext.Provider value={coachService}><CheckoutServiceContext.Provider value={checkoutService}><LearningServiceContext.Provider value={learningService}><HistoryServiceContext.Provider value={historyService}><NotificationServiceContext.Provider value={notificationService}><AppContent updateService={updateService} homeService={homeService} actionService={actionService}/></NotificationServiceContext.Provider></HistoryServiceContext.Provider></LearningServiceContext.Provider></CheckoutServiceContext.Provider></CoachServiceContext.Provider></ProfileServiceContext.Provider></AuthServiceContext.Provider>
+}
+
+function AppContent({updateService,homeService,actionService: actions}:{updateService?:UpdateService;homeService?:HomeService;actionService:ActionService}) {
+  const checkout=useCheckoutService()
+  const [verificationEmail, setVerificationEmail] = useState('')
   const appRef = useMobileViewport()
   const { route, navigate, backTo } = useAppNavigation()
+  const home=useHomeState(homeService,route.page==='home')
+  const homeNotice=home.dismissed?undefined:home.snapshot.sessionExpired?'expired':home.snapshot.preparation==='slow'?'slow':home.snapshot.preparation==='not-ready'?'not-ready':undefined
   const routeFade = useRef<ViewTransition | null>(null)
   const [, refreshProgram] = useReducer((revision: number) => revision + 1, 0)
-  const program = demoCheckout.program()
+  const program = checkout.program()
+  const currentOrder=checkout.currentOrder?.()
+  const unresolvedPayment = currentOrder?.status==='unknown'?currentOrder:undefined
   const preparationMotion = route.page === 'home' && route.preparationMotion && program.readyAt !== undefined
   const demo = route.page === 'home' ? new URLSearchParams(window.location.search).get('demo') : null
   const requestedScenario = programScenario(demo)
@@ -55,14 +90,14 @@ export function App() {
     if (demo === 'reset') sessionStore.removeItem(programScenarioKey)
     else if (requestedScenario) sessionStore.setItem(programScenarioKey, requestedScenario)
   }, [demo, requestedScenario])
-  const trackingAction = demoProgramActions.find(item => demoActions.read(item.id).status !== 'approved') ?? demoProgramActions[demoProgramActions.length - 1]
-  const trackingReview = demoActions.read(trackingAction.id)
+  const trackingAction = demoProgramActions.find(item => actions.read(item.id).status !== 'approved') ?? demoProgramActions[demoProgramActions.length - 1]
+  const trackingReview = actions.read(trackingAction.id)
   const actionsComplete = programProgress.actionsComplete
   const selectedAction = route.page === 'action'
     ? demoProgramActions.find(item => item.id === route.actionId && item.position <= trackingAction.position)
     : undefined
   const action = selectedAction ?? trackingAction
-  const review = demoActions.read(action.id)
+  const review = actions.read(action.id)
   const completed = canWatch || isDemoSessionComplete()
 
   useEffect(() => {
@@ -72,15 +107,8 @@ export function App() {
   }, [route.page, preparationMotion, program.status, program.readyAt])
   const summaryAddress = coachAddress(demoSessionId, 'summary')
   const confirming = route.page === 'account-created'
-  const course = route.page === 'courses' && route.courseId
-    ? demoCourses.find(item => item.id === route.courseId)
-    : demoCourses[0]
-  const lesson = route.page === 'courses' && route.lessonId
-    ? course?.lessons.find(item => item.id === route.lessonId)
-    : undefined
-  const missingLearning = route.page === 'courses' && (!course || (route.lessonId && !lesson))
   const variant = route.page === 'access' ? (route.view === 'signin' ? 'account' : 'recovery')
-    : route.page === 'signup' || route.page === 'account-created' ? 'account'
+    : route.page === 'not-found' ? 'account' : route.page === 'signup' || route.page === 'account-created' ? 'account'
     : route.page === 'order' || route.page === 'system' || route.page === 'checkout' ? 'package'
     : route.page === 'coach' && route.view !== 'room' ? 'summary'
     : route.page === 'courses' ? 'home'
@@ -133,7 +161,8 @@ export function App() {
 
   const openHistory = () => navigate(recordPaths.history)
   const openCoaching = () => {
-    if (canWatch) returnFromOrder(true)
+    if (unresolvedPayment) navigate(orderAddress(unresolvedPayment.id))
+    else if (canWatch) returnFromOrder(true)
     else navigate(completed ? summaryAddress : paths.startSession)
   }
   const navHandlers = {
@@ -149,7 +178,7 @@ export function App() {
 
   function openAction(id: string, view: ActionView) {
     const fromSubmitted = route.page === 'action' && route.view === 'submitted'
-    if (view === 'review' && !fromSubmitted) demoActions.check(id)
+    if (view === 'review' && !fromSubmitted && !actions.checkReview) actions.check(id)
     const go = () => navigate(actionAddress(id, view), fromSubmitted ? 'replace' : 'push')
     if (view === 'chat') fadeScreen(go)
     else go()
@@ -178,7 +207,7 @@ export function App() {
   }
 
   function returnFromOrder(withPreparation?: boolean) {
-    const readyAt = withPreparation ? demoCheckout.beginPreparation() : undefined
+    const readyAt = withPreparation ? checkout.beginPreparation() : undefined
     const target = readyAt !== undefined && readyAt > Date.now() ? paths.home + '?preparing=1' : paths.home
     const go = () => {
       navigate(target, 'replace')
@@ -208,9 +237,10 @@ export function App() {
     <main className={styles.app} ref={appRef}>
       <div className={styles.stage}>
         <WorkspaceShell active={workspace} layout={workspaceLayout} immersive={workspaceImmersive}
-          overlayHeader={workspaceOverlayHeader} current={workspaceSection}
+          overlayHeader={workspaceOverlayHeader} current={workspaceSection} unreadCount={route.page==='home'?home.snapshot.unreadCount:undefined}
           go={navigate} onCoaching={openCoaching}>
         <PhonePreview variant={variant}>
+          {route.page === 'not-found' && <NotFoundPage onHome={() => navigate(paths.home)} onSignin={() => navigate(paths.signin)} />}
           {route.page === 'opening' && (
             <OpeningSplash onComplete={() => navigate(paths.onboarding, 'replace')} />
           )}
@@ -226,11 +256,9 @@ export function App() {
             <SignupPage covered={confirming}
               onBack={() => backTo(paths.welcome)}
               onSignin={() => navigate(paths.signin)}
-              onVerified={(email, password) => {
-                if (!demoAuth.signUp(email, password)) return false
-                navigate(paths.accountCreated)
-                return true
-              }} />
+              onProviderVerified={() => navigate(paths.profile)}
+              onVerificationRequired={email => { setVerificationEmail(email); navigate(paths.verifyEmail) }}
+              onVerified={() => navigate(paths.accountCreated)} />
           )}
           {confirming && (
             <AccountCreatedSheet
@@ -238,8 +266,11 @@ export function App() {
               onContinue={() => navigate(paths.profile)} />
           )}
           {route.page === 'access' && (
-            <AccountAccess view={route.view} token={route.token}
+            <AccountAccess verificationEmail={verificationEmail} view={route.view} token={route.token}
+              onVerificationRequired={email => { setVerificationEmail(email); navigate(paths.verifyEmail) }}
               onNavigate={(target, token) => {
+                if((target==='signup'||target==='welcome'))sessionStore.removeItem('raya-return-home-after-signin')
+                if(route.view==='signin'&&target==='profile'&&sessionStore.getItem('raya-return-home-after-signin')==='1'){sessionStore.removeItem('raya-return-home-after-signin');home.clear();navigate(paths.home,'replace');return}
                 if (target === 'recovery' && route.view === 'sent') {
                   backTo(paths.recovery)
                   return
@@ -270,7 +301,10 @@ export function App() {
             </Suspense>
           )}
           {route.page === 'home' && (
-            <ProgramHome completed={completed} preparing={program.status === 'preparing'}
+            <ProgramHome homeService={homeService} onPreparationFailed={()=>{navigate(paths.home,'replace');home.preparationFailed()}} paymentConfirmed={program.status==='preparing'&&home.snapshot.preparation==='confirmed'} unavailable={home.snapshot.unavailable&&!home.dismissed} unreadCount={home.snapshot.unreadCount} blocked={Boolean(homeNotice)}
+              onReceipt={()=>{if(currentOrder?.status==='paid')navigate(orderAddress(currentOrder.id,'receipt'))}}
+              onUnavailableHome={()=>{home.dismiss();navigate(paths.home,'replace')}}
+              completed={completed} preparing={program.status === 'preparing'} paymentUnresolved={Boolean(unresolvedPayment)}
               active={active || preparationMotion} starting={route.starting && !completed}
               actionStatus={trackingReview.status} nextAction={trackingAction === demoNextAction} scenario={scenario}
               progress={actionProgress(trackingAction, trackingReview.status, demoActionTitles.length)}
@@ -291,33 +325,20 @@ export function App() {
             onTracking={() => actionsComplete || scenario === 'one-system' ? backTo(paths.home) : backTo(paths.followup)}
             onReport={() => navigate(recordPaths.report)} />}
           {((route.page === 'followup' && !progressPage) || route.page === 'action') && (
-            <ActionFlow action={action} trackingAction={trackingAction} trackingStatus={trackingReview.status}
+            <ActionFlow unavailable={route.page==='action'&&!selectedAction} action={action} trackingAction={trackingAction} trackingStatus={trackingReview.status}
               review={review} nextAction={demoProgramActions.find(item => item.position === action.position + 1)}
-              titles={demoActionTitles} service={demoActions} onReviewChange={refreshProgram} active={active} isNextActionPreview={action === demoNextAction}
-              view={route.page === 'action' && selectedAction ? route.view : 'tracking'}
+              titles={demoActionTitles} service={actions} onReviewChange={refreshProgram} active={active} isNextActionPreview={action === demoNextAction}
+              view={route.page === 'action' ? route.view : 'tracking'}
               onHome={() => backTo(paths.home)}
               onCoaching={openCoaching}
               onTracking={returnToTracking} onLearning={openLearning} onHistory={openHistory}
               onSystems={() => navigate(paths.progress)} onBack={returnFromAction} onOpen={openAction}
-              onSubmit={(revision) => {
-                demoActions.submit(action.id, revision)
+              onSubmit={() => {
                 navigate(actionAddress(action.id, 'submitted'), 'replace')
               }} />
           )}
-          {route.page === 'courses' && course && lesson && (
-            <LessonPage key={course.id + '/' + lesson.id} course={course} lessonId={lesson.id}
-              progress={demoLearning} canWatch={canWatch} nav={learningNav} onBack={returnFromLearning}
-              onLesson={(id) => navigate(courseAddress(course.id, id), 'replace')}
-              onOffer={() => navigate(paths.package)} />
-          )}
-          {missingLearning && <RecordPage title="محتوای آموزشی پیدا نشد" nav={learningNav} onBack={returnFromLearning}>
-            <p role="status">این دوره یا درس در نسخهٔ فعلی در دسترس نیست.</p>
-          </RecordPage>}
-          {route.page === 'courses' && course && !lesson && !missingLearning && (
-            <CoursesPage key={route.courseId ?? paths.courses} courses={demoCourses} course={course}
-              progress={demoLearning} canWatch={canWatch} nav={learningNav} onBack={returnFromLearning}
-              onCourse={(id) => navigate(courseAddress(id))} onLesson={(id, item) => fadeScreen(() => navigate(courseAddress(id, item)))} />
-          )}
+          {route.page==='courses'&&<LearningRoute courseId={route.courseId} lessonId={route.lessonId} progress={demoLearning} canWatch={canWatch} nav={learningNav} onBack={returnFromLearning}
+            onCourse={id=>navigate(courseAddress(id))} onLesson={(id,item)=>{if(route.lessonId)navigate(courseAddress(id,item),'replace');else fadeScreen(()=>navigate(courseAddress(id,item)))}} onOffer={()=>navigate(paths.package)}/>}
           {route.page === 'package' && (
             <ProgramPackage contents={route.contents} onContents={() => navigate(paths.packageContents)}
               onSystem={(id) => navigate(systemAddress(id))}
@@ -331,12 +352,9 @@ export function App() {
               }} />
           )}
           {route.page === 'checkout' && (
-            <OrderReview onBack={() => backTo(paths.package + window.location.search)}
-              onPay={() => {
-                const scenario = new URLSearchParams(window.location.search).get('demo')
-                const order = demoCheckout.open(scenario === 'unknown' || scenario === 'incomplete' ? scenario : 'paid')
-                navigate(orderAddress(order.id))
-              }} />
+            <CheckoutReview onBack={() => backTo(paths.package + window.location.search)} onHome={() => returnFromOrder()}
+              outcome={new URLSearchParams(window.location.search).get('demo')==='unknown'?'unknown':new URLSearchParams(window.location.search).get('demo')==='incomplete'?'incomplete':'paid'}
+              onOrder={(order,receipt) => navigate(orderAddress(order.id,receipt?'receipt':'status'))} />
           )}
           {route.page === 'system' && (
             <ProgramSystemPage system={demoSystems.find(system => system.id === route.systemId)}
@@ -346,7 +364,7 @@ export function App() {
               }} />
           )}
           {route.page === 'order' && (
-            <OrderPage key={route.orderId} orderId={route.orderId} view={route.view} service={demoCheckout}
+            <OrderPage key={route.orderId} orderId={route.orderId} view={route.view} service={checkout}
               onView={(view) => {
                 const address = orderAddress(route.orderId, view)
                 if (view === 'status') backTo(address)
@@ -370,6 +388,10 @@ export function App() {
         </PhonePreview>
         </WorkspaceShell>
       </div>
+      {route.page==='home'&&homeNotice&&<HomeNotice kind={homeNotice} pending={home.pending} failed={home.failed} onPrimary={()=>{if(homeNotice==='expired'){sessionStore.setItem('raya-return-home-after-signin','1');navigate(paths.signin)}else void home.check()}} onHome={()=>home.dismiss()}/>}
+      {route.page==='home'&&!homeNotice&&(!home.snapshot.unavailable||home.dismissed)&&home.snapshot.feedback&&<HomeFeedbackNotice pending={home.feedbackPending} failed={home.feedbackFailed} onOpen={()=>void home.openFeedback(id=>{const target=demoProgramActions.find(item=>item.id===id&&item.position<=trackingAction.position);if(active&&target)openAction(target.id,'review');else navigate(recordPaths.notifications)})}/>}
+      <UpdateNotice service={updateService}/>
+      {route.page === 'home' && <ConnectivityBanner content={active || completed}/>}
     </main>
   )
 }

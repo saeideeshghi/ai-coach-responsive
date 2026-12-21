@@ -52,3 +52,14 @@
 }
 
 @media (min-width: 600px) { .overlay { place-items: center; padding: 24px; box-sizing: border-box; } .panel { inline-size: min(700px,100%); border-radius: 20px; } }
+@media (width < 600px) {
+  .backdrop:has(~ :is([data-sheet='redirecting'], [data-sheet='verifying'], [data-sheet='paid'],
+    [data-sheet='incomplete'], [data-sheet='unknown'], [data-sheet='preparing'])) {
+    --sheet-scrim: rgb(33 33 33 / 55%);
+    --sheet-blur: 12px;
+  }
+  .backdrop:has(~ :is([data-sheet^='payment-'], [data-sheet^='home-'], [data-sheet='course-completed']), ~ [data-sheet='action-submitted'] [data-revised]) {
+    --sheet-scrim: var(--raya-dialog-scrim);
+    --sheet-blur: var(--raya-dialog-blur);
+  }
+}

@@ -1,0 +1,50 @@
+.notice{box-sizing:border-box;border:1px solid #ffffff24;background:linear-gradient(120deg,#211f22,#151517);border-radius:13px;padding:12px;color:#f4eee7;text-align:right;font-family:var(--raya-font-family)}.notice h2{margin:0;font-size:15px;line-height:1.55}.notice p{margin:4px 0 0;font-size:12px;line-height:1.6;color:#b4aaa3}.notice button,.actions button{position:relative;min-height:40px;width:100%;margin-top:8px;padding:8px 30px;border:0;border-radius:10px;background:var(--raya-program-action-fill);color:#fff;font:var(--raya-font-label-strong);cursor:pointer}.notice button svg,.actions svg{position:absolute;left:12px;top:calc(50% - 6px)}.notice[data-success] h2{color:var(--raya-success)}.status{flex:none;margin:0 16px 10px}.error{display:block;color:var(--raya-action-destructive);font-size:12px;line-height:1.5;margin-top:3px}.avatar{display:grid;place-items:center;inline-size:50px;block-size:50px;flex:none;border:1px solid #ffffff30;border-radius:50%;background:#272526;color:#f4eee7;font-size:20px}.overlay{position:absolute;inset:0;z-index:60;display:grid;align-items:end;backdrop-filter:blur(4px);background:#08090930;font-family:var(--raya-font-family)}.panel{position:relative;text-align:center;color:#f4eee7;padding:54px 30px 32px;border:1px solid #8a8179;border-bottom:0;border-radius:28px 28px 0 0;background:radial-gradient(ellipse at 10% 0,#45271866,transparent 70%),#101010;max-height:100%;overflow:auto;box-sizing:border-box}.handle{position:absolute;top:12px;left:calc(50% - 25px);width:50px;height:4px;background:#625d59;border-radius:4px}.badge{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#ff641f;margin:0 auto 28px;font-size:38px}.panel h2{margin:0;font-size:24px;line-height:1.55;outline:none}.panel p{color:#b4aaa3;margin:10px 0 0;font-size:15px;line-height:1.65}.actions{display:grid;gap:8px;margin-top:45px}.actions button{min-height:50px;margin:0}.actions button+button{background:#171717;border:1px solid #353535}.close{position:absolute;top:18px;left:20px;border:0;background:transparent;color:inherit;font:26px sans-serif;cursor:pointer}.dots{display:flex;justify-content:center;gap:12px;margin:44px auto 18px}.dots span{width:7px;height:7px;border-radius:50%;background:#a7a09a;animation:pulse 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes pulse{0%,70%,100%{background:#77716c}35%{background:#ff7925}}.notice button:disabled,.actions button:disabled{opacity:.55;cursor:wait}.notice button:focus-visible,.panel button:focus-visible{outline:2px solid #ffbc8c;outline-offset:3px}.more{width:100%;min-height:40px;border:1px solid #ffffff25;border-radius:10px;background:#171719;color:inherit;font:inherit;cursor:pointer}.device{margin-top:6px}.overlay .panel button{white-space:normal}.invalid input{border-color:#ff641f!important}
+@media(min-width:600px){.status{margin:0 4% 12px}.notice{padding:calc(18 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit));display:flex;align-items:center;justify-content:space-between;gap:20px}.notice h2{font-size:max(17px,calc(24 * var(--raya-wide-unit)))}.notice p,.error{font-size:max(12px,calc(18 * var(--raya-wide-unit)))}.notice button{width:auto;min-width:180px;flex:none;margin:0}.overlay{position:fixed;place-items:center;padding:24px}.panel{width:min(calc(816 * var(--raya-wide-unit)),100%);padding:calc(60 * var(--raya-wide-unit)) calc(70 * var(--raya-wide-unit));border:1px solid #7c573c;border-radius:calc(42 * var(--raya-wide-unit));background:linear-gradient(115deg,#512b14e6,#201b18f5 65%)}.handle,.badge{display:none}.panel h2{font-size:max(22px,calc(34 * var(--raya-wide-unit)))}.panel p{font-size:max(14px,calc(23 * var(--raya-wide-unit)))}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:35px}.actions:has(>:only-child){grid-template-columns:1fr}.actions button{min-height:60px;font-size:max(16px,calc(24 * var(--raya-wide-unit)))}.avatar{inline-size:calc(74 * var(--raya-wide-unit));block-size:calc(74 * var(--raya-wide-unit));font-size:calc(28 * var(--raya-wide-unit))}}
+@media(prefers-reduced-motion:reduce){.dots span{animation:none}.dots span:first-child{background:#ff7925}}
+
+.badge svg{width:34px;height:34px}.status{margin-top:10px}.accountSaved{flex:none;margin:0 16px 10px}.accountPage{position:relative}
+@media(min-width:1000px){.accountSaved{position:absolute;inset-inline-start:calc(82 * var(--raya-wide-unit));inset-inline-end:calc(460 * var(--raya-wide-unit));bottom:calc(78 * var(--raya-wide-unit));margin:0;pointer-events:none}.accountSaved .notice{border:0;background:transparent;padding:0;justify-content:start}.accountSaved .notice h2{font-size:max(15px,calc(20 * var(--raya-wide-unit)))} }
+
+@media (width < 600px) {
+  .panel[role=dialog] h2 { font-size: min(5.15vw, 20px); font-weight: 700; line-height: 1.511; }
+  .panel[role=dialog] p { font-size: 14px; line-height: 24.75px; }
+  .panel .actions button { color: #f4eee7; font-size: 14px; font-weight: 500; }
+  .notice[data-record-feedback] button { font-size: 14px; font-weight: 700; color: #fff6ec; }
+}
+
+@media (width < 600px) {
+  .notice h2 { font-size: 16px; line-height: 23.25px; }
+  .notice p { font-size: 12.2px; line-height: 19.2px; }
+  .notice[role='alert']:not(:has(button)) h2 { font-size: 17px; }
+  .notice[role='alert']:not(:has(button)) p { font-size: 13px; }
+}
+
+@media (width < 600px) {
+  .notice {
+    background: #0d0e11;
+    border-color: #ffffff30;
+    border-radius: 15px;
+    box-shadow: inset 0 2px 14px #0008, inset 0 -4px 12px #ffffff08;
+  }
+  .panel[role='dialog'] {
+    background: radial-gradient(ellipse at 50% 75%, #2c201c55, transparent 65%), #121316;
+  }
+  .panel .actions button + button { background: #0d0e1080; border-color: #ffffff20; }
+}
+
+@media (width < 600px) {
+  .overlay {
+    background: var(--raya-dialog-scrim);
+    backdrop-filter: blur(var(--raya-dialog-blur));
+  }
+}
+
+@media (width < 600px) {
+  .notice:is([data-record-feedback='وضعیت خواندن ذخیره نشد'], [data-record-feedback='دریافت اعلان‌های بیشتر انجام نشد']) {
+    border-color: #ffffff45;
+  }
+  .notice[data-record-feedback='اعلان دستگاه فعال نیست'] {
+    border-color: #ffffff1a;
+    background: #18191c33;
+  }
+}

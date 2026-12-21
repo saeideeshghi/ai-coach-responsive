@@ -200,3 +200,54 @@
  .sheet[data-sheet='action-approved'] > :last-child { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
  .sheet[data-sheet='action-approved'] > :last-child:has(> :only-child) { grid-template-columns: minmax(0,1fr); max-inline-size: 100%; }
 }
+
+@media (width < 600px) {
+  .sheet[data-sheet='start'] > p { color: #f4eee7; font-size: 13.1px; }
+  .sheet:is([data-sheet='unknown'], [data-sheet='incomplete'], [data-sheet='preparing']) > p { font-size: 14px; }
+  .sheet:is([data-sheet='redirecting'], [data-sheet='verifying'], [data-sheet='paid'],
+    [data-sheet='incomplete'], [data-sheet='unknown'], [data-sheet='preparing'], [data-sheet^='payment-'],
+    [data-sheet^='home-'], [data-sheet='course-completed']) {
+    background: rgb(11 12 14 / 5%);
+    backdrop-filter: none;
+  }
+}
+
+@media (width < 600px) {
+  .overlay[data-action-status]:has([data-revised]) {
+    --sheet-scrim: var(--raya-dialog-scrim);
+    --sheet-blur: var(--raya-dialog-blur);
+  }
+  .sheet[data-sheet^='action-'] { background: rgb(11 12 14 / 5%); }
+}
+
+@media (width < 600px) {
+  .overlay:has(> .sheet[data-billing]) { z-index: 60; }
+  .sheet:has([data-revised]) {
+    background: radial-gradient(ellipse at 60% 82%, #47281999, transparent 56%), #0d0e11;
+  }
+}
+
+@media (width < 600px) {
+  .sheet:is([data-sheet='redirecting'], [data-sheet='verifying'], [data-sheet='paid'],
+    [data-sheet='incomplete'], [data-sheet='unknown'], [data-sheet='preparing']) {
+    background: radial-gradient(ellipse 75% 30% at 50% 90%, #4c2b1f99, transparent),
+      linear-gradient(#212121, #181919 30%);
+  }
+}
+
+@media (width < 600px) {
+  .overlay[data-action-status]:not(:has([data-revised])) { --sheet-blur: 12px; }
+}
+
+@media (width < 600px) {
+  .sheet:is([data-sheet='payment-gateway'], [data-sheet='payment-already-paid'],
+    [data-sheet='payment-active'], [data-sheet='payment-changed'], [data-sheet='payment-cancelled']) {
+    background: radial-gradient(ellipse 75% 30% at 50% 90%, #4b291b99, transparent), #0f0f12;
+  }
+  .sheet[data-sheet='payment-verification'] {
+    background: radial-gradient(ellipse 75% 25% at 50% 95%, #35221966, transparent), #090c0e;
+  }
+  .sheet:is([data-sheet='action-submitted'], [data-sheet='action-review'], [data-sheet='action-approved'], [data-sheet='action-revision']):not(:has([data-revised])) {
+    background: radial-gradient(ellipse 75% 30% at 50% 90%, #4b291b88, transparent), #18191a;
+  }
+}

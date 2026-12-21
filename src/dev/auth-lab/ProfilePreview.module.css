@@ -1,0 +1,46 @@
+.preview, .content { display: contents; }
+
+@media (width < 600px) {
+  .preview [data-step] {
+    --raya-top-control-gap: clamp(24px, 7.1dvh, 60px);
+    --raya-bottom-control-gap: max(var(--raya-surface-bottom-inset, 0px), clamp(20px, 7.58dvh, 64px));
+  }
+  .preview [data-step] > form > div:has(> button[type=submit]) { padding-block-start: 14px; }
+  .preview [data-step] button[type=submit]:enabled { box-shadow: 0 5px 22px #ff641f38; }
+  .preview [data-step] header h1 { font-size: clamp(18px, 5.13vw, 20px); }
+  .preview [data-step="6"] h1 br { display: none; }
+  .preview [data-step="7"] label svg { display: none; }
+  .preview [data-step="6"] div:has(> textarea) { background: linear-gradient(140deg,#090b0d,#111416); }
+  .preview [data-step="6"] form:has([role=alert]) > div:has(> button) { display: contents; }
+  .preview [data-step="6"] [role=alert] { margin-top: 8px; }
+  .preview [data-step="6"] button[type=submit] { margin-top: auto; }
+  .preview [data-step="5"] [role=alert] { color: #b4aaa3; }
+  .preview [data-step="5"]:has([role=alert]) label:not(:has(:checked)) { opacity: .46; }
+
+  .preview [data-picker=true] > div:has(> form[role=dialog]) {
+    padding-block-start: min(16dvh,135px);
+    --sheet-blur: 0px;
+  }
+  .preview [data-step] form[role=dialog] { background: #0b0c10; }
+  .preview form[role=dialog]:has([role=alert]) { grid-template-rows: auto auto minmax(0,1fr) auto auto; }
+  .preview form[role=dialog] [role=alert] { margin: 0; color: #b4aaa3; }
+  .preview [aria-labelledby="profile-notice-title"] { text-align: right; padding-block-start: 9px; }
+  .preview div:has(> [aria-labelledby="profile-notice-title"]) { padding: 16px 16px max(24px,7.58dvh); }
+  .preview [aria-labelledby="profile-notice-title"] p { margin-bottom: 8px; font-size: 12.2px; }
+  .preview [aria-labelledby="profile-notice-title"] svg { display: none; }
+}
+@media (width < 600px) {
+  .preview [aria-labelledby="profile-notice-title"] {
+    min-height: 112px;
+    padding: 11px 12px 7px;
+  }
+  .preview [data-profile-notice="draft-failed"] [role=dialog],
+  .preview [data-profile-notice="submit-failed"] [role=dialog] { text-align: center; }
+  .preview [data-step] > form > [data-inline-warning] {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+  .preview [data-inline-warning] [role=alert] { font: 500 10px/17.6px var(--raya-font-family); color: #ff684b; }
+  .preview [data-inline-warning] button { display: none; }
+  .preview [data-step="1"] > form > fieldset label:nth-last-child(2) { order: 1; }
+}

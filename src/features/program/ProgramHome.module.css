@@ -35,7 +35,7 @@
 .profile { display: flex; flex-direction: row-reverse; gap: 16px; align-items: center; }
 .tools button { display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 .avatarButton img { border-radius: 50%; transform: scaleX(-1); }
-.menu { position: absolute; z-index: 2; inset: calc(var(--raya-top-control-gap) + 41px) 15px auto auto; display: grid; inline-size: min(212px, 85%); padding: 6px; border: 1px solid #ffffff24; border-radius: 14px; background: #161719; box-shadow: 0 10px 24px #000b; }
+.menu { position: absolute; z-index: 2; inset: calc(var(--raya-top-control-gap) + 41px) 15px auto auto; display: grid; inline-size: min(212px, 85%); padding: 6px; border: 1px solid #ffffff24; border-radius: 14px; background: var(--raya-card-fill); box-shadow: 0 10px 24px #000b; }
 .menu button { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-block-size: 39px; padding-inline: 8px; border: 0; background: none; color: inherit; font: 600 12px var(--raya-font-family); cursor: pointer; }
 .menu button + button { border-block-start: 1px solid #ffffff1a; }
 
@@ -171,7 +171,7 @@
   padding: 10px 9px 16px;
   border: 1px solid #ffffff1a;
   border-radius: 12px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 .preparingCards section:first-child {
   min-block-size: 120px;
@@ -226,7 +226,7 @@
   background: #ff631a;
 }
 .activeCards { display: grid; gap: 12px; margin: 12px 16px 16px; }
-.activeCards section { padding: 9px 14px 12px; border: 1px solid #ffffff1a; border-radius: 12px; background: #161719; }
+.activeCards section { padding: 9px 14px 12px; border: 1px solid #ffffff1a; border-radius: 12px; background: var(--raya-card-fill); }
 .activeCards header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .activeCards h2 { margin: 0; font: 700 14px / 23px var(--raya-font-family); }
 .activeCards header h2 { display: flex; align-items: center; gap: 7px; }
@@ -264,7 +264,7 @@
   .activeCards li { padding-block: 3px; line-height: 20px; }
 }
 
-.roadmap[data-finished] ol::before { background: linear-gradient(to left,#ff641f,#69d6ad); }
+.roadmap[data-finished] ol::before { background: linear-gradient(to left,#ff641f,var(--raya-success)); }
 .roadmap[data-finished] .marker[data-completed='true'] { background: #54bf97; }
 .activeCards .completedBanner { padding-block: 13px 15px; border-color: #3a5549; background: linear-gradient(#2d594a,#13221f); }
 .activeCards .completedBanner h2 { display: flex; align-items: center; gap: 8px; color: #f4eee7; font-size: 14px; }
@@ -340,7 +340,7 @@
   .screen[data-active] .roadmap li { font-size: max(13px, calc(20 * var(--raya-wide-unit))); }
   .screen[data-active] .roadmap ol::before { background: linear-gradient(to left,#ff790a 33%,#777 34%); }
   .screen[data-active] .roadmap[data-finished] { min-block-size: calc(106 * var(--raya-wide-unit)); margin-inline: calc(17 * var(--raya-wide-unit)); }
-  .roadmap[data-finished] ol::before { background: linear-gradient(to left,#ff641f,#69d6ad); }
+  .roadmap[data-finished] ol::before { background: linear-gradient(to left,#ff641f,var(--raya-success)); }
   .activities { margin: calc(16 * var(--raya-wide-unit)) calc(21 * var(--raya-wide-unit)) 0; border-radius: calc(27 * var(--raya-wide-unit)); background: linear-gradient(155deg,#202021,#0f1012 65%); box-shadow: inset 0 0 14px #b1a09a23; }
   .activities h2 { font-size: max(15px,calc(26 * var(--raya-wide-unit))); line-height: 1.5; margin: calc(16 * var(--raya-wide-unit)) calc(24 * var(--raya-wide-unit)); }
   .activities table { font-size: max(15px,calc(24 * var(--raya-wide-unit))); }
@@ -521,4 +521,77 @@
 @media (min-width: 1000px) {
  .screen[data-active] .roadmap[data-actions-complete] .marker[data-completed='true'] { background: #ff7807; }
  .coachLabel { white-space: nowrap; }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .hero h1 { font-size: 24px; font-weight: 600; color: #f5f5f7; }
+  .roadmap h2, .roadmap .milestoneLink { font-size: 8.2px; }
+  .screen .roadmap h2 { font-weight: 400; color: #f5f5f7; }
+  .roadmap {
+    background: linear-gradient(162deg, #202225e8, #0e1012e0 55%, #151719f0);
+    border-color: #767b8152;
+  }
+  .roadmap[data-finished] {
+    background: linear-gradient(218deg, #1f2124e0, #0b0c0ede 55%, #121315ed);
+    border-color: #666b7052;
+  }
+  .hero p { font-size: 11.3px; color: #e6e6eb; }
+  .screen:is([data-active],[data-preparing],[data-action-review]) .hero > p { font-size: 12.1px; color: #f4eee7; }
+  .hero .coachLabel { font-size: 11px; font-weight: 500; color: #f5f5f7; }
+  .screen:is([data-active],[data-preparing]) .hero .coachLabel { font-size: 13.7px; font-weight: 600; color: #f4eee7; }
+  .roadmap li[aria-current] .milestoneLink { font-weight: 500; }
+  .preparingCards section strong { color: #f4eee7; font-size: 16.5px; line-height: 29px; }
+  .preparingCards section p { font-size: 12.2px; }
+  .preparingCards section:first-child p { font-size: 11.5px; }
+  .preparingCards[data-payment-confirmed] section:first-child p { font-size: 12.4px; }
+  .activeCards li > span:last-child[data-status='revision'] { color: #ff9680; }
+  .activeCards li > span:last-child[data-status='current'] { color: #ffa16a; background: #392117; }
+  .activeCards li > span:last-child[data-status='complete'] { color: #55d99e; background: #182b25; }
+  .activeCards section:first-child header h2 { font-size: 11.1px; font-weight: 500; }
+  .activeCards header small { font-size: 8px; color: #a69a93; }
+  .activeCards section > strong { font-size: 16.9px; line-height: 28px; font-weight: 700; color: #f4eee7; }
+  .activeCards section > p { font-size: 12px; }
+  .activeCards section > small { font-size: 10px; }
+  .activeCards:has([data-status='revision']) section > strong { font-size: 16px; }
+  .activeCards:has([data-status='revision'], li:last-child [data-status='current']) section > p,
+  [data-scenario='resume'] .activeCards section > p { font-size: 11.2px; }
+  .activeCards:has(li:last-child [data-status='current']) section > small,
+  [data-scenario='resume'] .activeCards section > small { font-size: 10.9px; }
+  .activeCards:not(:has(li:last-child [data-status='current'])) li:nth-child(2) .activityLabel { font-size: 10.4px; font-weight: 600; }
+  .activeCards section:last-child header h2 { color: #f4eee7; font-size: 14.2px; font-weight: 700; }
+  .activeCards header button { font-size: 11.3px; font-weight: 500; }
+  .activeCards li > span:last-child { font-size: 10.4px; font-weight: 500; }
+  .screen .activityLabel { font-size: 11.4px; font-weight: 500; color: #f4eee7; }
+  .preparingCards h2 { color: #f4eee7; }
+  .activities h2 { color: #f0f0f5; font-size: 12.6px; font-weight: 500; }
+  .activities td { color: #f0f0f5; }
+  .activities td:last-child span { color: #3dcc96; font-size: 9.5px; }
+  .activities th { color: #a1a6b0; font-size: 8.7px; line-height: 14px; }
+}
+
+@media (width < 600px) {
+  .startActions button:first-of-type { color: #fff; font-weight: 600; box-shadow: var(--raya-account-action-shadow); }
+  .startActions button:last-child { color: #f4eee7; box-shadow: 0 3.98px 12.93px rgb(255 99 26 / 10%); }
+}
+
+@media (width < 600px) {
+  .screen .activeCards section.completedBanner h2,
+  .activeCards .completedBanner + section > h2 { color: #f4eee7; font-size: 14.2px; font-weight: 700; line-height: 23px; }
+  .activeCards .completedBanner > p { font-size: 12.3px; line-height: 20px; }
+  .activeCards .completedBanner + section .activityLabel { font-size: 13.2px; font-weight: 600; }
+  .roadmap[data-finished] li { color: #b0b3b8; font-weight: 400; }
+  .roadmap[data-finished] li:first-child .milestoneLink { color: #f5f5f7; font-weight: 500; }
+  .activeCards section:not(.completedBanner) { background: linear-gradient(#0f1012, #0e1013); }
+  .activeCards section.completedBanner { background: linear-gradient(#305e4c, #111615); }
+}
+
+@media (width < 600px) {
+  .screen[data-session-complete='true']:not([data-active]):not([data-preparing]) .activities { border-radius: 8px; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.roadmap, .activities, .preparingCards > section:not([role]), .activeCards > section:not([role]) {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

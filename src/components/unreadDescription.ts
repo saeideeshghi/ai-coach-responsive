@@ -1,0 +1,1 @@
+export function unreadDescription(count:number|undefined){return count===undefined||!Number.isFinite(count)?'اعلان‌ها':`اعلان‌ها، ${new Intl.NumberFormat('fa').format(Math.max(0,Math.floor(count)))} خوانده‌نشده`}

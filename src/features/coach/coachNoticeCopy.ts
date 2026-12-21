@@ -1,0 +1,26 @@
+export const coachNotices = {
+ preparing: { title:'اتاق کوچ در حال آماده‌شدن است',description:'برای ورود به جلسه منتظر بمانید.',waiting:true },
+ missing: { title:'جلسهٔ کوچ پیدا نشد',description:'از خانه دوباره به جلسه برگردید.',primary:'بازگشت به خانه',desktopPrimary:'بررسی دوباره',toast:true },
+ paused: { title:'گفت‌وگو متوقف است',description:'هر زمان آماده بودید جلسه را ادامه دهید.',primary:'ادامه جلسه',toast:true },
+ playback: { title:'پخش انجام نشد',description:'پخش جلسه را دوباره امتحان کنید.',primary:'تلاش مجدد',desktopPrimary:'بررسی دوباره',toast:true },
+ 'message-failed': { title:'پیام ارسال نشد',description:'پیام را می‌توانید دوباره بفرستید.',primary:'ارسال دوباره',toast:true },
+ ending: { title:'در حال پایان جلسه…',description:'وضعیت جلسه در حال ثبت است.',waiting:true },
+ 'end-failed': { title:'پایان جلسه ثبت نشد',description:'برای پایان جلسه دوباره تلاش کنید.',primary:'تلاش دوباره',desktopPrimary:'بررسی دوباره',secondary:'ادامه جلسه' },
+ 'settings-failed': { title:'تنظیمات ذخیره نشد',description:'انتخاب‌های شما حفظ شده‌اند.',primary:'بررسی دوباره',toast:true },
+ 'settings-unsaved': { title:'تنظیمات ذخیره نشده‌اند',description:'بدون ذخیره به جلسه برمی‌گردید؟',primary:'ادامه ویرایش',secondary:'خروج بدون ذخیره' },
+ disconnected: { title:'ارتباط با کوچ قطع شد',description:'اتصال جلسه را دوباره بررسی کنید.',primary:'اتصال دوباره',secondary:'بازگشت به خانه' },
+ reconnecting: { title:'در حال اتصال دوباره…',description:'جلسه در حال بازیابی اتصال است.',waiting:true },
+ 'reply-missing': { title:'پاسخ کوچ هنوز دریافت نشده است',description:'می‌توانید وضعیت پیام را دوباره بررسی کنید.',primary:'تلاش مجدد',desktopPrimary:'بررسی دوباره',toast:true },
+ 'reply-slow': { title:'دریافت پاسخ بیشتر از معمول طول کشید',description:'می‌توانید وضعیت پیام را دوباره بررسی کنید.',primary:'تلاش مجدد',desktopPrimary:'بررسی دوباره',toast:true },
+ 'confirm-end': { title:'جلسه را پایان می‌دهید؟',description:'با تأیید، گفت‌وگوی جاری پایان می‌یابد.',primary:'ادامه جلسه',secondary:'پایان جلسه' },
+ 'confirm-exit': { title:'از صفحهٔ جلسه خارج می‌شوید؟',description:'با برگشت به خانه می‌توانید باز هم برگردید.',primary:'ماندن در جلسه',secondary:'بازگشت به خانه' },
+ microphone: { title:'فعال‌کردن میکروفون',description:'برای گفت‌وگوی صوتی به میکروفون دسترسی بدهید.',primary:'فعال‌کردن میکروفون',secondary:'ادامه با چت' },
+ 'microphone-denied': { title:'میکروفون فعال نیست',description:'مجوز را در تنظیمات مرورگر بررسی کنید.',primary:'بررسی دوباره',secondary:'ادامه با چت' },
+ 'microphone-unavailable': { title:'میکروفون در دسترس نیست',description:'اتصال دستگاه را بررسی کنید یا با چت ادامه دهید.',primary:'بررسی دوباره',secondary:'ادامه با چت' },
+ 'no-speech': { title:'صدایی دریافت نشد',description:'صدا را دوباره امتحان کنید.',primary:'تلاش مجدد',desktopPrimary:'بررسی دوباره',toast:true },
+ expired: { primary:'بازگشت به خانه',title:'مدت مجاز جلسه به پایان رسید',description:'می‌توانید به خانه برگردید.' },
+ recording: { title:'پیش از ضبط جلسه',description:'جزئیات ضبط و نگهداری را مرور کنید.',primary:'مرور شرایط',secondary:'ادامه بدون ضبط' },
+ summary: { title:'در حال دریافت جمع‌بندی…',description:'جمع‌بندی جلسه در حال دریافت است.',waiting:true },
+} as const
+export type CoachNoticeKind = keyof typeof coachNotices
+export function blocksCoach(kind?: CoachNoticeKind) { return Boolean(kind && !('toast' in coachNotices[kind])) }

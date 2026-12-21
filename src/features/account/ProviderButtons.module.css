@@ -1,0 +1,19 @@
+.message {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 16px;
+  color: #b6aea8;
+}
+.message + [data-unavailable] {
+  margin-block-start: 4px;
+  opacity: .42;
+}
+
+@media (width < 600px) {
+  .message { color: #b4aaa3; font-size: 12.1px; }
+}
+
+@media (width < 600px) {
+  .message + [data-unavailable] { opacity: .25; }
+}

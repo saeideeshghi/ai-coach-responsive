@@ -26,7 +26,14 @@ function save(order: Order) {
   return order
 }
 
+export function unresolvedDemoOrder() {
+  const order = readOrder()
+  return order?.status === 'unknown' ? order : undefined
+}
+
 export const demoCheckout: CheckoutService = {
+  currentOrder:readOrder,
+  async loadQuote(signal){signal.throwIfAborted();return {available:true,revision:'demo-package'}},
   open(outcome) {
     return readOrder() ?? save({ id: crypto.randomUUID(), status: 'redirecting', outcome })
   },

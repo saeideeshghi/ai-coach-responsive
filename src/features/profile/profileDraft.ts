@@ -133,13 +133,24 @@ export function loadDraft(): ProfileDraft {
 }
 
 export function storeDraft(value: ProfileDraft) {
-  sessionStore.setItem(storageKey, JSON.stringify(value))
+  return sessionStore.setItem(storageKey, JSON.stringify(value))
+}
+
+export function loadDraftState(): { draft: ProfileDraft; unavailable: boolean } {
+  const raw = sessionStore.getItem(storageKey)
+  if (raw === null) return { draft: loadDraft(), unavailable: false }
+  try {
+    const saved: unknown = JSON.parse(raw)
+    const valid = saved !== null && typeof saved === 'object' && 'answers' in saved && saved.answers !== null && typeof saved.answers === 'object' && 'reasons' in saved && Array.isArray(saved.reasons) && 'goal' in saved && typeof saved.goal === 'string'
+    return { draft: loadDraft(), unavailable: !valid }
+  } catch { return { draft: loadDraft(), unavailable: true } }
 }
 
 export function hasAnswer(draft: ProfileDraft, step: number) {
-  if (step === 5) return draft.reasons.length > 0
-  if (step === 6) return Boolean(draft.goal.trim())
-  return Boolean(draft.answers[step])
+  if (step === 5) return draft.reasons.length === 2 && new Set(draft.reasons).size === 2 && draft.reasons.every(value => reasons.some(item => item.id === value))
+  if (step === 6) return Boolean(draft.goal.trim()) && draft.goal.length <= goalLimit
+  if (step === 1) return Boolean(selectedIndustry(draft.answers[step]))
+  return Boolean(questions[step - 1]?.options?.some(item => item.id === draft.answers[step]))
 }
 
 function normalize(text: string) {

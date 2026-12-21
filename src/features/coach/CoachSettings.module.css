@@ -285,3 +285,17 @@
   .save { background: linear-gradient(90deg,#ff641f,#ff9010); }
   .notice { grid-column: 1 / -1; }
 }
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .header h2 { font-weight: 600; }
+  .overlay { --sheet-scrim: rgb(33 33 33 / 55%); --sheet-blur: 12px; }
+  .sheet { background: rgb(11 12 14 / 70%); border-color: #ffffff1a; }
+  .voices label, .speeds label, .sample { background: #ffffff0a; }
+  .voices label:has(:checked), .speeds label:has(:checked) { background: #ff641f14; }
+  .sheet legend, .voices label, .speeds label, .sample { font-weight: 500; }
+  .voices small { font-weight: 400; }
+  .toggle > span { font-weight: 500; }
+  .speeds label:has(:checked) { color: #ff641f; }
+  .save { color: #f4eee7; }
+}

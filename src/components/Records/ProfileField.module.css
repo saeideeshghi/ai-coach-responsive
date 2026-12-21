@@ -17,6 +17,20 @@
   padding-inline: 12px;
   font: inherit;
 }
+.field > small[role='alert'] {
+  color: #ff6b45;
+  font-size: .7em;
+  line-height: 1.5;
+}
+@media (width < 600px) {
+  .field > small[role='alert'] {
+    color: #ff684b;
+    font-size: 10px;
+    line-height: 11.55px;
+    font-weight: 500;
+  }
+  .field input[name='name'] + small[role='alert'] { font-size: 8px; }
+}
 .field input[dir='ltr'] {
   text-align: end;
 }

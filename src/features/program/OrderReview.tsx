@@ -1,9 +1,12 @@
+import { PendingLabel } from '../account/PendingLabel'
 import { useEffect, useRef } from 'react'
 import { ProgramChevron } from '../../components/ProgramChevron'
 import shell from './ProgramPackage.module.css'
 import styles from './OrderReview.module.css'
 
-export function OrderReview({ covered = false, onBack, onPay }: {
+export function OrderReview({ covered = false, pending = false, unavailable = false, onBack, onPay }: {
+  pending?: boolean
+  unavailable?: boolean
   covered?: boolean
   onBack: () => void
   onPay: () => void
@@ -42,7 +45,8 @@ export function OrderReview({ covered = false, onBack, onPay }: {
         <div><strong>پرداخت آزمایشی</strong><p>نتیجهٔ سفارش پس از بازگشت در همین برنامه نمایش داده می‌شود.</p></div>
       </section>
       <footer className={shell.footer}>
-        <button type="button" onClick={onPay}><ProgramChevron />پرداخت آزمایشی</button>
+        {unavailable&&<p role="alert">قیمت بسته فعلاً در دسترس نیست.</p>}
+        <button type="button" disabled={pending} onClick={onPay}><ProgramChevron />{pending?<PendingLabel>در حال بررسی</PendingLabel>:unavailable?'بررسی قیمت و پرداخت':'پرداخت آزمایشی'}</button>
       </footer>
     </section>
   )

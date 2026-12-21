@@ -6,7 +6,7 @@
   padding-block-end: var(--raya-program-nav-clearance);
   background: var(--raya-program-surface);
   color: #f4eee7;
-  font: 400 12.5px / 20px var(--raya-font-family);
+  font: var(--raya-font-small);
   text-align: start;
 }
 
@@ -40,7 +40,7 @@
   box-sizing: border-box;
   border: 1px solid #ffffff1a;
   border-radius: 13px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 
 .trackingCards :is(.system, .current), .screen .identity, .chatScreen .identity { background: linear-gradient(#1a1a1b, #121315); }
@@ -65,7 +65,7 @@
 .current h3 { margin-block: 0 4px; font-size: 15px; }
 .cardActions { display: flex; justify-content: space-between; gap: 8px; margin-block-start: 8px; border-block-start: 1px solid #28292c; }
 .cardActions button { display: flex; align-items: center; gap: 5px; min-block-size: 28px; padding: 0; border: 0; background: none; color: #f4eee7; font-size: 11px; }
-.cardActions button:first-child { color: #ff8446; font-weight: 700; font-size: 13px; }
+.cardActions button:first-child { color: #ff641f; font-weight: 700; font-size: 13px; }
 .cardActions svg { flex: none; }
 .cardActions button:last-child svg { color: #c9bfb7; }
 
@@ -78,9 +78,9 @@
 .actionList li > :is(div, button) { display: grid; grid-template-columns: 19px 1fr 14px; box-sizing: border-box; align-items: center; gap: 6px; inline-size: 100%; min-block-size: 38px; padding: 2px; border: 0; background: transparent; color: #b4aaa3; font: 400 12px / 15px var(--raya-font-family); text-align: start; }
 .actionList li[data-state='current'] > button { color: #f4eee7; font-weight: 700; }
 .actionList li[data-state='done'] > div { color: #f4eee7; }
-.actionList li small { display: block; font-size: 9.5px; font-weight: 400; line-height: 13px; }
-.actionList li[data-state='done'] :is(small, .rowStatus) { color: #57c5a1; }
-.actionList li[data-state='current'] :is(small, .rowStatus) { color: #ff8446; }
+.actionList li small { color: #a69a93; display: block; font-size: 9.5px; font-weight: 400; line-height: 13px; }
+.actionList li[data-state='done'] :is(small, .rowStatus) { color: #55d99e; }
+.actionList li[data-state='current'] :is(small, .rowStatus) { color: #ff641f; }
 .actionList li > :is(div, button) > svg { opacity: .68; }
 .rowStatus { display: inline-grid; place-items: center; }
 .rowIndex { display: none; }
@@ -129,11 +129,11 @@
   border: 1px solid transparent;
   border-radius: 12px;
   color: #fff6ec;
-  font: 700 13.5px / 21px var(--raya-font-family);
+  font: var(--raya-font-action);
   cursor: pointer;
 }
 .primary { background: var(--raya-program-action-fill); }
-.secondary { border-color: #ffffff1a; background: #161719; color: #f4eee7; }
+.secondary { border-color: #ffffff1a; background: var(--raya-card-fill); color: #f4eee7; }
 :is(.primary, .secondary) svg { position: absolute; left: 13px; inset-block-start: calc(50% - 6px); }
 
 .sheetActions { align-self: end; display: grid; grid-template-rows: auto 44px; align-content: end; gap: 8px; inline-size: calc(100% - clamp(40px, 16.4cqi, 64px)); margin-block-start: 34px; }
@@ -164,14 +164,14 @@
 .messagePadding { padding: 22px 26px 8px 23px; }
 .message { display: flex; flex-direction: row-reverse; gap: 10px; margin-block-end: 14px; animation: message-enter 200ms ease-out both; }
 .message > div { flex: 1; min-inline-size: 0; }
-.message p { margin: 0; padding: 12px 14px; border: 1px solid #3c3b3b; border-radius: 18px; background: linear-gradient(#1a1a1b, #121315); color: #f4eee7; font-size: 14px; line-height: 23px; overflow-wrap: anywhere; }
-.messageTime { display: block; margin-block-start: 5px; color: #b4aaa3; font-size: 10px; text-align: start; }
+.message p { margin: 0; padding: 12px 14px; border: 1px solid #3c3b3b; border-radius: 18px; background: linear-gradient(#1a1a1b, #121315); color: #f4eee7; font: var(--raya-font-body); overflow-wrap: anywhere; }
+.messageTime { display: block; margin-block-start: 5px; color: #a69a93; font-size: 10px; text-align: start; }
 .message[data-author='user'] { margin-inline-start: 0; margin-inline-end: 56px; }
 .message[data-author='user'] p { border-color: #70432c; background: linear-gradient(#382416, #1d1614); }
 .avatar { display: grid; flex: none; place-items: center; inline-size: 37px; block-size: 37px; margin-block-start: 8px; border: 1px solid #753d28; border-radius: 50%; background: #211711; }
 .avatar img { filter: brightness(0) saturate(100%) invert(50%) sepia(75%) saturate(1863%) hue-rotate(339deg); }
 
-.attachment { display: flex; align-items: center; gap: 9px; margin-block-start: 8px; padding: 10px 12px; border: 1px solid #ffffff1a; border-radius: 12px; background: #161719; color: #f4eee7; text-decoration: none; }
+.attachment { display: flex; align-items: center; gap: 9px; margin-block-start: 8px; padding: 10px 12px; border: 1px solid #ffffff1a; border-radius: 12px; background: var(--raya-card-fill); color: #f4eee7; text-decoration: none; }
 .attachment img { inline-size: 25px; block-size: 25px; }
 .attachment small { display: block; color: #b4aaa3; }
 .attachment span:last-child { margin-inline-start: auto; color: #ffa16a; }
@@ -354,7 +354,7 @@
  .trackingCards .rowStatus svg { inline-size: calc(20 * var(--raya-wide-unit)); block-size: calc(20 * var(--raya-wide-unit)); }
  .trackingCards .rowStatus .badge { inline-size: calc(22 * var(--raya-wide-unit)); block-size: calc(22 * var(--raya-wide-unit)); }
  .trackingCards .rowStatus[data-indicator]::before { inline-size: calc(18 * var(--raya-wide-unit)); block-size: calc(18 * var(--raya-wide-unit)); }
- .trackingCards li[data-state='done'] .rowStatus { inline-size: calc(22 * var(--raya-wide-unit)); block-size: calc(22 * var(--raya-wide-unit)); border-radius: 50%; background: #1c493d; color: #69d6ad; font-size: calc(16 * var(--raya-wide-unit)); }
+ .trackingCards li[data-state='done'] .rowStatus { inline-size: calc(22 * var(--raya-wide-unit)); block-size: calc(22 * var(--raya-wide-unit)); border-radius: 50%; background: #1c493d; color: var(--raya-success); font-size: calc(16 * var(--raya-wide-unit)); }
  .trackingCards li[data-state='done'] .rowTitle { font-weight: 600; }
  .detailCards { gap: calc(18 * var(--raya-wide-unit)) calc(20 * var(--raya-wide-unit)); }
  .detailCards .identity { min-block-size: calc(122 * var(--raya-wide-unit)); }
@@ -490,4 +490,90 @@
 @media (min-width: 1000px) {
  .sheetActions { gap: calc(20 * var(--raya-wide-unit)); }
  .sheetActions > :is(.primary, .secondary) { font-size: clamp(14px,calc(26 * var(--raya-wide-unit)),26px); }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .trackingHeader h1 { font-size: 24px; font-weight: 600; }
+  .trackingHeader p { font-size: 12px; }
+  .steps li { font-size: 11.8px; }
+  .steps li:first-child { font-size: 11.9px; }
+  .steps li::before { font-size: 10.4px; font-weight: 500; }
+  .attachment span:first-of-type { font-weight: 600; }
+  .attachment small { font-size: 10.7px; font-weight: 400; color: #a69a93; }
+  .systemsLink { font-size: 10.5px; }
+  .trackingCards .system h2 { font-size: 16.9px; font-weight: 700; }
+  .system > p { font-size: 11.2px; }
+  .screen .marker { font-size: 11.1px; }
+  .system .marker { font-weight: 500; }
+  .trackingCards .current h3 { font-size: 14.7px; font-weight: 700; }
+  .current p { font-size: 11.3px; }
+  .cardActions button:first-child { font-size: 11.8px; font-weight: 600; }
+  .cardActions button:last-child { font-size: 11.2px; font-weight: 500; }
+  .trackingCards .actionList h2 { font-size: 13.4px; font-weight: 700; }
+  .actionList header p { font-size: 10.6px; color: #a69a93; }
+  .actionList li[data-state] .rowTitle { font: 500 11.8px / 15px var(--raya-font-family); }
+  .actionList li[data-state='upcoming']:last-child .rowTitle,
+  .actionList li[data-state='done'] .rowTitle { font-size: 11.5px; font-weight: 600; }
+  .actionList li[data-state='current'] .rowTitle { font-size: 11.9px; font-weight: 700; }
+  .actionList li small { font-size: 9.7px; }
+  .screen .pageHeader h1 { font-size: 23px; font-weight: 700; }
+  .pageHeader p { font-size: 12.2px; }
+  .chatScreen .pageHeader h1 { font-size: 20px; font-weight: 700; }
+  .identity strong { font-size: 12.8px; font-weight: 600; }
+  .identity > p:first-of-type { font-size: 11.2px; }
+  .identity p:last-child { font-size: 10.6px; color: #a69a93; }
+  .screen .detailCards h2, .chatScreen .identity h2 { font-size: 14.2px; font-weight: 700; }
+  .screen .detailCards .identity h2 { font-size: 14.3px; }
+  .detailCards .reason p { font-size: 12.3px; }
+  .detailCards .output p { font-size: 12.1px; }
+  .detailCards summary { font-size: 11.5px; font-weight: 500; }
+  .detailActions :is(.primary, .secondary) { font-size: 12.1px; font-weight: 700; }
+  .messageTime { font-size: 9.8px; }
+  .trackingCards .system, .trackingCards .current {
+    background: linear-gradient(#1a1a1b33, #12131533);
+  }
+  .screen, .chatScreen { --raya-program-surface: #0d0e11; }
+  .trackingCards .actionList { background: #16171933; }
+  .screen:is([aria-hidden='true'], :has(~ [data-kind='status-failed'], ~ [data-kind='review-waiting'])) .trackingCards {
+    & :is(.system, .current) { background: linear-gradient(#1a1a1b, #121315); }
+    & .actionList { background: #161719; }
+  }
+  .screen .detailCards section:not(.identity):not([role]) { background: #16171933; border-color: #ffffff1a; }
+  .screen .detailCards .identity { background: linear-gradient(#1a1a1b33, #12131533); }
+  .system > p:last-of-type { font-size: 10.9px; }
+  .trackingCards .inactive h2 { font-weight: 700; }
+  .inactive p { font-size: 12.8px; line-height: 22px; }
+  .inactive + .secondary { font-size: 13.5px; font-weight: 700; }
+  .trackingCards .current[data-revision] .marker,
+  .current[data-revision] + .actionList li[data-state='current'] :is(small, .rowStatus) { color: #ff9680; }
+  .detailActions .primary { font-size: 12.5px; }
+  .chatScreen form input[type=text]::placeholder { font-size: 12.5px; color: #a69a93; }
+  [data-sheet] .sheetActions button.primary { font-size: 13.2px; font-weight: 700; }
+  [data-sheet] .sheetActions button.secondary { font-size: 12.1px; font-weight: 700; }
+  [data-sheet][role=dialog]:has(.sheetActions) > h2 { font-size: 20px; font-weight: 700; }
+}
+
+@media (width < 600px) {
+  [data-sheet] .sheetActions[data-revised] button:is(.primary, .secondary) {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f4eee7;
+  }
+  [data-sheet]:has(.sheetActions[data-revised]) > p { font-size: 14px; }
+}
+
+@media (width < 600px) {
+  .suggestions button { font-size: 10.4px; font-weight: 500; background: #35241a; color: #b4aaa3; }
+}
+
+@media (width < 600px) {
+  .sheetActions:not([data-revised]) button.secondary { background: transparent; }
+  .sheetActions[data-revised] button.secondary { background: #161719; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.trackingCards > section:not([role]), .detailCards > section:not([role]), .identity {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

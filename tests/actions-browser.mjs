@@ -4,6 +4,7 @@ export async function verifyActions(browser, origin) {
   for (const [width, height] of [[320, 693], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
     try {
+      await page.clock.setFixedTime(new Date())
       await page.goto(origin + '/followup')
       await page.getByRole('heading', { name: 'برنامه هنوز فعال نشده' }).waitFor()
       await page.getByRole('button', { name: 'بازگشت به خانه' }).click()
@@ -68,6 +69,7 @@ export async function verifyActions(browser, origin) {
 
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
   try {
+    await page.clock.setFixedTime(new Date())
     await page.goto(origin + '/home')
     await page.evaluate(() => sessionStorage.setItem('raya-demo-package-order', JSON.stringify({
       id: 'action-motion', status: 'paid', outcome: 'paid', readyAt: Date.now() - 1,

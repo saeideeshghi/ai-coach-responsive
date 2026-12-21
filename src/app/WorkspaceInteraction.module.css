@@ -1,0 +1,5 @@
+/* The transparent desktop strip must not swallow the action back control.
+ * Keep the header buttons interactive without changing artwork or geometry. */
+@media (min-width:600px){.actionHeader{pointer-events:none}.actionHeader button{pointer-events:auto}}
+
+[data-workspace][data-layout] header button:first-child svg.profileFallback{grid-column:1;grid-row:1;flex:none;inline-size:calc(51.0304 * var(--raya-wide-unit));block-size:calc(51.0304 * var(--raya-wide-unit));}

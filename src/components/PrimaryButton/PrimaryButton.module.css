@@ -9,7 +9,7 @@
   padding-inline: 16px;
   border: 0;
   border-radius: var(--raya-radius-14);
-  font: 600 14.8px / 24px var(--raya-font-family);
+  font: var(--raya-font-action);
   overflow-wrap: anywhere;
   text-align: center;
   color: #fff;
@@ -38,7 +38,6 @@
 .button[data-appearance='program'] {
   background: var(--raya-program-action-fill);
   color: #fff6ec;
-  font-size: 13.2px;
   min-block-size: 52px;
   border-radius: 12px;
   box-shadow: none;
@@ -50,7 +49,7 @@
   min-inline-size: min(100%, 189px);
   max-inline-size: 100%;
   min-block-size: 52px;
-  font-size: 12.5px;
+  font: var(--raya-font-label-strong);
 }
 .button[data-arrow='true'] {
   position: relative;

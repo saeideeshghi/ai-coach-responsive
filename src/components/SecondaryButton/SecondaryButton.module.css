@@ -9,7 +9,7 @@
   padding-inline: 16px;
   border: 1px solid var(--raya-auth-secondary-stroke);
   border-radius: var(--raya-radius-14);
-  font: 600 14.5px / 24px var(--raya-font-family);
+  font: var(--raya-font-action);
   overflow-wrap: anywhere;
   text-align: center;
   color: var(--raya-text-primary);
@@ -78,11 +78,4 @@
 .button[data-compact='true'] {
   border-radius: 12px;
 }
-.button[data-appearance='destructive'] {
-  font-size: 14px;
-  background:
-    linear-gradient(rgb(255 104 75 / 5.5%), rgb(255 104 75 / 5.5%)),
-    var(--raya-glass-subtle);
-}
-
-.button[data-appearance='destructive'] { font-weight: 400; }
+.button[data-appearance='destructive'] { font: var(--raya-font-label-strong); }

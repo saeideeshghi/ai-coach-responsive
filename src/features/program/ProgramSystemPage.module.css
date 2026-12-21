@@ -19,7 +19,7 @@
   list-style: none;
   border: 1px solid #ffffff1a;
   border-radius: 14px;
-  background: #161719;
+  background: var(--raya-card-fill);
 }
 
 .list li {
@@ -127,4 +127,26 @@
  .footer > button svg { display: block; inline-size: calc(24 * var(--raya-wide-unit)); block-size: calc(24 * var(--raya-wide-unit)); inset-block-start: calc(50% - 12 * var(--raya-wide-unit)); left: calc(32 * var(--raya-wide-unit)); }
  .price { box-sizing: border-box; min-block-size: max(48px,calc(78 * var(--raya-wide-unit))); padding-inline: calc(32 * var(--raya-wide-unit)); border-radius: calc(20 * var(--raya-wide-unit)); border-color: #8b6545; background: linear-gradient(#121315,#0c0e10); font-size: max(18px,calc(26 * var(--raya-wide-unit))); font-weight: 600; }
  .price strong { font-size: max(20px,calc(32 * var(--raya-wide-unit))); font-weight: 700; }
+}
+
+.missing{padding:16px;border:1px solid #6b5b4c;border-radius:12px;background:linear-gradient(120deg,#2c211c,#151618);text-align:right;color:#f4eee7;margin-bottom:12px}.missing p{color:#b4aaa3;margin:4px 0 0;font-size:13px}
+
+@media (width < 600px) {
+  .page[data-system] > header h2 { font-size: 20.5px; }
+  .page[data-system] .list { background: #0e1013; }
+  .page[data-system] .price { background: #101013; }
+  .page[data-system] > header p { font-size: 11.8px; }
+  .page:is([data-system='leadership'], [data-system='marketing']) > header p { font-size: 14px; }
+  .page .price, .page .price strong { font-size: 12.4px; font-weight: 500; }
+  .page .footer > button { color: #f4eee7; }
+}
+
+@media (width < 600px) {
+  .index { font-size: 11.3px; font-weight: 600; }
+}
+
+/* Content-card glass edges. Form controls, feedback panels and history surfaces are excluded. */
+.list, .price {
+  box-shadow: var(--raya-content-glass-shadow) !important;
+  backdrop-filter: blur(var(--raya-content-glass-blur));
 }

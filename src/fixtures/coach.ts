@@ -14,7 +14,7 @@ const voices = [
   { id: 'first', name: 'صدای اول', description: 'آرام و صمیمی', sampleUrl },
   { id: 'second', name: 'صدای دوم', description: 'رسا و پرانرژی' },
 ]
-const initialMessages: readonly CoachMessage[] = [
+export const initialMessages: readonly CoachMessage[] = [
   { id: 'demo-1', author: 'coach', time: '09:41', text: 'سلام سامان، کاهش فروش و چالش‌های تیمی را ثبت کردی. کدام موضوع الان برایت مهم‌تر است تا گفت‌وگو را از همان شروع کنیم؟' },
   { id: 'demo-2', author: 'user', time: '09:42', text: 'از کاهش فروش و چالش‌های تیم شروع کنیم.' },
   { id: 'demo-3', author: 'coach', time: '09:42', text: 'در چه بازه‌ای فروش کم شده؟\nچالش اصلی تیم چیست و چه اثری روی فروش دارد؟\nاول این دو موضوع را دقیق‌تر بررسی کنیم.' },
@@ -23,6 +23,18 @@ const initialMessages: readonly CoachMessage[] = [
 function check(sessionId: string, signal: AbortSignal) {
   signal.throwIfAborted()
   if (sessionId !== demoSessionId) throw new Error('Demo session not found')
+}
+
+export const demoSummary = {
+      participant: { name: 'سامان رضایی', date: 'سه‌شنبه ۱۲ آبان ۱۴۰۵', avatarUrl },
+      subject: 'فروش و مدیریت تیم',
+      overview: 'کاهش فروش و چالش‌های تیم دو دغدغهٔ اصلی‌اند. ارتباط این دو موضوع باید دقیق‌تر بررسی شود.',
+      concerns: ['کاهش فروش', 'چالش‌های تیمی', 'بررسی ارتباط این دو دغدغه'],
+      recommendation: {
+        title: 'مبانی سیستم مدیریت کسب‌وکار',
+        detail: 'روشن‌کردن نقش‌ها و مسئولیت‌های تیم به بررسی مسئلهٔ فروش کمک می‌کند.',
+        footnote: 'بستهٔ جامع شامل هر ۷ سیستم است.',
+      },
 }
 
 export const demoCoachService: CoachService = {
@@ -74,15 +86,7 @@ export const demoCoachService: CoachService = {
     check(sessionId, signal)
     return {
       correction: readDemoCorrection(sessionId),
-      participant: { name: 'سامان رضایی', date: 'سه‌شنبه ۱۲ آبان ۱۴۰۵', avatarUrl },
-      subject: 'فروش و مدیریت تیم',
-      overview: 'کاهش فروش و چالش‌های تیم دو دغدغهٔ اصلی‌اند. ارتباط این دو موضوع باید دقیق‌تر بررسی شود.',
-      concerns: ['کاهش فروش', 'چالش‌های تیمی', 'بررسی ارتباط این دو دغدغه'],
-      recommendation: {
-        title: 'مبانی سیستم مدیریت کسب‌وکار',
-        detail: 'روشن‌کردن نقش‌ها و مسئولیت‌های تیم به بررسی مسئلهٔ فروش کمک می‌کند.',
-        footnote: 'بستهٔ جامع شامل هر ۷ سیستم است.',
-      },
+      ...demoSummary,
     }
   },
   async saveCorrection(sessionId, note, signal) {

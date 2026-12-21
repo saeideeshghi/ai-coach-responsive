@@ -91,7 +91,7 @@
 
 .copy {
   margin: 9px 0 0;
-  color: rgb(221 214 207 / 92%);
+  color: var(--raya-text-secondary);
   font-size: 13px;
   line-height: 23px;
 }
@@ -143,7 +143,7 @@
   align-items: center;
   gap: 10px;
   padding-inline-end: 5px;
-  color: #f5f0ea;
+  color: var(--raya-text-primary);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -217,4 +217,11 @@
   .screen[data-slide='2'] .title { font-size: calc(64 * var(--raya-wide-unit)); letter-spacing: -0.055em; }
   .screen[data-slide='2'] .lead { white-space: nowrap; }
   .footer { padding-inline-end: calc(30 * var(--raya-wide-unit)); }
+}
+
+/* Mobile SVG specimens */
+@media (width < 600px) {
+  .skip, .next { font-weight: 500; }
+  .copy { color: rgb(221 214 207 / 92%); }
+  .next { color: #f5f0ea; }
 }

@@ -13,7 +13,7 @@
   text-align: start;
 }
 
-.field label { font: 600 13.5px / 23px var(--raya-font-family); }
+.field label { font: var(--raya-font-label-strong); }
 .field textarea {
   inline-size: 100%;
   min-inline-size: 0;
@@ -24,12 +24,12 @@
   resize: none;
   background: transparent;
   color: inherit;
-  font: 400 12.6px / 21px var(--raya-font-family);
+  font: var(--raya-font-small);
 }
 
 .field:focus-within { border-color: #b8582a; }
-.field textarea::placeholder { color: #a69a93; opacity: .84; }
-.error { margin: 4px 32px 0; color: #ffb19b; font-size: 12px; text-align: start; }
+.field textarea::placeholder { color: var(--raya-text-secondary); opacity: 1; }
+.error { font-family: var(--raya-font-family); margin: 4px 32px 0; color: #ffb19b; font-size: 12px; text-align: start; }
 
 .actions, .saved {
   display: grid;
@@ -55,7 +55,7 @@
 .actions button:last-child, .saved button:last-child {
   padding: 4px 7px;
   border: 1px solid #ffffff1a;
-  background: #161719;
+  background: var(--raya-card-fill);
   color: #f4eee7;
 }
 
@@ -81,4 +81,14 @@
 @media (min-width: 600px) {
  .saved { inline-size: 100%; margin: 0; grid-template-columns: 1.3fr 1fr; gap: 18px; }
  .saved button, .saved button:last-child { min-block-size: max(44px, calc(74 * var(--raya-wide-unit))); border-radius: 24px; font-size: max(15px, calc(24 * var(--raya-wide-unit))); line-height: 1.6; padding-inline: 16px; }
+}
+
+@media (width < 600px) {
+  .field label { font-size: 13.5px; }
+  .actions button { font-weight: 700; }
+}
+
+@media (width < 600px) {
+  .field textarea::placeholder { color: rgb(166 154 147 / 84%); }
+  .field:has([aria-invalid='true']) + .error { color: rgb(255 104 75 / 84%); }
 }
