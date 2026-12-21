@@ -10,6 +10,8 @@ import { authCases } from './cases'
 import type { AuthCaseId } from './cases'
 import { isProfileCase } from './profileCases'
 import './authLab.css'
+const publishedMobile = import.meta.env.VITE_MOBILE_LAB === 'true'
+const referenceUrl = (id:string,device:string,format:string) => publishedMobile ? import.meta.env.BASE_URL+'references/'+encodeURIComponent(encodeURIComponent(id))+'.'+format : '/__auth-reference?id='+id+'&device='+device+'&format='+format
 function Preview({id,width,revision,reference,sample=true}:{sample?:boolean;id:AuthCaseId;width:number;revision:number;reference:boolean}){
  const previewWidth = id==='chat-fragment' && width===390 ? 358 : width
  const host=useRef<HTMLDivElement>(null),[scale,setScale]=useState(1),[missing,setMissing]=useState(false)
@@ -17,8 +19,8 @@ function Preview({id,width,revision,reference,sample=true}:{sample?:boolean;id:A
  const fragment = id === 'chat-fragment' && width === 390
  const device=width===390?'Mobile':'Desk',height=fragment?345:width===390?844:941
  const src=import.meta.env.BASE_URL+'signin?auth-case='+id+'&reload='+revision+(sample?'':'&empty=1')
- return <section className="auth-lab-preview"><header><strong>{reference?'طرح مرجع':'اجرای کد'} · {device==='Mobile'?'موبایل':reference?'دسکتاپ (قبلی)':'دسکتاپ'}</strong><a href={reference?'/__auth-reference?id='+id+'&device='+device+'&format=png':src} target="_blank" rel="noreferrer">نمایش در اندازهٔ اصلی ↗</a><a href={'/__auth-reference?id='+id+'&device='+device+'&format=svg'} target="_blank" rel="noreferrer">SVG مرجع</a></header>
-  <div ref={host} style={{maxWidth:previewWidth,height:missing?180:height*scale,overflow:'hidden'}}>{reference?missing?<p className="auth-lab-missing">مرجع این حالت برای این دستگاه ارائه نشده است.</p>:<img onError={()=>setMissing(true)} alt={'مرجع '+id+' '+device} src={'/__auth-reference?id='+id+'&device='+device+'&format=png'} style={{width:'100%',display:'block'}}/>:<iframe key={id+'-'+revision} title={id+' '+device} src={src} style={{width:previewWidth,height,transform:`scale(${scale})`,transformOrigin:'top left',border:0}}/>}</div>
+ return <section className="auth-lab-preview"><header><strong>{reference?'طرح مرجع':'اجرای کد'} · {device==='Mobile'?'موبایل':reference?'دسکتاپ (قبلی)':'دسکتاپ'}</strong><a href={reference?referenceUrl(id,device,'png'):src} target="_blank" rel="noreferrer">نمایش در اندازهٔ اصلی ↗</a><a href={referenceUrl(id,device,'svg')} target="_blank" rel="noreferrer">SVG مرجع</a></header>
+  <div ref={host} style={{maxWidth:previewWidth,height:missing?180:height*scale,overflow:'hidden'}}>{reference?missing?<p className="auth-lab-missing">مرجع این حالت برای این دستگاه ارائه نشده است.</p>:<img onError={()=>setMissing(true)} alt={'مرجع '+id+' '+device} src={referenceUrl(id,device,'png')} style={{width:'100%',display:'block'}}/>:<iframe key={id+'-'+revision} title={id+' '+device} src={src} style={{width:previewWidth,height,transform:`scale(${scale})`,transformOrigin:'top left',border:0}}/>}</div>
  </section>
 }
 function instruction(id:string){
@@ -54,7 +56,7 @@ export function AuthLab(){
  const [id,setId]=useState<AuthCaseId>(starts[initial])
  const [query,setQuery]=useState('')
  const [revision,setRevision]=useState(0)
- const [device,setDevice]=useState(params.get('device')==='mobile'?'Mobile':'both')
+ const [device,setDevice]=useState(publishedMobile || params.get('device')==='mobile'?'Mobile':'both')
  const [sample,setSample]=useState(true)
  const [display,setDisplay]=useState('compare')
  const [section,setSection]=useState<string>(initial)
@@ -66,7 +68,7 @@ export function AuthLab(){
  <div className="auth-lab-content"><section className="auth-lab-details"><h2><span className="auth-lab-tag">{id}</span> {selected[1]}</h2><p>{instruction(id)}</p><details><summary>اطلاعات نمونهٔ آماده</summary><p hidden={section!=="account"}>ورود: <code>demo@example.com</code> · رمز: <code>RayaDemo1!</code></p><p hidden={section!=="account"}>ثبت‌نام: <code>new-user@example.test</code> · سامان رضایی. برای خطای هر حالت، فقط اطلاعات مربوط به همان خطا تغییر کرده است.</p><p hidden={section!=="profile"}>پاسخ‌های نمونهٔ کسب‌وکار آماده‌اند. تنها بخش لازم برای آزمودن خطای انتخاب‌شده خالی یا ناموفق می‌شود؛ نیازی به طی‌کردن هفت مرحله نیست.</p><p hidden={section!=="coaching"}>جلسهٔ نمونه و پیام آماده‌اند؛ فقط کنترل مربوط به حالت انتخاب‌شده اجرا می‌شود. در حالت خطا، تلاش مجدد را هم بررسی کنید.</p><p hidden={section!=="payment"}>سفارش نمونه: lab-order · مبلغ آزمایشی بدون قیمت ساختگی. وضعیت‌های نامشخص و پرداخت‌شده اجازهٔ ساخت پرداخت تکراری نمی‌دهند.</p><p hidden={section!=="home"}>برنامه و سفارش آماده‌اند. برای G04: demo@example.com و RayaDemo1! خودکار در فرم ورود قرار می‌گیرند. حالت 40 عمداً در انتظار پاسخ سرویس می‌ماند.</p></details></section>
  <div className="auth-lab-toolbar">
  {section==='account' && ['07','09','10','12'].includes(id) && <label><input type="checkbox" checked={sample} onChange={event=>setSample(event.target.checked)} /> اطلاعات نمونه</label>}
- <fieldset><legend>دستگاه</legend>{[['both','هر دو'],['Mobile','موبایل'],['Desk','دسکتاپ']].map(([value,label])=><button key={value} aria-pressed={device===value} onClick={()=>{
+ <fieldset><legend>دستگاه</legend>{(publishedMobile ? [['Mobile','موبایل']] : [['both','هر دو'],['Mobile','موبایل'],['Desk','دسکتاپ']]).map(([value,label])=><button key={value} aria-pressed={device===value} onClick={()=>{
    if(value==='Mobile' && section==='payment' && !hasMobilePaymentDesign(id)) choose(starts.payment)
    if(value==='Mobile' && legacyOnly.has(id)) choose(starts[section as keyof typeof starts])
    setDevice(value)

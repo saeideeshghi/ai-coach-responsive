@@ -40,7 +40,7 @@
   :is(.preview,.fragment) [aria-label="ارسال پیام"] { order: 3; }
   .preview [data-mode]:has(:is([data-kind=ending], [data-kind=end-failed], [data-kind=confirm-end],
       [data-kind=disconnected], [data-kind=reconnecting], [data-kind=expired], [data-kind=settings-unsaved])) {
-    background:url('../../assets/coach/coach-active.webp') center/cover;
+    background:url('/ai-coach-responsive/mobile-review/lab-media/coach-active.webp') center/cover;
     & video { opacity:0; }
   }
   .preview [data-preset=audio]:has([data-kind=settings-unsaved]) > :is([inert],div[aria-hidden=true]) { visibility:hidden; }
@@ -88,7 +88,7 @@
   .preview [data-kind][role=dialog][data-waiting] h2 { font-size: clamp(16px,4.85vw,19px); }
 
   .preview:is([data-coach-case=C06],[data-coach-case=C07]) [data-mode]:has([data-toast]) {
-    background: url('../../assets/coach/coach-active.webp') center / cover;
+    background: url('/ai-coach-responsive/mobile-review/lab-media/coach-active.webp') center / cover;
   }
   .preview:is([data-coach-case=C06],[data-coach-case=C07]) [data-mode]:has([data-toast]) video { opacity: 0; }
 
@@ -98,7 +98,7 @@
     content: "";
     width: 36px;
     height: 36px;
-    background: url('./wave.svg') center / contain no-repeat;
+    background: url('/ai-coach-responsive/mobile-review/lab-media/wave.svg') center / contain no-repeat;
   }
   .preview [data-preset=complete] { --sheet-scrim:#2121218c; --sheet-blur:12px; }
   .preview [aria-labelledby="coach-end-title"] {
