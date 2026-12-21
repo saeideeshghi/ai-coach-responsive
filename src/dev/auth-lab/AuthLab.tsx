@@ -18,7 +18,7 @@ function Preview({id,width,revision,reference,sample=true}:{sample?:boolean;id:A
  useLayoutEffect(()=>{const el=host.current!;const measure=()=>setScale(Math.min(1,el.clientWidth/previewWidth));const observer=new ResizeObserver(measure);observer.observe(el);measure();return()=>observer.disconnect()},[previewWidth])
  const fragment = id === 'chat-fragment' && width === 390
  const device=width===390?'Mobile':'Desk',height=fragment?345:width===390?844:941
- const src=import.meta.env.BASE_URL+'signin?auth-case='+id+'&reload='+revision+(sample?'':'&empty=1')
+ const src=import.meta.env.BASE_URL+(publishedMobile?'index.html':'signin')+'?auth-case='+id+'&reload='+revision+(sample?'':'&empty=1')
  return <section className="auth-lab-preview"><header><strong>{reference?'طرح مرجع':'اجرای کد'} · {device==='Mobile'?'موبایل':reference?'دسکتاپ (قبلی)':'دسکتاپ'}</strong><a href={reference?referenceUrl(id,device,'png'):src} target="_blank" rel="noreferrer">نمایش در اندازهٔ اصلی ↗</a><a href={referenceUrl(id,device,'svg')} target="_blank" rel="noreferrer">SVG مرجع</a></header>
   <div ref={host} style={{maxWidth:previewWidth,height:missing?180:height*scale,overflow:'hidden'}}>{reference?missing?<p className="auth-lab-missing">مرجع این حالت برای این دستگاه ارائه نشده است.</p>:<img onError={()=>setMissing(true)} alt={'مرجع '+id+' '+device} src={referenceUrl(id,device,'png')} style={{width:'100%',display:'block'}}/>:<iframe key={id+'-'+revision} title={id+' '+device} src={src} style={{width:previewWidth,height,transform:`scale(${scale})`,transformOrigin:'top left',border:0}}/>}</div>
  </section>
